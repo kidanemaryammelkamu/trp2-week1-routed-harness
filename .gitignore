@@ -1,0 +1,30 @@
+# --- Secrets: never commit ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Program materials (10 Academy brief documents): do not commit ---
+docs/brief/
+
+# --- Personal assistant instructions (contain personal details) ---
+CLAUDE.md
+.claude/
+
+# --- Node / build output ---
+node_modules/
+dist/
+*.log
+npm-debug.log*
+
+# --- Editor and OS files ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Local scratch ---
+tmp/
+scratch/

@@ -1,0 +1,29 @@
+{
+  "id": "software/copperline-routing",
+  "version": "1.0.0",
+  "domain": "software",
+  "title": "Copperline routed Pi sessions",
+  "context": {
+    "description": "Copperline is a Toronto payments company with about 220 engineers. Every engineer works with the Pi coding agent. A routing plugin inside Pi (copperline-router) picks a model tier for each call and each sub-task, by a versioned policy file with floors (review and plan must run on the premium tier). Calls go to two providers: a premium frontier provider and a cheaper economy provider. Every response reports token usage (input, output, cached input), and the cost dashboard turns usage into spend per key with a daily budget alert. Owners: platform-ai team owns the router and its policy file; platform-infra owns provider keys and plans; finance-eng owns the cost dashboard; each product team owns its own Pi sessions. Where this world simplifies reality: one shared key per provider, three model tiers instead of many models, integer prices in minor units per million tokens, no real prompt cache timing (cache lifetime is shown in docs and logs only), and Pi sessions are modelled as worker processes that send tasks at a steady rate."
+  },
+  "components": [
+    {"id": "pi-sessions", "use": "software/task-runner@1.0.0", "title": "Pi coding-agent sessions", "props": {}, "layout": {"col": 0, "row": 0}},
+    {"id": "copperline-router", "use": "software/model-router@1.0.0", "title": "Routing plugin (copperline-router)", "props": {}, "layout": {"col": 1, "row": 0}},
+    {"id": "provider-premium", "use": "software/llm-provider@1.0.0", "title": "Premium provider", "props": {}, "layout": {"col": 2, "row": 0}},
+    {"id": "provider-economy", "use": "software/llm-provider@1.0.0", "title": "Economy provider", "props": {}, "layout": {"col": 2, "row": 1}},
+    {"id": "cost-dashboard", "use": "software/usage-meter@1.0.0", "title": "Cost dashboard", "props": {}, "layout": {"col": 3, "row": 0}},
+    {"id": "routing-docs", "use": "builtin/knowledge_base@1", "title": "Routing docs (POLICY.md, runbook)", "props": {"team": "platform-ai", "label": "KNOWLEDGE BASE", "card": {"purpose": "Holds POLICY.md (the routing policy in plain words), the router runbook and the off-switch instructions.", "owner": "platform-ai team"}}, "layout": {"col": 1, "row": 1}},
+    {"id": "oncall-chat", "use": "builtin/chat@1", "title": "#platform-oncall", "props": {"team": "platform-infra", "label": "CHAT", "card": {"purpose": "Where engineers report slow or wrong Pi sessions and on-call answers.", "owner": "platform-infra on-call"}}, "layout": {"col": 0, "row": 1}},
+    {"id": "change-audit", "use": "builtin/audit_log@1", "title": "Change audit log", "props": {"team": "platform-ai", "label": "AUDIT LOG", "card": {"purpose": "Who changed the policy file, plugin version or provider keys, and when.", "owner": "platform-ai team"}}, "layout": {"col": 3, "row": 1}}
+  ],
+  "connectors": [
+    {"id": "c-tasks", "from": "pi-sessions.tasks_out", "to": "copperline-router.tasks_in", "kind": "query"},
+    {"id": "c-results", "from": "copperline-router.results_out", "to": "pi-sessions.results_in", "kind": "query"},
+    {"id": "c-req-prem", "from": "copperline-router.requests_out", "to": "provider-premium.requests_in", "kind": "query"},
+    {"id": "c-req-econ", "from": "copperline-router.requests_out", "to": "provider-economy.requests_in", "kind": "query"},
+    {"id": "c-resp-prem", "from": "provider-premium.responses_out", "to": "copperline-router.responses_in", "kind": "query"},
+    {"id": "c-resp-econ", "from": "provider-economy.responses_out", "to": "copperline-router.responses_in", "kind": "query"},
+    {"id": "c-use-prem", "from": "provider-premium.usage_out", "to": "cost-dashboard.usage_in", "kind": "stream"},
+    {"id": "c-use-econ", "from": "provider-economy.usage_out", "to": "cost-dashboard.usage_in", "kind": "stream"}
+  ]
+}

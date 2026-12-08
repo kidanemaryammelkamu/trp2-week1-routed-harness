@@ -1,0 +1,10 @@
+{"seq":0,"t":"2026-12-08T22:08:09.393Z","mode":"setmodel","kind":"probe_loaded","A":"google/gemini-3.8-flash","B":"google/gemini-3.5-flash-lite"}
+{"seq":1,"t":"2026-12-08T22:08:09.531Z","mode":"setmodel","kind":"turn_start","turnIndex":0,"ctxModel":"google/gemini-3.8-flash"}
+{"seq":2,"t":"2026-12-08T22:08:09.610Z","mode":"setmodel","kind":"before_provider_request","ctxModel":"google/gemini-3.8-flash","payloadModel":"gemini-3.8-flash","payloadBytes":5717}
+{"seq":3,"t":"2026-12-08T22:09:51.726Z","mode":"setmodel","kind":"assistant_message","provider":"google","model":"gemini-3.8-flash","responseModel":null,"stopReason":"toolUse","usage":{"input":1289,"output":63,"cacheRead":0,"cacheWrite":0,"reasoning":44,"totalTokens":1352,"cost":{"input":0.00096675,"output":0.00023625,"cacheRead":0,"cacheWrite":0,"total":0.001203,"totalFromProvider":false}}}
+{"seq":4,"t":"2026-12-08T22:09:51.988Z","mode":"setmodel","kind":"model_select","from":"google/gemini-3.8-flash","to":"google/gemini-3.5-flash-lite","source":"set"}
+{"seq":5,"t":"2026-12-08T22:09:51.992Z","mode":"setmodel","kind":"setModel_called","inTurnEnd":0,"target":"google/gemini-3.5-flash-lite","found":true,"ok":true}
+{"seq":6,"t":"2026-12-08T22:09:52.097Z","mode":"setmodel","kind":"turn_start","turnIndex":1,"ctxModel":"google/gemini-3.5-flash-lite"}
+{"seq":7,"t":"2026-12-08T22:09:52.177Z","mode":"setmodel","kind":"before_provider_request","ctxModel":"google/gemini-3.5-flash-lite","payloadModel":"gemini-3.5-flash-lite","payloadBytes":5988}
+{"seq":8,"t":"2026-12-08T22:09:53.031Z","mode":"setmodel","kind":"after_provider_response","status":400}
+{"seq":9,"t":"2026-12-08T22:09:53.055Z","mode":"setmodel","kind":"assistant_message","provider":"google","model":"gemini-3.5-flash-lite","responseModel":null,"stopReason":"error","usage":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"totalTokens":0,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0}}}

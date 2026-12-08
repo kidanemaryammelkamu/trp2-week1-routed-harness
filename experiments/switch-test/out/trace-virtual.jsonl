@@ -1,0 +1,10 @@
+{"seq":0,"t":"2026-12-08T22:11:16.748Z","mode":"virtual","kind":"probe_loaded","A":"google/gemini-3.8-flash","B":"google/gemini-3.5-flash-lite"}
+{"seq":1,"t":"2026-12-08T22:11:16.844Z","mode":"virtual","kind":"turn_start","turnIndex":0,"ctxModel":"probe/auto"}
+{"seq":2,"t":"2026-12-08T22:11:16.850Z","mode":"virtual","kind":"route","reason":"user","chose":"google/gemini-3.8-flash","found":true}
+{"seq":3,"t":"2026-12-08T22:11:16.927Z","mode":"virtual","kind":"before_provider_request","ctxModel":"probe/auto","payloadModel":"gemini-3.8-flash","payloadBytes":5714}
+{"seq":4,"t":"2026-12-08T22:11:58.607Z","mode":"virtual","kind":"assistant_message","provider":"google","model":"gemini-3.8-flash","responseModel":null,"stopReason":"toolUse","usage":{"input":1289,"output":19,"cacheRead":0,"cacheWrite":0,"reasoning":0,"totalTokens":1308,"cost":{"input":0.00096675,"output":0.00007125,"cacheRead":0,"cacheWrite":0,"total":0.001038,"totalFromProvider":false}}}
+{"seq":5,"t":"2026-12-08T22:11:58.646Z","mode":"virtual","kind":"turn_start","turnIndex":1,"ctxModel":"probe/auto"}
+{"seq":6,"t":"2026-12-08T22:11:58.650Z","mode":"virtual","kind":"route","reason":"continuation","chose":"google/gemini-3.5-flash-lite","found":true}
+{"seq":7,"t":"2026-12-08T22:11:58.673Z","mode":"virtual","kind":"before_provider_request","ctxModel":"probe/auto","payloadModel":"gemini-3.5-flash-lite","payloadBytes":5991}
+{"seq":8,"t":"2026-12-08T22:11:59.360Z","mode":"virtual","kind":"after_provider_response","status":400}
+{"seq":9,"t":"2026-12-08T22:11:59.367Z","mode":"virtual","kind":"assistant_message","provider":"google","model":"gemini-3.5-flash-lite","responseModel":null,"stopReason":"error","usage":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"totalTokens":0,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0}}}

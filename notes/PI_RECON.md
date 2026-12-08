@@ -147,5 +147,36 @@ Source: `docs/virtual-models.md` (114 lines). **Not mentioned in the brief** →
 
 ---
 
+## 7. ⭐ Live test (2026-12-09, ~01:10 EAT): does a model change take effect at the next LLM call?
+
+**Setup.** Image `pi-sandbox:1.8.0` built from `experiments/switch-test/Dockerfile.pi` (Pi 1.8.0 inside the container; `pi --version` → `1.8.0`). Only `GEMINI_API_KEY` (free tier, no billing) passed in with `--env-file .env`; mounts: the probe extension (read-only) and `experiments/switch-test/out/`. Probe extension: `experiments/switch-test/switch-probe.ts` (read-only hooks; logs every event as JSONL).
+Model A = `google/gemini-3.8-flash`, model B = `google/gemini-3.5-flash-lite` (from `pi --list-models gemini`).
+Task (`pi -p --no-session`): "Use the bash tool to run: echo hello. Then reply with only the word done." → needs ≥2 LLM calls.
+
+**Evidence files:** `experiments/switch-test/out/trace-setmodel.jsonl`, `trace-virtual.jsonl`, `stdout-setmodel.txt`, `stdout-virtual.txt`.
+
+### Result 1 — YES, the change applies at the very next LLM call (both methods)
+| Method | Call 1 (turn 0) | Switch | Call 2 (turn 1) |
+|---|---|---|---|
+| `pi.setModel(B)` inside `turn_end` of turn 0 | payload model `gemini-3.8-flash` | `model_select` fired (`source: "set"`), `ok: true` (trace seq 4–5) | `turn_start` ctxModel = B; **payload model `gemini-3.5-flash-lite`** (seq 6–7) |
+| Virtual model `probe/auto`, `route()` | `reason: "user"` → A (seq 2–3) | — | `reason: "continuation"` → **payload model `gemini-3.5-flash-lite`** (seq 6–7) |
+
+### Result 2 — ⚠️ OBSERVED FAILURE: switching in the middle of a tool call breaks the run on Gemini
+- In **both** runs, call 2 (on model B) returned **HTTP 400** (`after_provider_response` status 400, trace seq 8) and the run ended with exit code 1:
+  > "Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly … function call `default_api:bash`, position 2." (`stdout-setmodel.txt`, `stdout-virtual.txt`)
+- Why (our reading, consistent with the docs): call 1's tool call was produced by model A and carries A's thought signature; after the switch Pi **drops thinking/signatures from a different model** (CHANGELOG 1.3.0, L581), and Gemini **requires** a signature on a function call in the history → 400. Pi's own docs warn: "Returning `previous` for `continuation` … keeps prompt caches and **thinking signatures valid**" (`virtual-models.md` L84).
+- Failed call usage: all zeros (no tokens billed); `stopReason: "error"`.
+- **Design consequence (→ DESIGN_SKETCH F10):** do **not** switch on a `continuation` that answers a tool call made by another model (at least on Gemini); switch only on `reason: "user"`, after a compaction, or at a sub-task boundary. Whether other providers (Groq, OpenRouter) fail the same way: **not verified**.
+- **Interim use:** this is a behaviour **we observed ourselves** (Realism row) → a scenario caused by Pi + a provider.
+
+### Other things seen in the traces
+- Call 1 latency on the free tier: **~102 s** (setmodel run, seq 2→3) and **~42 s** (virtual run). Very slow → matters for the latency target and for Harbor timing.
+- Call 1 usage: `input 1289`, `cacheRead 0`, `cacheWrite 0` (first call → cold, as expected); `reasoning 44` (setmodel run) vs `0` (virtual run, thinking `off`).
+- Pi fills `cost` from its **catalog list prices** even on the free tier (`totalFromProvider: false`; e.g. `total 0.001203`) → useful as the "list-price equivalent, labelled as an estimate"; what we actually paid = $0. Pi's price source for these numbers: **[not verified]**.
+- Payload grew 5717 → 5988 bytes between call 1 and call 2 (tool call + result added).
+- API calls used: 4 model requests (2 OK, 2 rejected with 400) + 1 model list. Free tier.
+
+---
+
 ### Open question for the design
-- Use **virtual model `route()`** (per-request, designed for routing) or **`pi.setModel()`** (session-level)? `route()` looks like the right tool for "between calls" routing. Whether `pi.setModel()` during a run applies to the next call: **[not verified]** — test both if time allows.
+- Use **virtual model `route()`** (per-request, designed for routing) or **`pi.setModel()`** (session-level)? `route()` looks like the right tool for "between calls" routing. ✅ Tested (§7): **both** apply at the next LLM call. `route()` gets `request.reason`, which we need for the "do not switch on a continuation" rule.

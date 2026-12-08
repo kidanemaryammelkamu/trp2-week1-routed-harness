@@ -129,14 +129,22 @@ A: With the Brier score: (probability − outcome)², averaged over scenarios. L
 
 ---
 
-## 5. Where we stopped (Wed 9 Dec, ~01:00 EAT)
+## 5. Where we stopped (Wed 9 Dec, ~01:30 EAT, my clock)
 
 - ✅ Phase 1 done (repo pushed, Docker on D:, Sim Hours MCP connected).
-- ✅ Phase 2 reading done → see `notes/PI_RECON.md` (Pi 1.8.0 pinned; hooks, compaction, usage fields, thinking-block drop, **virtual models**, jev-router and subagent examples).
-- ⏳ Node 22 Docker image download started in the background (for the container test).
-- **Wednesday morning, first:** (1) check Groq console (free limits, card?) → choose Groq or Gemini for the test; (2) install Pi 1.8.0 inside a container; (3) test that a routing change applies at the next LLM call; (4) one small cache observation, save raw output as evidence. ~45 min.
-- **Then:** design sketch → Phase 3 (world + 4 scenarios; submit scenarios for admission EARLY, the queue is slow) → SOURCES, PREDICTIONS, ADMISSION → commit, tag, submit before 22:00.
-- Scenario ideas found tonight: (a) switch to a smaller-context model forces an immediate compaction (extra summary call + cold cache) — caused by our plugin; (b) Pi's own idle cache warming changes when a cache is really cold — Pi behaviour.
+- ✅ Phase 2 done → `notes/PI_RECON.md` (Pi 1.8.0 pinned; hooks, compaction, usage fields, thinking-block drop, virtual models, examples).
+- ✅ **Live container test done** (PI_RECON §7, evidence in `experiments/switch-test/out/`):
+  - A model change (`pi.setModel` and virtual-model `route()`) **takes effect at the next LLM call**.
+  - ⚠️ **Observed failure:** switching in the middle of a tool call → Gemini **HTTP 400 "missing thought_signature"** → run failed. (Pi drops the old model's signatures.) This is our "observed it ourselves" scenario.
+- ✅ Design sketch with feature ids F1–F15 → `notes/DESIGN_SKETCH.md`.
+- Test image note: `pi-sandbox:1.8.0` has no git/ripgrep (Debian mirror too slow). A full image is needed later for Harbor.
+
+**Wednesday, in this order:**
+1. (optional, 10 min) Check Groq console (free limits, card?).
+2. **Phase 3 — Sim Hours world + 4 scenarios.** World id must be unique, starting `software/`. Download the authoring skill (Sim Hours → Play → "How to build it"). **Send scenarios to admission EARLY (by ~15:00)** — the queue is slow; click Check once, wait, refresh.
+   - Scenario ideas: (a) **observed**: switch mid-tool-call → 400 thought_signature (Pi + provider); (b) switch to a smaller-context model forces compaction → extra summary call + cold cache (our plugin, F7); (c) wrong cache lifetime/price in the estimator → "cheap" switches cost more (our plugin, F5); (d) injected task text pushes the engine down, only the floor protects `payments/` (F3/F4); decoys to design.
+3. `interim/SOURCES.md`, `PREDICTIONS.md` (root, probabilities tied to F-ids), `interim/ADMISSION.md`.
+4. Commit, tag `interim-submission`, push, submit the link + commit hash **before 22:00**.
 
 ## 6. Open questions / to check later
 - Exact cache lifetime and prices per provider — check live pages ("Prompt caching prices A", "Prompt caching prices B").

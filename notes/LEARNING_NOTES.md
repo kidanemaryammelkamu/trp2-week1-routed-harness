@@ -46,6 +46,16 @@ My own notes. Not graded. Updated at the end of every phase.
 | **Brier score** | (probability − outcome)², averaged. Outcome = 1 if it happened, 0 if not. Lower is better. | Weather forecast score. | የትንበያ ትክክለኛነት መለኪያ፤ ዝቅ ሲል ይሻላል። |
 | **Floor** | A minimum model tier the policy enforces (e.g. payments/ code); applied after the engine, nothing in task text can go below it. | A minimum safety rule. | ከዚህ በታች መውረድ የማይቻል ዝቅተኛ ደረጃ። |
 | **Engine vs Policy** | Engine gives advice (model, effort, confidence). Policy decides using readable rules. | Advisor vs boss. | Engine ይመክራል፤ Policy ይወስናል። |
+| **Repository (repo)** | A project folder that remembers every version of every file. | A photo album of the project. | የፕሮጀክቱ ታሪክ የሚቀመጥበት አቃፊ። |
+| **Commit** | Saving one "photo" of the files with a message. | Photo + caption. | የአሁኑን ሁኔታ ማስቀመጥ። |
+| **Remote (origin)** | The copy of the repo on GitHub. | Backup album at a friend's house. | በGitHub ላይ ያለው ቅጂ። |
+| **Push** | Send local commits to GitHub. | Bring new photos to the friend's house. | commits ወደ GitHub መላክ። |
+| **Branch** | A separate line of work; we use `main`. | A draft copy of the album. | የተለየ የስራ መስመር። |
+| **.gitignore** | The "do not send" list (.env, docs/brief/, CLAUDE.md). | | ወደ GitHub የማይላኩ ፋይሎች ዝርዝር። |
+| **MCP** | A standard way to give an AI assistant tools on another system. Our "swan" MCP connects Claude Code to Sim Hours. | A phone line to Sim Hours. | AI-ን ከሌላ ስርዓት tools ጋር የሚያገናኝ። |
+| **OAuth (browser sign-in)** | Signing in through the browser instead of pasting a secret token. | Showing your ID at the door, not giving your house key. | በbrowser መግባት። |
+| **WSL 2** | A small Linux inside Windows; Docker Desktop runs on it. `.wslconfig` sets its memory (5 GB for us). | | በWindows ውስጥ ያለ ትንሽ Linux። |
+| **Fault hook** | A ready-made way a Sim Hours building block can break; a scenario plants one. | | የመበላሸት መንገድ። |
 | **Partition** | One part of a physical disk. My C: and D: are two partitions of one disk. | A notebook with a divider. | የአንድ disk ክፍል። |
 
 ---
@@ -78,6 +88,11 @@ Copperline is a payments company with 220 engineers. Every Pi session uses one e
 | 2026-12-08 | Freed space on C: (Temp, Disk Cleanup, uninstalled CapCut + leftovers). C: 0.28 GB → 16.3 GB free. | C: was almost full; Windows, Node and Docker need free space. |
 | 2026-12-08 | Docker data must move to D: in Phase 1 (Docker Desktop → Settings → Resources → Advanced → Disk image location). | C: and D: are one physical disk; D: has ~50 GB free; SWE-rebench images need ~30 GB. |
 | 2026-12-08 | Do not touch `pagefile.sys`. | Only 8 GB RAM; Docker needs the virtual memory. |
+| 2026-12-08 | Created `.wslconfig`: memory=5GB, swap=4GB on D:. Docker sees ~4.8 GB. | WSL default (~half of RAM) was below the 4 GB a SWE-rebench task needs. |
+| 2026-12-08 | Moved Docker disk image to `D:\wsl\docker`. Turned hibernate off. C: free = 14 GB. | Keep big Docker images off the full C: drive. |
+| 2026-12-08 | Connected Sim Hours MCP ("swan") to Claude Code with browser sign-in, user scope. | Lets us check worlds/scenarios against the real checker; no token stored in the repo. |
+| 2026-12-08 | Model pool NOT chosen yet; asked lead tutor about credits and the 3× rule. | Free options alone do not meet the brief's pool rules for our number of runs; interim needs no model calls. |
+| 2026-12-08 | Public GitHub repo; CLAUDE.md kept out of Git. First commit `0099e5e`. | Graders need access; CLAUDE.md has personal details. |
 
 ---
 
@@ -114,7 +129,16 @@ A: With the Brier score: (probability − outcome)², averaged over scenarios. L
 
 ---
 
-## 5. Open questions / to check later
+## 5. Where we stopped (Wed 9 Dec, ~01:00 EAT)
+
+- ✅ Phase 1 done (repo pushed, Docker on D:, Sim Hours MCP connected).
+- ✅ Phase 2 reading done → see `notes/PI_RECON.md` (Pi 1.8.0 pinned; hooks, compaction, usage fields, thinking-block drop, **virtual models**, jev-router and subagent examples).
+- ⏳ Node 22 Docker image download started in the background (for the container test).
+- **Wednesday morning, first:** (1) check Groq console (free limits, card?) → choose Groq or Gemini for the test; (2) install Pi 1.8.0 inside a container; (3) test that a routing change applies at the next LLM call; (4) one small cache observation, save raw output as evidence. ~45 min.
+- **Then:** design sketch → Phase 3 (world + 4 scenarios; submit scenarios for admission EARLY, the queue is slow) → SOURCES, PREDICTIONS, ADMISSION → commit, tag, submit before 22:00.
+- Scenario ideas found tonight: (a) switch to a smaller-context model forces an immediate compaction (extra summary call + cold cache) — caused by our plugin; (b) Pi's own idle cache warming changes when a cache is really cold — Pi behaviour.
+
+## 6. Open questions / to check later
 - Exact cache lifetime and prices per provider — check live pages ("Prompt caching prices A", "Prompt caching prices B").
 - How Pi's hooks really behave (`pi.setModel`, `model_select`, `before_provider_request`) — Phase 2, read source.
 - When and how Pi compacts — Phase 2.

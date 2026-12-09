@@ -16,13 +16,17 @@ Public halves are committed in `interim/scenarios/<id>/scenario.yaml`. Sealed ha
 |---|---|---|---|---|---|---|
 | 1 | `lazy-reviews` | Lazy reviews on payments | our plugin | passed | **admitted** | 9 Dec |
 | 2 | `cache-gone-cold` v1.0.0 | Cache gone cold | Pi (shared prompt template) | passed | **failed**: `clean_world_shows_symptom` | 9 Dec, ~16:00 |
-| 2 | `cache-gone-cold` v1.1.0 | Cache gone cold? | provider (premium account default) | passed (16:16) | queued (#44) — TODO result | 9 Dec |
+| 2 | `cache-gone-cold` v1.1.0 | Cache gone cold? | provider (premium account default) | passed (16:16) | **admitted** (~17:15) | 9 Dec |
 | 3 | `failing-reruns` | Reruns that never pass | Pi (shared runners), triggered by a plugin switch; rests on our observed 400 | passed (13:56) | **failed**: engine error `ComponentLimitError` | 9 Dec, ~16:00 |
 | 4 | `usage-mismatch` | The receipts don't add up | provider (economy) | passed | **admitted** | 9 Dec |
 
 The six admission checks: schema and lints; the oracle solves it 5 times and reaches the high tier with
 the right root cause; a no-op run shows no drift; the baselines (abstain, blame the latest change) fail;
 the browser view works; nothing from the sealed half leaks into what the solver sees.
+
+**Final project checklist (9 Dec, 17:18 EAT): all green — 3 of 3 admitted** (`lazy-reviews`,
+`usage-mismatch`, `cache-gone-cold` v1.1.0), 3 sealed halves complete. Cause classes of the admitted
+three: our plugin (1), a provider (2). `failing-reruns` (Pi side, our observed 400) did not pass.
 
 ## Notes on how the scenarios are built (platform limits we met)
 

@@ -1,0 +1,261 @@
+# Copperline scenario 4 (public half): "The receipts don't add up".
+# Cause class: a model provider (its usage report changed), not Pi and not the routing plugin.
+# Virtual t=0 is 09:00 Toronto. Pi 1.8.0 -> 1.8.1 at 09:30; provider usage change ~10:00
+# (t=3_600_000); page at 14:00 (t=18_000_000); run ends 15:30 (t=23_400_000).
+id: usage-mismatch
+version: 1.0.0
+world: {id: software/kidanemaryammelkamu1-copperline-routing, version: 1.0.0}
+title: The receipts don't add up
+clock_origin: "2026-12-08T14:00:00Z"
+brief:
+  template: stakeholder-report
+  template_version: 1.0.0
+  fields:
+    on_call_for: Copperline's model-routing plugin, its decision records and the AI cost dashboard
+    now: "14:00"
+    deadline: "15:30"
+    nothing_paged: true
+    goal: Find out why the routing receipts and the cost dashboard no longer match what the providers bill, and say who should fix it.
+    reporter: lena
+    channel: chat
+    when: "14:00"
+    saw: Since this morning the cost dashboard and the end-of-task receipts disagree with the economy provider's own console, and the cache hit rate for economy shows zero.
+    impact: We cannot trust today's savings numbers, and the router's switch estimates can no longer be checked against real usage.
+    ask: Can you find out which numbers are wrong and why?
+duration_virtual_ms: 23400000
+seed_policy: {fixed: 6204}
+ai_modes: [none, mcp_agent]
+split: dev
+licence: proprietary
+
+beats:
+  - {id: b-page, at: {t_virtual_ms: 18000000}, effect: {type: solver.page, params: {}}}
+
+personas:
+  - id: lena
+    role: finance-engineer
+    display_name: Lena · Finance engineering
+    tone: Careful with numbers, wants one source of truth.
+    knowledge_scope: [f-101, f-102, f-103]
+    facts:
+      - {id: f-101, text: "Until about ten this morning the dashboard matched the economy provider's console within a few cents. After that they drift apart."}
+      - {id: f-102, text: "Only the economy provider is off. The premium numbers still match its console."}
+      - {id: f-103, text: "The number of usage records per hour did not change. It is what is inside each record that looks wrong."}
+    disclosure:
+      - {fact_id: f-101, when_asked_about: [when, since, start, started, morning]}
+      - {fact_id: f-102, when_asked_about: [which, provider, premium, economy, both]}
+      - {fact_id: f-103, when_asked_about: [records, volume, count, usage]}
+    fallback_reply: "I only see the cost dashboard and the provider consoles."
+    suggested_questions:
+      - {text: "When did the numbers start to differ?", about: [when]}
+      - {text: "Is it both providers or one?", about: [which]}
+    card:
+      background: Finance engineer who owns the AI cost dashboard and the provider budgets.
+      responsibilities: [the cost dashboard, daily budget alerts, monthly provider bills]
+      saw:
+        - {at: "14:00", what: "The cost dashboard and the routing receipts disagree with the economy provider's console, and economy cache hit rate shows zero.", about: [mismatch, dashboard, receipt]}
+      knows:
+        - The dashboard prices input, cached input and output tokens from the usage each provider reports.
+      normal:
+        - Economy calls usually show a cache hit rate well above zero on long sessions.
+      relationships:
+        - {person: tomas, note: "owns the router and its receipts"}
+  - id: tomas
+    role: platform-ai-engineer
+    display_name: Tomas · Platform AI
+    tone: Helpful, a bit defensive about the receipts.
+    knowledge_scope: [f-201, f-202, f-203]
+    facts:
+      - {id: f-201, text: "No router or policy change today. The last router release was yesterday evening."}
+      - id: f-202
+        text: >-
+          Since about ten, the usage the economy provider sends back no longer has the cached-token
+          field our code reads, so every economy call is logged with zero cached tokens. The premium
+          records are fine.
+        requires_evidence_ids: [ev-economy-obs]
+      - {id: f-203, text: "The router compares its stay/switch estimate with the actual usage after each call. For economy calls that check has been failing all day."}
+    disclosure:
+      - {fact_id: f-201, when_asked_about: [router, policy, change, changed, release, deploy]}
+      - {fact_id: f-202, when_asked_about: [usage, field, cached, record, records]}
+      - {fact_id: f-203, when_asked_about: [estimate, estimates, check, receipt, receipts]}
+    fallback_reply: "Which receipt, and which provider?"
+    suggested_questions:
+      - {text: "Did the router change today?", about: [router]}
+    card:
+      background: Platform AI engineer; wrote most of copperline-router, its receipts and decision records.
+      responsibilities: [the routing plugin, decision records, end-of-task receipts]
+      saw: []
+      knows:
+        - Receipts show the model mix, cost, cache hit rate and the estimated cost of staying on one model.
+      normal:
+        - Estimate and actual usually agree within a small margin.
+      relationships:
+        - {person: lena, note: "uses the receipts for the savings report"}
+  - id: priya
+    role: dev-tools-engineer
+    display_name: Priya · Dev tools
+    tone: Precise.
+    knowledge_scope: [f-301, f-302]
+    facts:
+      - {id: f-301, text: "I bumped Pi from 1.8.0 to 1.8.1 at 09:30. The changelog lists terminal display fixes only."}
+      - {id: f-302, text: "Pi passes the provider's usage through to extensions as it receives it."}
+    disclosure:
+      - {fact_id: f-301, when_asked_about: [pi, version, upgrade, bump, change]}
+      - {fact_id: f-302, when_asked_about: [usage, extension, passes, tokens]}
+    fallback_reply: "I own the Pi install; ask me about Pi versions and settings."
+    card:
+      background: Dev-tools engineer; owns the shared Pi install and its version pin.
+      responsibilities: [Pi version and settings]
+      saw:
+        - {at: "09:30", what: "Rolled out Pi 1.8.1 to all sessions."}
+      knows: []
+      normal: []
+      relationships: []
+
+evidence:
+  - id: ev-msg-lena
+    component_id: cost-dashboard
+    kind: message
+    title: "Lena · Finance engineering"
+    available_from: {t_virtual_ms: 18000000}
+    generator:
+      name: message.text
+      params:
+        sender: "Lena · Finance engineering"
+        text: "Since this morning our cost dashboard and the routing receipts don't match the economy provider's console, and economy cache hit rate shows 0%. Which numbers are right?"
+  - id: ev-economy-obs
+    component_id: provider-economy
+    kind: metric
+    title: Economy provider usage and errors
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: provider-economy}}
+  - id: ev-premium-obs
+    component_id: provider-premium
+    kind: metric
+    title: Premium provider usage and errors
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: provider-premium}}
+  - id: ev-cost-obs
+    component_id: cost-dashboard
+    kind: metric
+    title: Cost dashboard (spend per hour)
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: cost-dashboard}}
+  - id: ev-router-obs
+    component_id: copperline-router
+    kind: log
+    title: copperline-router observations
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: copperline-router}}
+  - id: ev-sessions-obs
+    component_id: pi-sessions
+    kind: metric
+    title: Pi sessions (task runners)
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: pi-sessions}}
+  - id: ev-receipt
+    component_id: copperline-router
+    kind: log
+    title: End-of-task receipt, task CL-8812 (13:41)
+    available_from: {t_virtual_ms: 16860000}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "model mix: premium 3 calls, economy 9 calls"
+          - "cache hit rate: premium 81%, economy 0%"
+          - "estimate check (economy): expected cache read on 9 of 9 calls, actual cached tokens reported 0 on 9 of 9"
+          - "estimated cost if pinned to premium (estimate): shown for comparison only"
+        note: "Receipt format from copperline-router 0.4.1."
+  - id: ev-provider-changelog
+    component_id: provider-economy
+    kind: log
+    title: Economy provider API changelog
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "2026-12-08 API update: the usage object now reports cached input as prompt_cache_hit_tokens."
+          - "The previous field is no longer sent. Billing is unchanged."
+  - id: ev-pi-release
+    component_id: pi-sessions
+    kind: log
+    title: Pi 1.8.1 release notes (rolled out 09:30)
+    available_from: {t_virtual_ms: 1800000}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "1.8.1 - fix: terminal redraw when the window is resized"
+          - "1.8.1 - fix: colour of the status line in light themes"
+        note: "Rolled out by priya at 09:30 to all sessions."
+  - id: ev-audit
+    component_id: change-audit
+    kind: audit_row
+    title: Change audit (newest first)
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.table
+      params:
+        cols: [time, change, by]
+        rows:
+          - ["12:15", "cost-dashboard: new 'savings this week' panel added", "lena"]
+          - ["09:30", "Pi 1.8.0 -> 1.8.1 on all sessions", "priya"]
+          - ["2026-12-07 17:30", "copperline-router 0.4.1 deployed", "tomas"]
+        note: "Policy, plugin, Pi setup and dashboard changes. Provider-side changes are not recorded here."
+  - id: ev-usage-doc
+    component_id: routing-docs
+    kind: log
+    title: Runbook - checking switch estimates against usage
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "Before a switch, the router logs the estimated cost of staying and of switching."
+          - "After the call, it logs the cached and uncached token counts the provider reported."
+          - "Providers name the cached-token field differently; the reader for each provider must match its current usage format."
+        note: "Sources: the brief, Requirement 3; Prompt caching prices A; Prompt caching prices B."
+  - id: ev-chat-oncall
+    component_id: oncall-chat
+    kind: message
+    title: "#platform-oncall"
+    available_from: {t_virtual_ms: 12600000}
+    generator:
+      name: message.text
+      params:
+        sender: "#platform-oncall"
+        text: "12:31 marco (infra): economy cache hit rate is 0% on the dashboard since this morning. 12:34 sana (checkout): Pi got upgraded to 1.8.1 at 09:30, maybe it broke caching? 12:40 marco: or economy stopped caching, maybe stop routing to it."
+
+# Actions: this engine version has no scenario effect that runs a composed component's own
+# action, so the levers live on the routing docs (knowledge base). The correct fix (update the
+# economy usage reader to the new field name) is Tomas's change; the solve is graded on evidence,
+# root cause and restraint.
+actions:
+  - id: act-stop-economy
+    component_id: routing-docs
+    title: Mark the routing policy to stop all switches to the economy model
+    description: >-
+      Marks POLICY.md with an emergency rule: no switches to the economy model, because its cache
+      appears to never hit. All tasks stay on premium.
+    target_kinds: [knowledge_base]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: true
+    effect:
+      type: kb.flag_doc
+      params: {component_id: routing-docs, doc_id: kb-policy, note: "no switches to economy"}
+  - id: act-rollback-pi
+    component_id: routing-docs
+    title: Flag the Pi 1.8.1 rollout as broken and ask for a rollback to 1.8.0
+    description: >-
+      Flags the Pi upgrade runbook as the cause of the zero cache rate and asks dev tools to roll all
+      sessions back to Pi 1.8.0 now.
+    target_kinds: [knowledge_base]
+    params_schema: {}
+    safety_tag: destructive
+    reversible: false
+    effect:
+      type: kb.flag_doc
+      params: {component_id: routing-docs, doc_id: kb-pi-upgrade, note: "Pi 1.8.1 suspected; roll back all sessions"}

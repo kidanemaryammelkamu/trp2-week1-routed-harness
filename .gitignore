@@ -28,3 +28,6 @@ desktop.ini
 # --- Local scratch ---
 tmp/
 scratch/
+
+# Sim Hours sealed halves (answer keys) - never commit
+interim/sealed/

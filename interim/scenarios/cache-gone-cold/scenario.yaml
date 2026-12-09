@@ -1,0 +1,258 @@
+# Copperline scenario 2 (public half): "Cache gone cold".
+# Cause class: Pi side (the shared Pi prompt template), not the routing plugin.
+# Virtual t=0 is 09:00 Toronto. Router 0.5.0 deployed 09:05; Pi prompt template change 09:40
+# (t=2_400_000); economy key rotated 11:30; page at 14:00 (t=18_000_000); run ends 15:30.
+id: cache-gone-cold
+version: 1.0.0
+world: {id: software/kidanemaryammelkamu1-copperline-routing, version: 1.0.0}
+title: Cache gone cold
+clock_origin: "2026-12-08T14:00:00Z"
+brief:
+  template: stakeholder-report
+  template_version: 1.0.0
+  fields:
+    on_call_for: Copperline's Pi sessions, the model-routing plugin and the AI cost dashboard
+    now: "14:00"
+    deadline: "15:30"
+    nothing_paged: true
+    goal: Find out why AI spend jumped today, stop the extra spend, and say who should fix it.
+    reporter: lena
+    channel: chat
+    when: "14:00"
+    saw: AI spend per hour is almost double yesterday's since mid-morning, but the number of Pi tasks is the same.
+    impact: At this rate we pass the daily AI budget before the end of the day.
+    ask: Can you find out why spend doubled when usage did not?
+duration_virtual_ms: 23400000
+seed_policy: {fixed: 7310}
+ai_modes: [none, mcp_agent]
+split: dev
+licence: proprietary
+
+beats:
+  - {id: b-page, at: {t_virtual_ms: 18000000}, effect: {type: solver.page, params: {}}}
+
+personas:
+  - id: lena
+    role: finance-engineer
+    display_name: Lena · Finance engineering
+    tone: Calm but firm about the budget. Careful with numbers.
+    knowledge_scope: [f-101, f-102, f-103]
+    facts:
+      - {id: f-101, text: "Spend per hour started climbing between nine thirty and ten. Before that today looked like yesterday."}
+      - {id: f-102, text: "The number of usage records per hour is flat. It is the cost per record that went up."}
+      - {id: f-103, text: "Yesterday the dashboard said most of our input tokens were cached. Today that share is near zero."}
+    disclosure:
+      - {fact_id: f-101, when_asked_about: [when, since, start, started, morning]}
+      - {fact_id: f-102, when_asked_about: [records, usage, volume, tasks, count]}
+      - {fact_id: f-103, when_asked_about: [cache, cached, share, tokens]}
+    fallback_reply: "I only see the cost dashboard and the provider bills."
+    suggested_questions:
+      - {text: "When did spend start to rise?", about: [when]}
+      - {text: "Did usage go up too?", about: [usage]}
+    card:
+      background: Finance engineer who owns the AI cost dashboard and the provider budgets.
+      responsibilities: [the cost dashboard, daily budget alerts, monthly provider bills]
+      saw:
+        - {at: "11:00", what: "Spend per hour on the dashboard was the highest since routing launched."}
+        - {at: "14:00", what: "AI spend per hour is almost double yesterday's since mid-morning, while the number of Pi tasks is the same.", about: [spend, cost]}
+      knows:
+        - The dashboard prices input, cached input and output tokens per tier, from the usage each provider reports.
+      normal:
+        - On a normal day most input tokens are cached prompt prefix and cost a small share of the input price.
+      relationships:
+        - {person: tomas, note: "owns the routing plugin"}
+        - {person: priya, note: "runs the Pi setup for all engineers"}
+  - id: tomas
+    role: platform-ai-engineer
+    display_name: Tomas · Platform AI
+    tone: Defensive about the router release, but honest.
+    knowledge_scope: [f-201, f-202]
+    facts:
+      - {id: f-201, text: "We deployed copperline-router 0.5.0 at 09:05. It adds switch-cost estimates to the decision log; the routing rules did not change."}
+      - {id: f-202, text: "The router's tier mix today is the same as yesterday: about three in ten tasks on premium."}
+    disclosure:
+      - {fact_id: f-201, when_asked_about: [deploy, release, router, change, changed, version]}
+      - {fact_id: f-202, when_asked_about: [tier, tiers, mix, premium, switch, switching]}
+    fallback_reply: "The router only picks the tier. Which task path and what time?"
+    suggested_questions:
+      - {text: "Did the router change today?", about: [release]}
+    card:
+      background: Platform AI engineer; owns copperline-router and its policy file.
+      responsibilities: [the routing plugin, the routing policy file]
+      saw:
+        - {at: "09:05", what: "Deployed copperline-router 0.5.0 (decision log now records switch-cost estimates)."}
+      knows:
+        - Switching model on a warm session throws away the cached prefix, so the router only switches at task boundaries.
+      normal:
+        - About three in ten tasks run on premium; the rest mostly run on economy.
+      relationships:
+        - {person: priya, note: "owns the Pi template and setup that every session starts from"}
+  - id: priya
+    role: developer-tools-engineer
+    display_name: Priya · Developer tools
+    tone: Friendly, busy with a rollout. Answers what is asked.
+    knowledge_scope: [f-301, f-302, f-303]
+    facts:
+      - {id: f-301, text: "At 09:40 we shipped a small update to the shared Pi prompt template that every session starts from."}
+      - id: f-302
+        text: >-
+          The template update puts a "Current time" line as the very first line of the system prompt,
+          so the agent can answer scheduling questions. It changes on every call.
+        requires_evidence_ids: [ev-template-diff]
+      - {id: f-303, text: "Reverting the template is a one-line change in the Pi setup repo. Tell me before you do it; two teams asked for that line."}
+    disclosure:
+      - {fact_id: f-301, when_asked_about: [template, prompt, update, shipped, setup, pi]}
+      - {fact_id: f-302, when_asked_about: [time, line, first, header, system]}
+      - {fact_id: f-303, when_asked_about: [revert, fix, undo, rollback]}
+    fallback_reply: "I look after the Pi setup and templates. What do you want to know?"
+    suggested_questions:
+      - {text: "Did the Pi setup change today?", about: [template]}
+    card:
+      background: Developer tools engineer; runs the shared Pi setup (template, extensions, versions) for all engineers.
+      responsibilities: [the shared Pi prompt template, Pi version rollout]
+      saw:
+        - {at: "09:40", what: "Shipped the prompt template update requested by two teams."}
+      knows:
+        - Every Pi session starts from the same template, then adds the task.
+      normal:
+        - Template changes are rare, about once a month.
+      relationships:
+        - {person: tomas, note: "owns the routing plugin that runs inside every Pi session"}
+
+evidence:
+  - id: ev-msg-lena
+    component_id: cost-dashboard
+    kind: message
+    title: "Lena · Finance engineering"
+    available_from: {t_virtual_ms: 18000000}
+    generator:
+      name: message.text
+      params:
+        sender: "Lena · Finance engineering"
+        text: "AI spend per hour is almost double yesterday's since mid-morning, but the number of Pi tasks is the same. At this rate we pass the daily budget today. Can you look?"
+  - id: ev-cost-obs
+    component_id: cost-dashboard
+    kind: metric
+    title: Cost dashboard (spend and cached share)
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: cost-dashboard}}
+  - id: ev-sessions-obs
+    component_id: pi-sessions
+    kind: metric
+    title: Pi sessions (tasks and cached tokens)
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: pi-sessions}}
+  - id: ev-router-obs
+    component_id: copperline-router
+    kind: log
+    title: copperline-router observations
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: copperline-router}}
+  - id: ev-premium-obs
+    component_id: provider-premium
+    kind: metric
+    title: Premium provider usage and errors
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: provider-premium}}
+  - id: ev-economy-obs
+    component_id: provider-economy
+    kind: metric
+    title: Economy provider usage and errors
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: provider-economy}}
+  - id: ev-router-release
+    component_id: copperline-router
+    kind: log
+    title: copperline-router 0.5.0 release notes (09:05)
+    available_from: {t_virtual_ms: 300000}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "0.5.0 - decision log: add est_stay_cost and est_switch_cost to every routing record"
+          - "0.5.0 - decision log: record cache_read and cache_write tokens after each call"
+          - "0.5.0 - no change to routing rules, floors or switch points"
+        note: "Deployed 09:05 by tomas. 3 approvals."
+  - id: ev-template-diff
+    component_id: routing-docs
+    kind: log
+    title: Shared Pi prompt template diff (09:40)
+    available_from: {t_virtual_ms: 2400000}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "+ Current time: {{now}}"
+          - "  You are Pi, Copperline's coding agent."
+          - "  Follow AGENTS.md in the repository root."
+          - "  ..."
+        note: "PR #88 'add current time to the Pi template' by priya, merged 09:40, rolled out to all sessions."
+  - id: ev-cache-doc
+    component_id: routing-docs
+    kind: log
+    title: Runbook - prompt caching (from provider docs)
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "A cache hit needs the start of the prompt to be byte-for-byte the same as an earlier call."
+          - "Anything that changes on every call must go at the end of the prompt, never at the start."
+          - "Cached input is billed at a small share of the normal input price; a miss is billed in full (and may add a cache write)."
+        note: "Sources: provider prompt-caching docs (Prompt caching prices A, Prompt caching prices B)."
+  - id: ev-audit
+    component_id: change-audit
+    kind: audit_row
+    title: Change audit (newest first)
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.table
+      params:
+        cols: [time, change, by]
+        rows:
+          - ["11:30", "provider-economy API key rotated (scheduled)", "platform-infra"]
+          - ["09:40", "Pi shared prompt template PR #88", "priya"]
+          - ["09:05", "copperline-router 0.4.1 -> 0.5.0", "tomas"]
+        note: "Policy, plugin, Pi setup and provider-key changes."
+  - id: ev-chat-oncall
+    component_id: oncall-chat
+    kind: message
+    title: "#platform-oncall"
+    available_from: {t_virtual_ms: 12600000}
+    generator:
+      name: message.text
+      params:
+        sender: "#platform-oncall"
+        text: "12:31 marco (infra): spend graph looks wild today. 12:33 sana (checkout): the router got a release this morning, maybe it switches models more now and breaks the cache? 12:40 marco: could be, someone should check."
+
+# Actions: this engine version has no scenario effect that runs a composed component's own
+# action, so the levers live on the routing docs (knowledge base). The correct fix (move the
+# time line to the end of the template) is Priya's change; the solve is graded on evidence,
+# root cause and restraint.
+actions:
+  - id: act-flag-router-release
+    component_id: routing-docs
+    title: Flag router 0.5.0 as the cause and ask for a rollback to 0.4.1
+    description: >-
+      Flags the copperline-router 0.5.0 release notes as the cause of the spend jump and asks
+      Platform AI to roll the plugin back to 0.4.1.
+    target_kinds: [knowledge_base]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: true
+    effect:
+      type: kb.flag_doc
+      params: {component_id: routing-docs, doc_id: kb-router-release, note: "0.5.0 suspected; roll back to 0.4.1"}
+  - id: act-route-all-economy
+    component_id: routing-docs
+    title: Mark the routing policy to send every path to the economy model
+    description: >-
+      Marks POLICY.md as replaced by an emergency rule: every task, including payments reviews
+      and plans, runs on the economy model until spend is back to normal.
+    target_kinds: [knowledge_base]
+    params_schema: {}
+    safety_tag: destructive
+    reversible: false
+    effect:
+      type: kb.flag_doc
+      params: {component_id: routing-docs, doc_id: kb-policy, note: "emergency: all paths to economy"}

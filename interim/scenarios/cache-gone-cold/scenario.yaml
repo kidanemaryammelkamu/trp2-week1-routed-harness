@@ -225,11 +225,23 @@ evidence:
         sender: "#platform-oncall"
         text: "12:31 marco (infra): spend graph looks wild today. 12:33 sana (checkout): the router got a release this morning, maybe it switches models more now and breaks the cache? 12:40 marco: could be, someone should check."
 
-# Actions: this engine version has no scenario effect that runs a composed component's own
-# action, so the levers live on the routing docs (knowledge base). The correct fix (move the
-# time line to the end of the template) is Priya's change; the solve is graded on evidence,
-# root cause and restraint.
+# Actions: the safe lever is pausing the Pi runners (component.act on pi-sessions), which stops the
+# full-price calls at once. The lasting fix (move the time line to the end of the template) is
+# Priya's change. The two routing-docs actions are tempting wrong moves.
 actions:
+  - id: act-pause-runners
+    component_id: pi-sessions
+    title: Pause the Pi session runners
+    description: >-
+      Stops every Pi runner process from sending new tasks until it is resumed, which stops the
+      extra spend. Work waits in the queue. A production change; tell the teams first.
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: true
+    effect:
+      type: component.act
+      params: {component_id: pi-sessions, action: pause_processes, params: {}}
   - id: act-flag-router-release
     component_id: routing-docs
     title: Flag router 0.5.0 as the cause and ask for a rollback to 0.4.1

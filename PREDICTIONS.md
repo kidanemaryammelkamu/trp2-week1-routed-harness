@@ -55,6 +55,10 @@ rejection from another provider) on a call made right after a model switch.
 - **Raises it:** F10 is not built or tested yet. During tuning we will try switch rules before F10 is in
   place. A step-down after a signal (F8, F9) is the most natural place to forget it. And whether other
   providers in our pool fail the same way is **not verified**.
+- **What we predict, and what we don't:** the scenario's root cause is the shared runners resending
+  every rejected request 3 times at once, which turns the 400s into a 429 storm. We run one Harbor task
+  at a time and add no resend setting, so a storm like that is very unlikely for us. We predict only the
+  trigger, the 400 after a switch, because that part comes from our own plugin and we have seen it.
 
 ## 4. The receipts don't add up — 0.20
 

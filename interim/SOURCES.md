@@ -35,25 +35,28 @@ Plugin feature ids (F1…F15) are from `notes/DESIGN_SKETCH.md`.
 | Decoy: router 0.5.0 (09:05) changed only logging, and the model mix is unchanged. | Scenario evidence `ev-router-release`, `ev-router-obs`, `ev-audit` |
 | Simulated effect (Sim Hours world, not a real run): pi-sessions `cached_tokens` fall to 0; spend per 5 min rises from about 124 to about 234 in the simulator. | Sim Hours `world_simulate` on our world with fault `prompt_prefix_changed` |
 
-## Scenario 3 — "Reruns that never pass" (cause: Pi + provider, triggered by a plugin switch) — **based on what we observed**
+## Scenario 3 — "Reruns that never pass" (cause: Pi side, the shared runners; triggered by a plugin switch) — **based on what we observed**
 
-**Mechanism:** a new step-down rule switches model right after a tool result (a `continuation` call). Pi drops the thought signature written by the previous model, and the economy provider rejects the history with HTTP 400 "missing thought_signature". Pi retries the failed request and CI reruns the failed task, but every retry sends the same history, so none can pass. The extra requests push the economy provider into 429 rate limiting for other teams.
+**Mechanism:** since routing policy v4, a step-down rule switches model right after green tests, on a `continuation` call. Pi drops the thought signature written by the previous model, and the economy provider rejects the history with HTTP 400 "missing thought_signature" — the same error we saw ourselves. To hide these failures, the shared Pi runners were changed at 10:05 to resend every rejected request 3 more times at once, with no delay. A 400 like this fails the same way every time, so the copies never pass; they push the economy key over its per-minute limit, come back as 429, and are copied again. Load explodes and other teams are rate-limited. The fast safe step is to pause the runners; the owner (dev tools) then turns the resend change off, and the plugin owner adds the no-switch rule.
 
 | Claim in the scenario | Source |
 |---|---|
 | The exact 400 error text after a switch on a continuation. | **Observed:** `experiments/switch-test/out/stdout-setmodel.txt`, `stdout-virtual.txt` (Pi 1.8.0, Gemini free tier) |
 | A plugin's model change applies at the next call. | **Pi extensions** (`pi.setModel`, `model_select`); observed (`trace-setmodel.jsonl`, `trace-virtual.jsonl`) |
 | Pi drops thinking blocks from another model after a switch; keeping the model for a continuation keeps caches and thinking signatures valid. | The brief, Requirement 5; Pi docs `virtual-models.md` L84 and Pi CHANGELOG 1.3.0 (see `notes/PI_RECON.md` §7) |
-| Pi re-sends a failed request (`request.reason = "retry"`). | Pi docs `virtual-models.md` L77–82 (`notes/PI_RECON.md`). How many times Pi retries a 400: **not verified** (our test run ended after the 400). |
-| A provider returns 429 when requests per minute exceed the plan limit. | **Gateway free-tier limits** (free-tier request limits). The numbers in the scenario's provider notice (60 → 40 per minute) are part of the fictional world, not a real provider's limits. |
-| Decoy: the provider limit change on 1 Dec happened days before the failures, and the 400 errors come before the 429s. | Scenario evidence `ev-provider-notice`, `ev-session-error`, `ev-economy-obs`, `ev-audit` |
+| Sending the same history again gives the same 400. | Inferred from the error: the provider rejects the history itself, which a resend does not change. A real resend was **not verified** (our test run ended after the 400). |
+| Resending failed requests at once, with no delay, multiplies load ("retry storm"). | Sim Hours library component `software/task-runner@1.0.0`, fault `retry_storm` (retries are copied only for 429 answers in the simulator). The runner settings change (`resend_rejected: 3`, `resend_delay_ms: 0`) is part of the fictional world. |
+| A provider returns 429 when requests per minute exceed the plan limit. | **Gateway free-tier limits** (free-tier request limits). The numbers in the scenario's provider notice (120 → 15 per minute) are part of the fictional world, not a real provider's limits. |
+| Decoy: the provider limit cut on 1 Dec happened a week before; with the old load the key stayed under 15 per minute, and the jump in 429s starts at 10:10, right after the runner change. | Scenario evidence `ev-provider-notice`, `ev-chat-oncall`, `ev-sessions-obs`, `ev-economy-obs`, `ev-runner-change` |
 | Our plugin design answer: F10 no-switch rule ("never switch on a continuation that answers a tool call made by another model"). | `notes/DESIGN_SKETCH.md` F10 |
 
 ## Scenario 4 — "The receipts don't add up" (cause: a model provider)
 
-**Mechanism:** the economy provider renamed the cached-token field in its usage report. Readers that use
-the old name record zero cached tokens, so the routing receipts and the cost dashboard drift from the
-provider's bill, and the router's stay/switch estimates can no longer be checked against actual usage.
+**Mechanism:** the economy provider made API v2 the default for the account. v2 renames the usage
+fields (`input_tokens`, `output_tokens`, `cache_read_tokens`). Readers that use the old names record
+zero cached tokens, so the routing receipts and the cost dashboard drift from the provider's bill, and
+the router's stay/switch estimates can no longer be checked against actual usage. The safe fix is to
+pin API v1 until the readers are updated.
 
 | Claim in the scenario | Source |
 |---|---|
@@ -61,5 +64,5 @@ provider's bill, and the router's stay/switch estimates can no longer be checked
 | Providers report cached input in their own usage fields, with their own names and prices. | **Prompt caching prices A**; **Prompt caching prices B** |
 | The router must log estimates before a switch and the provider-reported cached/uncached tokens after it. | The brief, Requirement 3; our design F5, F12 |
 | Pi passes usage to extensions as `input`, `cacheRead`, `cacheWrite`, `output`, `cost`; Pi fills `cost` from its catalog (`totalFromProvider: false`). | **Observed:** `experiments/switch-test/out/trace-setmodel.jsonl` (`notes/PI_RECON.md` §7) |
-| A usage-field rename breaks readers silently. | Sim Hours library component `software/llm-provider@1.0.0`, fault `usage_fields_renamed`. The changelog text in the scenario is part of the fictional world. |
+| A usage-field rename breaks readers silently. | Sim Hours library component `software/llm-provider@1.0.0`, fault `usage_fields_renamed`. The changelog text, the v2 field names and the "pin v1" option are part of the fictional world, not a real provider's API. |
 | Decoy: Pi 1.8.1 (09:30) changed only terminal display, and the premium numbers stay correct after it. | Scenario evidence `ev-pi-release`, `ev-premium-obs`, `ev-audit` |

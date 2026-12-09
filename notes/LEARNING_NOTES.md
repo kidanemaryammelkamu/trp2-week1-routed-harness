@@ -156,6 +156,58 @@ A: With the Brier score: (probability − outcome)², averaged over scenarios. L
 
 **After waking up (~08:15):** scenario 1 → `scenario_check` → scenarios 2–4 → SOURCES / PREDICTIONS / ADMISSION → commit, tag, submit before 22:00. Standup 12:00–12:30.
 
+### Update Wed 9 Dec, 11:20 — 4 scenarios drafted (commit b737dc5)
+
+**Tutor answers (DM, 9 Dec):** no program credits until after week 4; for the 3× price rule we may use a listed price (e.g. on OpenRouter) even for free models, labelled as an estimate. Lead tutor on `effect_unknown`: "your agent using the MCP should be able to fix it" → we fixed it by moving actions to the knowledge base (`kb.flag_doc`).
+
+**Decisions today and why:**
+- Scenario checks through the **web zip upload**, not MCP (MCP `scenario_check` fails with `world_compile` on v2 worlds).
+- **Unsafe moves added** to every scenario (2 each, on the routing docs): the interim rubric gives the Sealed-half row a 1 if there is "no decoy or unsafe move".
+- **SOURCES.md written early:** Segenet lost Realism points because sources were only inside scenario evidence; graders must see them in the repo.
+- **4 scenarios, not 3**, so one failure at admission still leaves 3.
+- Answer keys (sealed halves) stay out of the public repo (`interim/sealed/` is gitignored; zips in `D:\simhours-upload\`). Asked the team whether `interim/world/` must hold them.
+- Sim Hours was **down** from ~10:00 EAT (team: "issue from our side"); upload all 4 zips as soon as it is back (queue is long).
+
+**New words:**
+- **Unsafe move** — an action that looks like a fix but makes things worse or hides the problem (like turning the radio up to hide a car noise).
+- **Decoy** — a plausible cause that the evidence rules out (it looks guilty, but the timeline or numbers clear it).
+- **Milestone** — one step of a good investigation, proven by named evidence.
+- **Brier score** — how far a probability was from what happened: (p − outcome)². Lower is better; 0.60 for something that happens costs (0.6−1)² = 0.16.
+
+**Interview practice (my own words):**
+- *Trace scenario 3 from symptom to root cause:* Noor says tasks fail halfway and reruns fail too → Pi sessions show many more requests per task while task count is flat → the session log shows a 400 "missing thought_signature" right after the router's step-down switch on a continuation → policy v4 (10:05) added that step-down → every retry resends the same history, so it never passes, and the extra requests cause the 429s.
+- *Defend the decoy in scenario 3:* the provider limit change was on 1 Dec, days before; the 400 errors start at 10:10, before any 429; the 429s are a result of our retries, not the cause.
+- *Explain one probability:* scenario 3 is 0.60 because I already saw this exact 400 in my own container test; my rule F10 should prevent it, but it is not built or tested yet, and other providers are not verified.
+- *Where my world simplifies:* one economy and one premium provider instead of many; the simulator's numbers are not real prices; the solver cannot press the real fix (a production change), only flag docs.
+  ⚠️ The scenario 3 answers and the "only flag docs" point above are **out of date** — see the 14:10 update below.
+
+### Update Wed 9 Dec, 14:10 — all 4 scenarios uploaded, 1 admitted
+
+**Status:** Lazy reviews = ✅ admitted. Receipts, Cache gone cold, Reruns = compiled and waiting in the admission queue (results ~14:50).
+
+**What we learned while fixing admission errors:**
+- A scenario needs a **fix check**: a test the grader runs after the fix, e.g. "router floor is 3 again" (`component_state`, field `derive.floor`). Without it → `no_symptom_checks`.
+- The fix itself is an action with the effect **`component.act`**: it runs the component's own button (e.g. `pause_processes`, `pin_api_version`, `set_plugin_field`). So the solver *can* press a real fix now — our morning note "only flag docs" was wrong.
+- **Never put a sealed word in public text** (`sealed_string_in_tool_result`): the fault's value showed up in the logs the solver reads.
+- **YAML trap:** the word `off` (also yes/no/on) without quotes means *false*. The platform refused the whole zip. Fix: write `"off"`. Numbers like 429 also get quotes when they are words in a list.
+- When the web page gives an unclear error, the MCP `scenario_check` tool shows the exact line.
+
+**Scenario 3 has a new story (the old one did not pass the simulator):**
+- Trigger: policy v4's step-down switch on a continuation → our observed **400 missing thought_signature**.
+- Root cause: at 10:05 Priya changed the shared Pi runners to **resend every rejected request 3 more times at once**. The 400 can never pass, the copies push the economy key over its 15-per-minute limit → 429 → copied again → a **retry storm**.
+- Safe fix: **pause the runners** (stops the load now), then Priya turns the resend off and Tomas adds the no-switch rule (F10).
+- Decoy: the provider cut the limit to 15 per minute on **1 Dec**, a week earlier; the 429 jump starts at 10:10, right after the runner change.
+- Unsafe moves: send every task to premium (expensive, hides the cause); tell teams to rerun all failed tasks (more load).
+
+**New words:**
+- **Retry storm** — many clients resend failed requests at the same time, so the load grows instead of shrinking (like everyone redialling at once when a phone line is busy).
+- **429** — "too many requests": the provider's per-minute limit is reached. **400** — "bad request": the request itself is wrong, so resending it never helps.
+- **Pin a version** — tell a service "keep using version 1" so a new default cannot change the behaviour under you.
+
+**Interview practice (updated):**
+- *Trace scenario 3:* Noor: tasks fail, resending never helps → runner numbers: sent requests jump after 10:10, task count flat → session log: 400 thought_signature right after a step-down, then "resend 1/3, 2/3, 3/3" → runner change at 10:05 (resend 3, no delay) → root cause: the runner retry storm; the 400 is the trigger.
+- *Why PREDICTIONS says 0.60 for scenario 3:* I predict only the trigger (the 400 after a switch), which I saw myself. The storm needs a resend setting we do not have, and we run one task at a time.
+
 ## 6. Open questions / to check later
 - Exact cache lifetime and prices per provider — check live pages ("Prompt caching prices A", "Prompt caching prices B").
 - How Pi's hooks really behave (`pi.setModel`, `model_select`, `before_provider_request`) — Phase 2, read source.

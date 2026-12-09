@@ -14,10 +14,10 @@ Public halves are committed in `interim/scenarios/<id>/scenario.yaml`. Sealed ha
 
 | # | Scenario id | Title | Cause class | Compile check | Admission (6 checks) | Date / time (EAT) |
 |---|---|---|---|---|---|---|
-| 1 | `lazy-reviews` | Lazy reviews on payments | our plugin | TODO | TODO | TODO |
-| 2 | `cache-gone-cold` | Cache gone cold | Pi | TODO | TODO | TODO |
-| 3 | `failing-reruns` | Reruns that never pass | Pi + provider (observed by us) | TODO | TODO | TODO |
-| 4 | `usage-mismatch` | The receipts don't add up | provider | TODO | TODO | TODO |
+| 1 | `lazy-reviews` | Lazy reviews on payments | our plugin | passed | **admitted** | 9 Dec |
+| 2 | `cache-gone-cold` | Cache gone cold | Pi (shared prompt template) | passed | queued (13:57: #81) — TODO result | 9 Dec |
+| 3 | `failing-reruns` | Reruns that never pass | Pi (shared runners), triggered by a plugin switch; rests on our observed 400 | passed (13:56) | queued (13:57: #109) — TODO result | 9 Dec |
+| 4 | `usage-mismatch` | The receipts don't add up | provider | passed | queued (13:57: #36) — TODO result | 9 Dec |
 
 The six admission checks: schema and lints; the oracle solves it 5 times and reaches the high tier with
 the right root cause; a no-op run shows no drift; the baselines (abstain, blame the latest change) fail;
@@ -25,18 +25,27 @@ the browser view works; nothing from the sealed half leaks into what the solver 
 
 ## Notes on how the scenarios are built (platform limits we met)
 
-1. **Actions on composed components.** Our first upload of scenario 1 gave four errors
-   `actions[i].effect.type: effect_unknown`: the catalog's 48 action effects act only on built-in unit
-   kinds, and none runs a library component's own action. So the solver's levers sit on the one built-in
-   unit that has an action, the routing docs (`knowledge_base`, effect `kb.flag_doc`). Each scenario
-   offers two tempting **unsafe** moves there (listed in the sealed half). The correct fix in each scenario
-   is a production change owned by a named person (Tomas or Priya), so the solve is graded on milestones,
-   root cause and restraint, not on a fix check. We asked the lead tutor about this on Slack (9 Dec).
-2. **MCP `scenario_check`** returned `world_compile` for every scenario on our v2 world, so all checks
-   were run through the web upload instead.
-3. **Sim Hours outage, 9 Dec morning (EAT).** The service was overloaded or down from about 10:00 EAT
-   (team confirmed "an issue from our side"). Scenario 1's first admission run was queued before the outage.
+1. **Fix actions on library components.** Our first tries used effect types that do not exist
+   (`effect_unknown`). The working form is the `component.act` effect, which runs a library component's
+   own action (for example `set_plugin_field` on the router, `pin_api_version` on a provider,
+   `pause_processes` on the runners). Each root cause has a `component_state` fix check that reads the
+   component after the fix (`derive.floor`, `derive.version`, `state.paused`). Each scenario also offers
+   two tempting **unsafe** moves (listed in the sealed half), mostly on the routing docs
+   (`knowledge_base`, effect `kb.flag_doc`).
+2. **Checking routes.** Admission runs were started from the web page (**Import & check → Upload
+   package (zip) → Check → Save drafts → Check** per scenario). The MCP `scenario_check` tool was used
+   only to get a detailed compile error when the web page refused a zip.
+3. **Sim Hours outage, 9 Dec morning (EAT).** The service was overloaded or down from about 10:00 to
+   11:20 EAT (team confirmed "an issue from our side").
 
 ## Re-runs
 
-TODO: any scenario that failed and was fixed, with the error and the change made.
+| Scenario | Error | Change made |
+|---|---|---|
+| 1 `lazy-reviews` | `no_symptom_checks` | added a fix check on the router |
+| 1 `lazy-reviews` | `sealed_string_in_tool_result` | removed the fault parameter whose value (the new key name) leaked into what the solver sees |
+| 1 `lazy-reviews` | `recorded_check_without_stack`, `root_cause_on_component_unchecked` (with a `probe_value` check) | switched to a `component_state` check plus a `component.act` fix action |
+| 4 `usage-mismatch` | `card_normal_missing` (persona card) | filled Priya's card (`knows`, `normal`, `relationships`) |
+| 3 `failing-reruns` | zip refused at compile; the MCP check showed "YAML 1.1 boolean (yes/no/on/off) is not allowed" | quoted the word `"off"` in a persona's topic list; also quoted `"429"` and made card times `HH:MM` |
+
+TODO: add any failure from the queued admission runs of scenarios 2, 3 and 4.

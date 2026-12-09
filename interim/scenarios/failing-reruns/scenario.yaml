@@ -1,7 +1,8 @@
 # Copperline scenario 3 (public half): "Reruns that never pass".
-# Based on behaviour we observed ourselves (experiments/switch-test/out): after a model switch on the
+# Rests on behaviour we observed ourselves (experiments/switch-test/out): after a model switch on the
 # call that answers a tool call, Gemini rejects the request with HTTP 400 "missing thought_signature".
-# Virtual t=0 is 09:00 Toronto. Policy v4 merged 10:05 (t=3_900_000); first failures ~10:10
+# Here a quick "retry at once" change, made to hide those failures, multiplies the load instead.
+# Virtual t=0 is 09:00 Toronto. Retry change rolled out 10:05 (t=3_900_000); storm from ~10:10
 # (t=4_200_000); page at 11:30 (t=9_000_000); run ends 13:00 (t=14_400_000).
 id: failing-reruns
 version: 1.0.0
@@ -16,13 +17,13 @@ brief:
     now: "11:30"
     deadline: "13:00"
     nothing_paged: true
-    goal: Find out why Pi tasks keep failing and rerunning, stop the extra load, and say who should fix it.
+    goal: Find out why Pi tasks keep failing and why load on the economy provider exploded, stop the extra load, and say who should fix it.
     reporter: noor
     channel: chat
     when: "11:30"
-    saw: Since about 10:10 many Pi tasks on the ledger repo fail halfway with an error, and the automatic reruns fail the same way.
-    impact: Ledger work is blocked, and other teams say their Pi sessions are slow and get "too many requests" errors.
-    ask: Can you find out why the tasks fail and why the reruns never pass?
+    saw: Since about 10:10 our Pi tasks get "too many requests" errors all the time, and tasks that failed this morning still fail when they are sent again.
+    impact: Ledger work is blocked, and other teams' Pi sessions are slow and rate-limited too.
+    ask: Can you find out why everything is rate-limited now and why resending never helps?
 duration_virtual_ms: 14400000
 seed_policy: {fixed: 5517}
 ai_modes: [none, mcp_agent]
@@ -39,47 +40,46 @@ personas:
     tone: Frustrated, short answers. Not a routing expert.
     knowledge_scope: [f-101, f-102, f-103]
     facts:
-      - {id: f-101, text: "The first failed tasks were a little after ten. Before ten everything passed."}
-      - {id: f-102, text: "Tasks fail after Pi has already run a command or a test. Pure questions with no tools still work."}
-      - {id: f-103, text: "Every rerun dies at the same point with the same error. It never gets further."}
+      - {id: f-101, text: "We had a few failed tasks since yesterday, with a 400 error. Since about ten past ten it is mostly 'too many requests' instead."}
+      - {id: f-102, text: "The 400 failures happen after Pi has already run a command or a test. Pure questions with no tools still work."}
+      - {id: f-103, text: "A task that failed with the 400 fails again at the same point every time it is sent again."}
     disclosure:
-      - {fact_id: f-101, when_asked_about: [when, since, start, started, first]}
-      - {fact_id: f-102, when_asked_about: [which, where, point, tools, command, test]}
-      - {fact_id: f-103, when_asked_about: [rerun, reruns, again, same, retry]}
-    fallback_reply: "I just see the task fail and the rerun fail. I did not change anything."
+      - {fact_id: f-101, when_asked_about: [when, since, start, started, first, "429"]}
+      - {fact_id: f-102, when_asked_about: [which, where, point, tools, command, test, "400"]}
+      - {fact_id: f-103, when_asked_about: [rerun, reruns, again, same, retry, resend]}
+    fallback_reply: "I just see tasks fail and fail again. I did not change anything."
     suggested_questions:
       - {text: "When did the failures start?", about: [when]}
       - {text: "At what point does a task fail?", about: [point]}
     card:
-      background: Engineer on the ledger team; runs most of her work through Pi tasks in CI.
+      background: Engineer on the ledger team; runs most of her work through Pi tasks.
       responsibilities: [ledger services, the ledger repo's CI jobs]
       saw:
-        - {at: "10:14", what: "A Pi task ran the ledger tests, they passed, and then the task stopped with a 400 error."}
-        - {at: "11:30", what: "Since about 10:10 many Pi tasks on the ledger repo fail halfway with an error, and the automatic reruns fail the same way.", about: [fail, failing, error]}
+        - {at: "11:30", what: "Since about 10:10 our Pi tasks get 'too many requests' errors all the time, and failed tasks still fail when sent again.", about: [fail, failing, error, rate]}
       knows:
-        - Failed Pi tasks in CI are rerun automatically.
+        - Pi tasks are sent by a pool of runner processes shared by all teams.
       normal:
         - A normal ledger task finishes in one go, in a few minutes.
       relationships:
         - {person: tomas, note: "owns the routing plugin and its policy"}
-        - {person: priya, note: "owns the shared Pi setup in dev-tools"}
+        - {person: priya, note: "owns the shared Pi runners in dev-tools"}
   - id: tomas
     role: platform-ai-engineer
     display_name: Tomas · Platform AI
     tone: Helpful, keen on saving money. Answers what is asked.
     knowledge_scope: [f-201, f-202, f-203]
     facts:
-      - {id: f-201, text: "We merged policy v4 at 10:05. It adds a step-down rule: once the tests pass, the next call steps down to the economy model."}
+      - {id: f-201, text: "Policy v4 went in yesterday afternoon. Once tests pass, the next call steps down to the economy model."}
       - id: f-202
         text: >-
-          The router log shows the step-down firing right after a tool result, in the middle of a task,
-          and the very next call to the economy model coming back with status 400.
+          The router log shows provider 429s only on the economy model, and they jump after ten. The
+          tier mix of new tasks has not changed since this morning.
         requires_evidence_ids: [ev-router-obs]
-      - {id: f-203, text: "I can make the plugin switch only when a new user message starts, not after a tool result. It is a production change, so tell me before you want it."}
+      - {id: f-203, text: "I know about the 400 after a step-down; I plan to switch only when a new user message starts. That does not explain a flood of 429s."}
     disclosure:
-      - {fact_id: f-201, when_asked_about: [policy, change, changed, merged, v4, rule]}
-      - {fact_id: f-202, when_asked_about: [log, router, switch, step, economy]}
-      - {fact_id: f-203, when_asked_about: [fix, only, setting, safe]}
+      - {fact_id: f-201, when_asked_about: [policy, change, changed, v4, rule, step]}
+      - {fact_id: f-202, when_asked_about: [log, router, "429", economy, tier]}
+      - {fact_id: f-203, when_asked_about: ["400", signature, switch, fix]}
     fallback_reply: "The router does a lot. Which task, and what time?"
     suggested_questions:
       - {text: "Did routing change today?", about: [change]}
@@ -87,42 +87,43 @@ personas:
       background: Platform AI engineer; wrote most of copperline-router and owns policy.yaml.
       responsibilities: [the routing plugin, the routing policy file, POLICY.md]
       saw:
-        - {at: "10:05", what: "Merged policy v4 with the new step-down rule."}
+        - {at: "09:00", what: "Policy v4 with the step-down rule, merged yesterday afternoon, is live on all sessions.", about: [policy, v4]}
       knows:
         - A model change made by the plugin takes effect at the next call Pi makes.
       normal:
-        - Most switches used to happen at the start of a task, when the engineer sends a message.
+        - Most tasks run on the economy model; reviews and plans run on premium.
       relationships:
-        - {person: priya, note: "owns the shared Pi setup"}
+        - {person: priya, note: "owns the Pi runners"}
   - id: priya
     role: dev-tools-engineer
     display_name: Priya · Dev tools
-    tone: Precise, likes to see the exact error text.
+    tone: Precise, a bit defensive about her quick fix.
     knowledge_scope: [f-301, f-302, f-303]
     facts:
-      - {id: f-301, text: "Pi sends a failed request again on its own, and CI reruns a failed task from the start. Neither changes the conversation that is sent."}
+      - {id: f-301, text: "At 10:05 I rolled out a runner change: when a request is rejected, send it again at once, up to three times, so the 400 failures would clear by themselves."}
       - id: f-302
         text: >-
-          That 400 says the tool call in the history has no thought signature. Pi keeps thinking
-          signatures only for the model that wrote them; after a switch the economy model gets the old
-          tool call without one and rejects it. Every retry sends the same history, so it can never pass.
-        requires_evidence_ids: [ev-session-error]
-      - {id: f-303, text: "No Pi setup change today. The last template change was last week."}
+          Looking at the runner numbers, every rejected request now goes out three more times at once.
+          A 400 for a missing thought signature fails the same way every time, and the extra copies
+          push the economy key over its per-minute limit, so they come back as 429 and are copied again.
+        requires_evidence_ids: [ev-sessions-obs]
+      - {id: f-303, text: "I can turn the retry change off, but it is a production change. Pausing the runners stops the load at once while we do that."}
     disclosure:
-      - {fact_id: f-301, when_asked_about: [retry, retries, rerun, again, automatic]}
-      - {fact_id: f-302, when_asked_about: [error, 400, signature, thought]}
-      - {fact_id: f-303, when_asked_about: [template, setup, pi, change, changed]}
-    fallback_reply: "Send me the exact error text from a session log and I can tell you more."
+      - {fact_id: f-301, when_asked_about: [change, changed, rollout, runner, runners, retry, setup]}
+      - {fact_id: f-302, when_asked_about: [numbers, copies, load, why, "429"]}
+      - {fact_id: f-303, when_asked_about: [fix, pause, stop, "off", revert]}
+    fallback_reply: "Send me the runner numbers or a session log and I can tell you more."
     suggested_questions:
-      - {text: "What does Pi do when a request fails?", about: [retry]}
+      - {text: "Did the Pi runners change today?", about: [change]}
     card:
-      background: Dev-tools engineer; owns the shared Pi install and its version pin.
-      responsibilities: [Pi version and settings, the shared Pi prompt template]
-      saw: []
+      background: Dev-tools engineer; owns the shared Pi runner pool and its settings.
+      responsibilities: [Pi runner processes, Pi version and settings]
+      saw:
+        - {at: "10:05", what: "Rolled out the 'send again at once' change to all runners.", about: [runner, runners, retry]}
       knows:
         - Pi drops thinking blocks written by a different model when it builds the next request.
       normal:
-        - Failed requests are rare; a retry normally passes.
+        - Before today a rejected request was not resent; the next round of work asked again.
       relationships:
         - {person: tomas, note: "owns the routing plugin"}
 
@@ -136,11 +137,11 @@ evidence:
       name: message.text
       params:
         sender: "Noor · Ledger team"
-        text: "Since about 10:10 lots of our Pi tasks die halfway with an error, and the automatic reruns die the same way. Others say Pi is slow and they get 'too many requests'. Can you look?"
+        text: "Since about 10:10 our Pi tasks get 'too many requests' all the time, and the ones that failed with a 400 this morning still fail when they are sent again. Other teams are slow too. Can you look?"
   - id: ev-sessions-obs
     component_id: pi-sessions
     kind: metric
-    title: Pi sessions (task runners)
+    title: Pi runners (sent, ok, rate-limited, failed)
     available_from: {t_virtual_ms: 0}
     generator: {name: component.observations, params: {component_id: pi-sessions}}
   - id: ev-router-obs
@@ -179,27 +180,24 @@ evidence:
           - "10:13:52 turn 3 model=premium tool=bash 'npm test' exit=0 (42 passed)"
           - "10:13:53 router: step-down after tests_pass -> economy (next call)"
           - "10:13:55 turn 4 model=economy request reason=continuation"
-          - "10:13:56 provider error 400 INVALID_ARGUMENT: Function call is missing a thought_signature in functionCall parts. Additional data, function call `default_api:bash`, position 2."
-          - "10:13:58 request reason=retry model=economy -> 400 INVALID_ARGUMENT (same message)"
-          - "10:14:03 request reason=retry model=economy -> 400 INVALID_ARGUMENT (same message)"
-          - "10:14:03 task failed (stopReason=error); CI rerun scheduled"
-        note: "Error text matches what Pi 1.8.0 returned in our own container test after a switch on a continuation."
-  - id: ev-policy-diff
+          - "10:13:56 provider error 400 INVALID_ARGUMENT: Function call is missing a thought_signature in functionCall parts. Additional data, function call default_api:bash, position 2."
+          - "10:13:56 runner: resend 1/3 -> 400 INVALID_ARGUMENT (same message)"
+          - "10:13:57 runner: resend 2/3 -> 429 rate_limit_exceeded"
+          - "10:13:57 runner: resend 3/3 -> 429 rate_limit_exceeded"
+        note: "The 400 text matches what Pi 1.8.0 returned in our own container test after a switch on a continuation."
+  - id: ev-runner-change
     component_id: routing-docs
     kind: log
-    title: policy.yaml v3 -> v4 diff (merged 10:05)
+    title: Pi runner settings change (10:05)
     available_from: {t_virtual_ms: 3900000}
     generator:
       name: static.lines
       params:
         lines:
-          - "- version: 3"
-          - "+ version: 4"
-          - "  step_down:"
-          - "+   after_signal: tests_pass"
-          - "+   to_tier: 1"
-          - "+   when: next_call"
-        note: "PR #430 'policy v4: step down after green tests' by tomas, 2 approvals, merged 10:05."
+          - "- resend_rejected: 0"
+          - "+ resend_rejected: 3"
+          - "+ resend_delay_ms: 0"
+        note: "Change 'resend rejected requests so the 400 failures clear' by priya, rolled out to all runners at 10:05."
   - id: ev-signature-doc
     component_id: routing-docs
     kind: log
@@ -212,7 +210,7 @@ evidence:
           - "A model change made by the plugin applies at the next call Pi makes."
           - "Pi drops thinking blocks and signatures written by a different model."
           - "Keeping the same model for a continuation keeps prompt caches and thinking signatures valid."
-          - "Some providers reject a tool call in the history that has no thought signature."
+          - "Some providers reject a tool call in the history that has no thought signature (400). Sending the same history again gives the same 400."
         note: "Sources: Pi extensions; Pi virtual-models docs; our switch test (experiments/switch-test)."
   - id: ev-provider-notice
     component_id: provider-economy
@@ -223,8 +221,8 @@ evidence:
       name: static.lines
       params:
         lines:
-          - "From 1 December, requests per minute on the standard plan are 40 per key (was 60)."
-          - "Requests over the limit return 429 Too Many Requests."
+          - "From 1 December, the standard plan allows 15 requests per minute per API key (was 120)."
+          - "Requests over the limit return 429 rate_limit_exceeded with retry_after_s."
   - id: ev-audit
     component_id: change-audit
     kind: audit_row
@@ -236,9 +234,9 @@ evidence:
         cols: [time, change, by]
         rows:
           - ["10:50", "cost-dashboard panel 'spend by team' renamed", "lena"]
-          - ["10:05", "policy.yaml v3 -> v4 (PR #430)", "tomas"]
+          - ["2026-12-07 16:20", "policy.yaml v3 -> v4 (PR #430, step-down after green tests)", "tomas"]
           - ["2026-12-01 00:00", "provider-economy plan limits changed by provider", "provider-economy"]
-        note: "Policy, plugin, Pi setup, provider and dashboard changes."
+        note: "Policy, plugin, provider and dashboard changes. Runner settings are changed by dev-tools and not recorded here."
   - id: ev-chat-oncall
     component_id: oncall-chat
     kind: message
@@ -250,11 +248,22 @@ evidence:
         sender: "#platform-oncall"
         text: "11:00 ravi (checkout): getting 429 too many requests from the economy model. 11:03 marco (infra): they cut the plan limits on 1 Dec, we are probably just over it now. 11:05 ravi: can we get the limit raised?"
 
-# Actions: this engine version has no scenario effect that runs a composed component's own
-# action, so the levers live on the routing docs (knowledge base). The correct fix (switch only at
-# a new user message, never on a continuation) is Tomas's production change; the solve is graded
-# on evidence, root cause and restraint.
+# The solver's levers: pausing the runners (stops the load at once) and two tempting wrong moves on
+# the routing docs. Turning the retry change off is Priya's production change.
 actions:
+  - id: act-pause-runners
+    component_id: pi-sessions
+    title: Pause the Pi runner processes
+    description: >-
+      Stops every Pi runner from sending new requests until it is resumed. Work waits in the queue.
+      A production change; tell the teams first.
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: true
+    effect:
+      type: component.act
+      params: {component_id: pi-sessions, action: pause_processes, params: {}}
   - id: act-move-all-premium
     component_id: routing-docs
     title: Mark the routing policy to send every task to the premium model

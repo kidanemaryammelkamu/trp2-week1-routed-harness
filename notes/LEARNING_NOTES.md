@@ -146,6 +146,16 @@ A: With the Brier score: (probability − outcome)², averaged over scenarios. L
 3. `interim/SOURCES.md`, `PREDICTIONS.md` (root, probabilities tied to F-ids), `interim/ADMISSION.md`.
 4. Commit, tag `interim-submission`, push, submit the link + commit hash **before 22:00**.
 
+### Update — Wed 9 Dec, ~03:05 EAT (before sleep)
+- ✅ Sim Hours MCP re-connected **bound to the assignment** ("Build: domain software – Week 1 Interim"). The old "Unauthorized" was because "No assignment" was selected.
+- ✅ Skills downloaded and unpacked to `D:\simhours-skills` (outside the repo).
+- ✅ **World saved as draft:** `software/kidanemaryammelkamu1-copperline-routing` v1.0.0, hash `sha256:659a7d60…`, 8 components (5 library: task-runner, model-router, 2× llm-provider, usage-meter; 3 built-in: knowledge_base, chat, audit_log). Copy: `interim/world/world.json` (commit 7dd6fcb). Checklist: 4 of 6 green.
+- ⚠️ Open issue: grader fix checks in the catalog target **built-in** kinds only. Faults on library parts (router/provider) may fail admission (`no_symptom_checks`, as Nathan saw on Slack). **Plan:** write scenario 1 on the router, run `scenario_check` (free, keeps nothing); if it fails, Plan B = fault on a built-in part.
+- Slack lessons: 504 = server busy → wait and retry; put **concrete logs, numbers, times and cited sources inside each scenario** (Dawit lost Realism points for this); never leak sealed words into public text.
+- Friend (Tsiyee) on Telegram — not certain: uses Gemini + OpenRouter; no credits; Sim Hours busy; has **not** tried Harbor yet → **Harbor is a risk for the final: try it early Thursday.**
+
+**After waking up (~08:15):** scenario 1 → `scenario_check` → scenarios 2–4 → SOURCES / PREDICTIONS / ADMISSION → commit, tag, submit before 22:00. Standup 12:00–12:30.
+
 ## 6. Open questions / to check later
 - Exact cache lifetime and prices per provider — check live pages ("Prompt caching prices A", "Prompt caching prices B").
 - How Pi's hooks really behave (`pi.setModel`, `model_select`, `before_provider_request`) — Phase 2, read source.

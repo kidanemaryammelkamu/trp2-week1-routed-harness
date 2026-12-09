@@ -208,6 +208,31 @@ A: With the Brier score: (probability − outcome)², averaged over scenarios. L
 - *Trace scenario 3:* Noor: tasks fail, resending never helps → runner numbers: sent requests jump after 10:10, task count flat → session log: 400 thought_signature right after a step-down, then "resend 1/3, 2/3, 3/3" → runner change at 10:05 (resend 3, no delay) → root cause: the runner retry storm; the 400 is the trigger.
 - *Why PREDICTIONS says 0.60 for scenario 3:* I predict only the trigger (the 400 after a switch), which I saw myself. The storm needs a resend setting we do not have, and we run one task at a time.
 
+### Update Wed 9 Dec, 16:25 — results: 2 admitted, 2 failed, 1 rewritten
+
+**Results:** Lazy reviews ✅ admitted · Receipts ✅ admitted · Cache gone cold ❌ (`clean_world_shows_symptom`) · Reruns ❌ (`ComponentLimitError`). Cache gone cold was **rewritten** as "Cache gone cold?" v1.1.0 and is in the queue.
+
+**Why they failed, in simple words:**
+- **Fix check must be true when healthy.** The grader checks the world 3 ways: with no fault (should look fine), with the fault and no action (should look broken), with the fault plus the oracle's fix (should look fine again). My check "runners are paused" is false in a healthy world, so the grader said "the world is broken even without the fault".
+- **Containment is not repair.** Pausing the runners stops the damage (like turning off the water when a pipe leaks) but does not fix the pipe. The grader wanted a real fix.
+- **Retry storm was too heavy for the simulator.** Copying every 429 made the router do more work in one minute than the simulator allows (`cost_per_tick`), even with 1 copy. I tested this myself with `world_simulate`.
+- **Only 2 repair buttons exist in our world:** `set_plugin_field` (router) and `pin_api_version` (provider). So every admitted scenario uses one.
+
+**New scenario 2 "Cache gone cold?" (provider cause):** the dashboard says the premium cache went cold and spend jumped, but the premium provider only switched our account to API v2, which renames the cached-token field. Our dashboard reads the old name and prices everything as uncached. The provider's own page still shows 70% cached. Decoys: router 0.5.0 (logging only) and the Pi template change (time line at the **end**, so the cache is safe). Fix: pin API v1.
+
+**Interview lines:**
+- *"Why did a scenario fail and what did you do?"* — The fix check was a pause, which is containment, not a repair; it fails in a healthy world. I rewrote the scenario around a cause with a real, checkable repair, and kept the old idea as a decoy.
+- *"Why is scenario 3 still in the repo?"* — It rests on the 400 error I saw myself. The simulator cannot model a retry storm in our world (I reproduced the limit), so I report it as failed instead of hiding it.
+
+### Technical tutorial, Wed 9 Dec ~16:00 — prompt cache (ideas for Phase 5)
+- Agents re-send everything each call; the cache decides the bill. Keep the beginning fixed, add at the end.
+- The cache resets when: time passes (cheap models ~5 min, strong ~30+ min), something early changes (system prompt, tools, model, effort), compaction rewrites history, or the prompt is too short (under ~1,024 tokens).
+- Each model has its own cache: a new model starts empty; going back to the old model can find its cache again → our estimator must track cache **per model**.
+- **Effort change can cost as much as a switch.** Gemini has no documented way to keep the cache when the thinking level changes → **price a Gemini effort change like a model switch** (new rule for our policy).
+- Switch when the cache is already cold: after a pause, after compaction, at a sub-task.
+- Check every estimate against the reported usage (`input`, `cacheRead`, `cacheWrite`, `output`) and the bill.
+- Their numbers are their own measurements — never copy them into our results.
+
 ## 6. Open questions / to check later
 - Exact cache lifetime and prices per provider — check live pages ("Prompt caching prices A", "Prompt caching prices B").
 - How Pi's hooks really behave (`pi.setModel`, `model_select`, `before_provider_request`) — Phase 2, read source.

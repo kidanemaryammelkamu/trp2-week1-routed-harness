@@ -15,9 +15,10 @@ Public halves are committed in `interim/scenarios/<id>/scenario.yaml`. Sealed ha
 | # | Scenario id | Title | Cause class | Compile check | Admission (6 checks) | Date / time (EAT) |
 |---|---|---|---|---|---|---|
 | 1 | `lazy-reviews` | Lazy reviews on payments | our plugin | passed | **admitted** | 9 Dec |
-| 2 | `cache-gone-cold` | Cache gone cold | Pi (shared prompt template) | passed | queued (13:57: #81) — TODO result | 9 Dec |
-| 3 | `failing-reruns` | Reruns that never pass | Pi (shared runners), triggered by a plugin switch; rests on our observed 400 | passed (13:56) | queued (13:57: #109) — TODO result | 9 Dec |
-| 4 | `usage-mismatch` | The receipts don't add up | provider | passed | queued (13:57: #36) — TODO result | 9 Dec |
+| 2 | `cache-gone-cold` v1.0.0 | Cache gone cold | Pi (shared prompt template) | passed | **failed**: `clean_world_shows_symptom` | 9 Dec, ~16:00 |
+| 2 | `cache-gone-cold` v1.1.0 | Cache gone cold? | provider (premium account default) | passed (16:16) | queued (#44) — TODO result | 9 Dec |
+| 3 | `failing-reruns` | Reruns that never pass | Pi (shared runners), triggered by a plugin switch; rests on our observed 400 | passed (13:56) | **failed**: engine error `ComponentLimitError` | 9 Dec, ~16:00 |
+| 4 | `usage-mismatch` | The receipts don't add up | provider (economy) | passed | **admitted** | 9 Dec |
 
 The six admission checks: schema and lints; the oracle solves it 5 times and reaches the high tier with
 the right root cause; a no-op run shows no drift; the baselines (abstain, blame the latest change) fail;
@@ -48,4 +49,14 @@ the browser view works; nothing from the sealed half leaks into what the solver 
 | 4 `usage-mismatch` | `card_normal_missing` (persona card) | filled Priya's card (`knows`, `normal`, `relationships`) |
 | 3 `failing-reruns` | zip refused at compile; the MCP check showed "YAML 1.1 boolean (yes/no/on/off) is not allowed" | quoted the word `"off"` in a persona's topic list; also quoted `"429"` and made card times `HH:MM` |
 
-TODO: add any failure from the queued admission runs of scenarios 2, 3 and 4.
+| 2 `cache-gone-cold` v1.0.0 | `clean_world_shows_symptom`: "without its faults the world is already broken (fix check 1 fails with no fault planted)" | The fix check was "runners paused = true", which is false in a healthy world. The runner component has no action that undoes the prompt change, so there was no honest repair to check. **Rewritten as v1.1.0** with a different root cause (premium provider API default) whose repair (`pin_api_version`) can be checked. The timestamp idea became a decoy. |
+| 3 `failing-reruns` | "The answer key solves it: the check stopped with an engine error (ComponentLimitError)" | We reproduced it with `world_simulate`: once the runners copy each 429 at once, the router goes over the simulator's per-minute work budget (`cost_per_tick: 10009 cost units in one tick`) at about minute 21 — with 3 copies and also with 1 copy. Its fix check (runners paused) has the same problem as scenario 2 v1.0.0. **Not fixed**: no safe way to model a retry storm in this world. Kept in the repo as our observed-behaviour story. |
+
+## What these failures taught us
+
+- In this simulator a fix check must be **true in a healthy world, false under the fault, and true again
+  after the oracle's action**. "Pause the runners" is a containment step, not a repair, so it cannot be
+  the fix check.
+- Only two faults in our world have a repair action (`set_plugin_field` on the router,
+  `pin_api_version` on a provider); every admitted scenario uses one of them.
+- A load-multiplying fault (retry storm) can exceed the simulator's work budget per tick.

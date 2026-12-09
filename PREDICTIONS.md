@@ -12,7 +12,7 @@ probabilities against `FAILURES.md` with a Brier score (Brier 1950).
 | # | Scenario | Probability | One-line reason |
 |---|---|---|---|
 | 1 | Lazy reviews on payments (floor silently not applied) | **0.10** | Floors are applied in code after the engine (F4), and SWE-rebench repos rarely have `payments/` or `auth/` paths. |
-| 2 | Cache gone cold (prompt start changes every call) | **0.25** | Our plugin never rewrites Pi's request (F2), but we have not checked yet whether Pi or the Harbor adapter puts anything that changes per call near the front of the prompt. |
+| 2 | Cache gone cold? (the cache only *looks* cold: our numbers miss cached tokens the provider did serve) | **0.15** | Pi hands our plugin one normalised usage object (F5, F12), so a provider renaming a field should not reach us; but we have not checked that Pi maps cached tokens for every free model and gateway we will use. |
 | 3 | Reruns that never pass (switch on a continuation → 400 thought_signature) | **0.60** | We already saw this 400 ourselves on Gemini; F10 is designed to stop it, but it is not built or tested yet, and other providers are not verified. |
 | 4 | The receipts don't add up (provider usage report does not match what our code reads) | **0.20** | Pi normalises usage into `input` / `cacheRead` / `cacheWrite` before our plugin sees it, but we have not checked that every provider in our pool reports cached tokens at all. |
 
@@ -29,18 +29,23 @@ path, but the chosen tier is below that floor.
 - **Raises it:** we will change the policy file several times during tuning, and a renamed key fails
   silently unless the test exists. That is why the probability is not near 0.
 
-## 2. Cache gone cold — 0.25
+## 2. Cache gone cold? — 0.15
 
-**Counts as happened if:** in one of our runs, a session with three or more calls to the **same model**
-shows `cacheRead` = 0 on every call after the first, on a provider that does prefix caching.
+**Counts as happened if:** for a model in our pool, our traces show `cacheRead` = 0 on calls where the
+provider's own usage page or raw response shows cached input for the same calls (the cache was warm,
+but our numbers say cold).
 
-- **Lowers it:** F2 means our plugin only *logs* in `before_provider_request` and never changes the front
-  of Pi's request outside sub-tasks.
-- **Raises it:** we have **not verified** whether Pi's system prompt or the Harbor Pi adapter adds a value
-  that changes per call (a date, time or run id) near the start of the prompt.
-- **Raises it:** on the free tier we have only one data point: the first call of a session, which is
-  always cold (`cacheRead 0`). We do not yet know if our free models cache at all; if they don't, this
-  scenario cannot be told apart from "no caching", so we keep the estimate moderate, not high.
+- **Lowers it:** in our container test Pi gave the extension one normalised usage object (`input`,
+  `cacheRead`, `cacheWrite`, `output`), so our receipts (F14) and estimator (F5, F12) read Pi's names,
+  not each provider's raw fields. A provider renaming a field would have to break Pi's own mapping first.
+- **Lowers it:** we pin the Pi version, so Pi's mapping will not change during the week.
+- **Raises it:** we have **not verified** that Pi maps cached tokens for every free model or gateway we
+  will use; a gateway may pass usage through in its own shape.
+- **Raises it:** to tell "cold" from "looks cold" we must compare with the provider's console or raw
+  response, which we may not have for free tiers. We count it only when we can show both sides, so the
+  estimate stays low.
+- **How it differs from scenario 4:** scenario 4 counts a provider that never reports cached tokens at
+  all; this one counts cached tokens that the provider reports but our numbers miss.
 
 ## 3. Reruns that never pass — 0.60 (highest)
 
@@ -78,6 +83,7 @@ not a real cache miss.
 ## Why the spread
 
 Scenario 3 is the only failure we have already seen happen with our own setup, so it is highest. Scenario
-2 depends on something we have not checked (what changes at the start of Pi's prompt), so it is in the
-middle. Scenario 4 depends on what our free providers report, which Pi partly smooths over, so it is
-a little lower. Scenario 1 needs both a policy bug and a held-out task under a sensitive path, so it is lowest.
+4 depends on what our free providers report at all, which we have not checked, so it is next. Scenario 2
+needs a provider to report cached tokens that Pi's mapping then misses, and we must be able to prove it
+from both sides, so it is lower. Scenario 1 needs both a policy bug and a held-out task under a sensitive
+path, so it is lowest.

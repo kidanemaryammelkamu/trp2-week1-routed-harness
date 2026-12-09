@@ -23,19 +23,25 @@ Plugin feature ids (F1…F15) are from `notes/DESIGN_SKETCH.md`.
 | A config key rename silently breaks a reader that still uses the old key. | Sim Hours library component `software/model-router@1.0.0`, fault `policy_field_renamed`. Not observed in our runs; it is a design risk for our own policy loader (F4). |
 | Decoy: the premium provider status page incident (13:04–13:40) ends before the symptom window and does not explain the 10:12 start. | Scenario evidence `ev-premium-status`, `ev-audit`, `ev-router-obs` |
 
-## Scenario 2 — "Cache gone cold" (cause: Pi side, the shared prompt template)
+## Scenario 2 — "Cache gone cold?" (cause: a model provider, the premium account's API default)
 
-**Mechanism:** a template change put a line that changes on every call (`Current time: {{now}}`) at the **start** of every prompt. Prefix caches only match when the start of the prompt is byte-for-byte the same, so every call misses the cache and input is billed at the full price. Spend per task almost doubles while task count and model mix stay the same.
+**Mechanism:** the premium provider moved the account's default to API v2, whose usage record names cached input `cache_read_tokens` instead of `cached_tokens`. The cost dashboard and the routing receipts still read the old name, find nothing, and price every premium input token as uncached. The dashboard shows the cache "gone cold" and spend jumping, while the provider's own usage page shows a normal cached share and a normal bill. The cache never went cold; our numbers did. The fix is to pin API v1 until the readers learn the v2 names.
+
+*Rewritten on 9 Dec after admission:* the first version (Pi template puts a timestamp at the start of every prompt) failed admission with `clean_world_shows_symptom`: its only safe action, pausing the runners, cannot be checked as a repair in this simulator (details in `interim/ADMISSION.md`). The timestamp idea stays in the scenario as a decoy, with the time line at the **end** of the prompt.
 
 | Claim in the scenario | Source |
 |---|---|
-| Providers bill a cached prefix at a small share of the base input price; a miss pays full price plus a cache write premium. | **Prompt caching prices A**; **Prompt caching prices B** (the brief's worked example: read 0.05×, write 1.25× of base input, from Prompt caching prices A on 5 Dec 2026; live page re-check: TODO) |
-| A cache hit needs an identical prefix; any byte changed near the front of the request is a cache miss. | **Pi extensions** (`before_provider_request`); the brief, "Who assembles the context?"; **Prompt caching prices A** |
-| Pi builds the system prompt, tool list and history (the template is Pi-side, not our plugin). | **Pi extensions**; `notes/PI_RECON.md` |
-| Decoy: router 0.5.0 (09:05) changed only logging, and the model mix is unchanged. | Scenario evidence `ev-router-release`, `ev-router-obs`, `ev-audit` |
-| Simulated effect (Sim Hours world, not a real run): pi-sessions `cached_tokens` fall to 0; spend per 5 min rises from about 124 to about 234 in the simulator. | Sim Hours `world_simulate` on our world with fault `prompt_prefix_changed` |
+| Providers bill a cached prefix at a small share of the base input price; a miss pays full price. | **Prompt caching prices A**; **Prompt caching prices B** (the brief's worked example: read 0.05×, write 1.25× of base input, from Prompt caching prices A on 5 Dec 2026; live page re-check: TODO) |
+| A cache hit needs an identical prefix; a line that changes on every call must go at the end, not the start. | **Prompt caching prices A**; the brief, "Who assembles the context?"; **Pi extensions** (`before_provider_request`) |
+| Providers report cached input in their own usage fields, with their own names. | **Prompt caching prices A**; **Prompt caching prices B** |
+| A usage-field rename makes readers that use the old name record zero cached tokens. | Sim Hours library component `software/llm-provider@1.0.0`, fault `usage_fields_renamed`. The v2 field names and the "pin v1" option are part of the fictional world, not a real provider's API. |
+| Our plugin reads usage through Pi's normalised object (`input`, `cacheRead`, `cacheWrite`, `output`). | **Observed:** `experiments/switch-test/out/trace-setmodel.jsonl` (`notes/PI_RECON.md` §7) |
+| Decoys: router 0.5.0 (09:05) changed only logging; the Pi template update (09:35) added its time line at the end of the prompt. | Scenario evidence `ev-router-release`, `ev-template-diff`, `ev-cache-doc`, `ev-premium-usage-page` |
+| Simulated effect (Sim Hours world, not a real run): with the fault on the premium provider at minute 20, dashboard spend per 5 min was 107–137 before the fault and 130–182 after it, while the provider's own spend metric kept its old pace. | Sim Hours `world_simulate` on our world, 41 min, seed 7310 |
 
 ## Scenario 3 — "Reruns that never pass" (cause: Pi side, the shared runners; triggered by a plugin switch) — **based on what we observed**
+
+*Admission status:* **failed** (simulator limit — see `interim/ADMISSION.md`). We keep it in the repo because it is the scenario built on what we observed, and PREDICTIONS.md still scores its trigger.
 
 **Mechanism:** since routing policy v4, a step-down rule switches model right after green tests, on a `continuation` call. Pi drops the thought signature written by the previous model, and the economy provider rejects the history with HTTP 400 "missing thought_signature" — the same error we saw ourselves. To hide these failures, the shared Pi runners were changed at 10:05 to resend every rejected request 3 more times at once, with no delay. A 400 like this fails the same way every time, so the copies never pass; they push the economy key over its per-minute limit, come back as 429, and are copied again. Load explodes and other teams are rate-limited. The fast safe step is to pause the runners; the owner (dev tools) then turns the resend change off, and the plugin owner adds the no-switch rule.
 

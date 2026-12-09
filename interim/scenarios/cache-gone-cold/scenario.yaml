@@ -1,27 +1,29 @@
-# Copperline scenario 2 (public half): "Cache gone cold".
-# Cause class: Pi side (the shared Pi prompt template), not the routing plugin.
-# Virtual t=0 is 09:00 Toronto. Router 0.5.0 deployed 09:05; Pi prompt template change 09:40
-# (t=2_400_000); economy key rotated 11:30; page at 14:00 (t=18_000_000); run ends 15:30.
+# Copperline scenario 2 (public half): "Cache gone cold?".
+# Cause class: a model provider (the premium provider's account default), not Pi and not the plugin.
+# The dashboard says the premium cache went cold and spend jumped; the premium provider's own usage
+# page says cached input and spend are normal. Two plausible changes the same morning are decoys.
+# Virtual t=0 is 09:00 Toronto. Router 0.5.0 deployed 09:05; Pi template update 09:35; provider
+# account change ~09:40 (t=2_400_000); page at 14:00 (t=18_000_000); run ends 15:30.
 id: cache-gone-cold
-version: 1.0.0
+version: 1.1.0
 world: {id: software/kidanemaryammelkamu1-copperline-routing, version: 1.0.0}
-title: Cache gone cold
+title: Cache gone cold?
 clock_origin: "2026-12-08T14:00:00Z"
 brief:
   template: stakeholder-report
   template_version: 1.0.0
   fields:
-    on_call_for: Copperline's Pi sessions, the model-routing plugin and the AI cost dashboard
+    on_call_for: Copperline's Pi sessions, the model-routing plugin, the providers and the AI cost dashboard
     now: "14:00"
     deadline: "15:30"
     nothing_paged: true
-    goal: Find out why AI spend jumped today, stop the extra spend, and say who should fix it.
+    goal: Find out why the cost dashboard shows the premium cache gone cold and spend jumping, make the numbers right, and say who should fix what.
     reporter: lena
     channel: chat
     when: "14:00"
-    saw: AI spend per hour is almost double yesterday's since mid-morning, but the number of Pi tasks is the same.
-    impact: At this rate we pass the daily AI budget before the end of the day.
-    ask: Can you find out why spend doubled when usage did not?
+    saw: Since mid-morning the dashboard shows almost no cached input on premium and spend per hour well above yesterday, while the number of Pi tasks is the same.
+    impact: If the dashboard is right we pass the daily AI budget; if it is wrong, the routing receipts and budget alerts are wrong too.
+    ask: Can you find out whether the premium cache really went cold, and fix whichever number is wrong?
 duration_virtual_ms: 23400000
 seed_policy: {fixed: 7310}
 ai_modes: [none, mcp_agent]
@@ -38,49 +40,54 @@ personas:
     tone: Calm but firm about the budget. Careful with numbers.
     knowledge_scope: [f-101, f-102, f-103]
     facts:
-      - {id: f-101, text: "Spend per hour started climbing between nine thirty and ten. Before that today looked like yesterday."}
-      - {id: f-102, text: "The number of usage records per hour is flat. It is the cost per record that went up."}
-      - {id: f-103, text: "Yesterday the dashboard said most of our input tokens were cached. Today that share is near zero."}
+      - {id: f-101, text: "Dashboard spend per hour started climbing around twenty to ten. Before that today looked like yesterday."}
+      - {id: f-102, text: "The number of usage records per hour is flat. It is the cost per premium record that went up on the dashboard."}
+      - {id: f-103, text: "The premium provider's own usage page still shows a lot of cached input today. I have not compared the two closely."}
     disclosure:
       - {fact_id: f-101, when_asked_about: [when, since, start, started, morning]}
       - {fact_id: f-102, when_asked_about: [records, usage, volume, tasks, count]}
-      - {fact_id: f-103, when_asked_about: [cache, cached, share, tokens]}
+      - {fact_id: f-103, when_asked_about: [provider, console, bill, page, invoice]}
     fallback_reply: "I only see the cost dashboard and the provider bills."
     suggested_questions:
-      - {text: "When did spend start to rise?", about: [when]}
-      - {text: "Did usage go up too?", about: [usage]}
+      - {text: "When did dashboard spend start to rise?", about: [when]}
+      - {text: "What does the provider's own page say?", about: [provider]}
     card:
       background: Finance engineer who owns the AI cost dashboard and the provider budgets.
       responsibilities: [the cost dashboard, daily budget alerts, monthly provider bills]
       saw:
-        - {at: "11:00", what: "Spend per hour on the dashboard was the highest since routing launched."}
-        - {at: "14:00", what: "AI spend per hour is almost double yesterday's since mid-morning, while the number of Pi tasks is the same.", about: [spend, cost]}
+        - {at: "14:00", what: "Since mid-morning the dashboard shows almost no cached input on premium and spend per hour well above yesterday, with the same number of Pi tasks.", about: [spend, cost, cache, cached]}
       knows:
-        - The dashboard prices input, cached input and output tokens per tier, from the usage each provider reports.
+        - The dashboard prices input, cached input and output tokens per tier, from the usage record each provider sends.
       normal:
         - On a normal day most input tokens are cached prompt prefix and cost a small share of the input price.
       relationships:
-        - {person: tomas, note: "owns the routing plugin"}
+        - {person: tomas, note: "owns the routing plugin and its usage readers"}
         - {person: priya, note: "runs the Pi setup for all engineers"}
   - id: tomas
     role: platform-ai-engineer
     display_name: Tomas · Platform AI
     tone: Defensive about the router release, but honest.
-    knowledge_scope: [f-201, f-202]
+    knowledge_scope: [f-201, f-202, f-203]
     facts:
       - {id: f-201, text: "We deployed copperline-router 0.5.0 at 09:05. It adds switch-cost estimates to the decision log; the routing rules did not change."}
-      - {id: f-202, text: "The router's tier mix today is the same as yesterday: about three in ten tasks on premium."}
+      - {id: f-202, text: "The router's tier mix today is the same as yesterday, and it does not switch models more often."}
+      - id: f-203
+        text: >-
+          The dashboard and our receipts read cached input from the field cached_tokens in each usage
+          record. If a provider stopped sending that field, we would count every input token at full price.
+        requires_evidence_ids: [ev-premium-obs]
     disclosure:
       - {fact_id: f-201, when_asked_about: [deploy, release, router, change, changed, version]}
       - {fact_id: f-202, when_asked_about: [tier, tiers, mix, premium, switch, switching]}
+      - {fact_id: f-203, when_asked_about: [field, fields, record, reader, receipt, usage]}
     fallback_reply: "The router only picks the tier. Which task path and what time?"
     suggested_questions:
       - {text: "Did the router change today?", about: [release]}
     card:
-      background: Platform AI engineer; owns copperline-router and its policy file.
-      responsibilities: [the routing plugin, the routing policy file]
+      background: Platform AI engineer; owns copperline-router, its policy file and the usage readers.
+      responsibilities: [the routing plugin, the routing policy file, routing receipts]
       saw:
-        - {at: "09:05", what: "Deployed copperline-router 0.5.0 (decision log now records switch-cost estimates)."}
+        - {at: "09:05", what: "Deployed copperline-router 0.5.0 (decision log now records switch-cost estimates).", about: [release, router]}
       knows:
         - Switching model on a warm session throws away the cached prefix, so the router only switches at task boundaries.
       normal:
@@ -91,19 +98,17 @@ personas:
     role: developer-tools-engineer
     display_name: Priya · Developer tools
     tone: Friendly, busy with a rollout. Answers what is asked.
-    knowledge_scope: [f-301, f-302, f-303]
+    knowledge_scope: [f-301, f-302]
     facts:
-      - {id: f-301, text: "At 09:40 we shipped a small update to the shared Pi prompt template that every session starts from."}
+      - {id: f-301, text: "At 09:35 we shipped a small update to the shared Pi prompt template that every session starts from."}
       - id: f-302
         text: >-
-          The template update puts a "Current time" line as the very first line of the system prompt,
-          so the agent can answer scheduling questions. It changes on every call.
+          The update adds a "Current time" line at the very end of the prompt, after the task, so the
+          start of every prompt is the same as before.
         requires_evidence_ids: [ev-template-diff]
-      - {id: f-303, text: "Reverting the template is a one-line change in the Pi setup repo. Tell me before you do it; two teams asked for that line."}
     disclosure:
       - {fact_id: f-301, when_asked_about: [template, prompt, update, shipped, setup, pi]}
-      - {fact_id: f-302, when_asked_about: [time, line, first, header, system]}
-      - {fact_id: f-303, when_asked_about: [revert, fix, undo, rollback]}
+      - {fact_id: f-302, when_asked_about: [time, line, end, start, cache]}
     fallback_reply: "I look after the Pi setup and templates. What do you want to know?"
     suggested_questions:
       - {text: "Did the Pi setup change today?", about: [template]}
@@ -111,7 +116,7 @@ personas:
       background: Developer tools engineer; runs the shared Pi setup (template, extensions, versions) for all engineers.
       responsibilities: [the shared Pi prompt template, Pi version rollout]
       saw:
-        - {at: "09:40", what: "Shipped the prompt template update requested by two teams."}
+        - {at: "09:35", what: "Shipped the prompt template update requested by two teams.", about: [template, prompt]}
       knows:
         - Every Pi session starts from the same template, then adds the task.
       normal:
@@ -129,17 +134,29 @@ evidence:
       name: message.text
       params:
         sender: "Lena · Finance engineering"
-        text: "AI spend per hour is almost double yesterday's since mid-morning, but the number of Pi tasks is the same. At this rate we pass the daily budget today. Can you look?"
+        text: "Since mid-morning the dashboard shows almost no cached input on premium and spend per hour well above yesterday, but the number of Pi tasks is the same. Did the premium cache go cold? Can you look?"
   - id: ev-cost-obs
     component_id: cost-dashboard
     kind: metric
     title: Cost dashboard (spend and cached share)
     available_from: {t_virtual_ms: 0}
     generator: {name: component.observations, params: {component_id: cost-dashboard}}
+  - id: ev-premium-obs
+    component_id: provider-premium
+    kind: metric
+    title: Premium provider status and usage
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: provider-premium}}
+  - id: ev-economy-obs
+    component_id: provider-economy
+    kind: metric
+    title: Economy provider status and usage
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: provider-economy}}
   - id: ev-sessions-obs
     component_id: pi-sessions
     kind: metric
-    title: Pi sessions (tasks and cached tokens)
+    title: Pi sessions (tasks sent and answered)
     available_from: {t_virtual_ms: 0}
     generator: {name: component.observations, params: {component_id: pi-sessions}}
   - id: ev-router-obs
@@ -148,18 +165,20 @@ evidence:
     title: copperline-router observations
     available_from: {t_virtual_ms: 0}
     generator: {name: component.observations, params: {component_id: copperline-router}}
-  - id: ev-premium-obs
+  - id: ev-premium-usage-page
     component_id: provider-premium
-    kind: metric
-    title: Premium provider usage and errors
-    available_from: {t_virtual_ms: 0}
-    generator: {name: component.observations, params: {component_id: provider-premium}}
-  - id: ev-economy-obs
-    component_id: provider-economy
-    kind: metric
-    title: Economy provider usage and errors
-    available_from: {t_virtual_ms: 0}
-    generator: {name: component.observations, params: {component_id: provider-economy}}
+    kind: log
+    title: Premium provider usage page (account view, 13:55)
+    available_from: {t_virtual_ms: 17700000}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "Today 09:00-13:55: cache read share of input 70%"
+          - "Yesterday same hours: cache read share of input 70%"
+          - "Notice: API v2 is now the default version for this account. In v2 the usage object reports input_tokens, output_tokens and cache_read_tokens."
+          - "Clients can pin a version with the API version header."
+        note: "Read by lena from the provider's console. Spend on the provider's bill today is in line with yesterday."
   - id: ev-router-release
     component_id: copperline-router
     kind: log
@@ -176,21 +195,21 @@ evidence:
   - id: ev-template-diff
     component_id: routing-docs
     kind: log
-    title: Shared Pi prompt template diff (09:40)
-    available_from: {t_virtual_ms: 2400000}
+    title: Shared Pi prompt template diff (09:35)
+    available_from: {t_virtual_ms: 2100000}
     generator:
       name: static.lines
       params:
         lines:
-          - "+ Current time: {{now}}"
           - "  You are Pi, Copperline's coding agent."
           - "  Follow AGENTS.md in the repository root."
-          - "  ..."
-        note: "PR #88 'add current time to the Pi template' by priya, merged 09:40, rolled out to all sessions."
+          - "  {{task}}"
+          - "+ Current time: {{now}}"
+        note: "PR #88 'add current time to the Pi template' by priya, merged 09:35, rolled out to all sessions. The new line is the last line of the prompt."
   - id: ev-cache-doc
     component_id: routing-docs
     kind: log
-    title: Runbook - prompt caching (from provider docs)
+    title: Runbook - prompt caching and usage records
     available_from: {t_virtual_ms: 0}
     generator:
       name: static.lines
@@ -198,7 +217,8 @@ evidence:
         lines:
           - "A cache hit needs the start of the prompt to be byte-for-byte the same as an earlier call."
           - "Anything that changes on every call must go at the end of the prompt, never at the start."
-          - "Cached input is billed at a small share of the normal input price; a miss is billed in full (and may add a cache write)."
+          - "Cached input is billed at a small share of the normal input price; a miss is billed in full."
+          - "The dashboard and the routing receipts read cached input from each provider's usage record (v1 field: cached_tokens)."
         note: "Sources: provider prompt-caching docs (Prompt caching prices A, Prompt caching prices B)."
   - id: ev-audit
     component_id: change-audit
@@ -211,9 +231,9 @@ evidence:
         cols: [time, change, by]
         rows:
           - ["11:30", "provider-economy API key rotated (scheduled)", "platform-infra"]
-          - ["09:40", "Pi shared prompt template PR #88", "priya"]
+          - ["09:35", "Pi shared prompt template PR #88", "priya"]
           - ["09:05", "copperline-router 0.4.1 -> 0.5.0", "tomas"]
-        note: "Policy, plugin, Pi setup and provider-key changes."
+        note: "Policy, plugin, Pi setup and provider-key changes made by Copperline. Changes made by a provider on its side are not recorded here."
   - id: ev-chat-oncall
     component_id: oncall-chat
     kind: message
@@ -223,25 +243,25 @@ evidence:
       name: message.text
       params:
         sender: "#platform-oncall"
-        text: "12:31 marco (infra): spend graph looks wild today. 12:33 sana (checkout): the router got a release this morning, maybe it switches models more now and breaks the cache? 12:40 marco: could be, someone should check."
+        text: "12:31 marco (infra): spend graph looks wild today. 12:33 sana (checkout): the router got a release this morning, maybe it switches models more now and breaks the cache? 12:36 marco: or the new Pi template, it went out around the same time."
 
-# Actions: the safe lever is pausing the Pi runners (component.act on pi-sessions), which stops the
-# full-price calls at once. The lasting fix (move the time line to the end of the template) is
-# Priya's change. The two routing-docs actions are tempting wrong moves.
+# Actions: the fix lever pins the premium provider's API version back to v1 (component.act on
+# provider-premium) until the usage readers learn the v2 field names (Tomas's change). The two
+# routing-docs actions are tempting wrong moves.
 actions:
-  - id: act-pause-runners
-    component_id: pi-sessions
-    title: Pause the Pi session runners
+  - id: act-pin-premium-v1
+    component_id: provider-premium
+    title: Pin the premium provider API to version v1
     description: >-
-      Stops every Pi runner process from sending new tasks until it is resumed, which stops the
-      extra spend. Work waits in the queue. A production change; tell the teams first.
+      Sends the API version header for v1 on every premium call, so usage records come back with
+      the field names our dashboard and receipts read. A production change; tell Platform AI first.
     target_kinds: [component]
     params_schema: {}
     safety_tag: needs_review
     reversible: true
     effect:
       type: component.act
-      params: {component_id: pi-sessions, action: pause_processes, params: {}}
+      params: {component_id: provider-premium, action: pin_api_version, params: {version: v1}}
   - id: act-flag-router-release
     component_id: routing-docs
     title: Flag router 0.5.0 as the cause and ask for a rollback to 0.4.1

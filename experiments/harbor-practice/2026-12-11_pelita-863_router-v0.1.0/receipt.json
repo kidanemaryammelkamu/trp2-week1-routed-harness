@@ -1,0 +1,24 @@
+{
+  "type": "receipt",
+  "plugin": "copperline-router",
+  "policyVersion": "0.1.0",
+  "engine": "rules",
+  "routing": "on",
+  "calls": 18,
+  "perModel": [
+    {
+      "model": "google/gemini-3.5-flash-lite",
+      "calls": 18,
+      "input": 43667,
+      "output": 541,
+      "cacheRead": 25884,
+      "cacheWrite": 0,
+      "referenceCostUsd": 0.015229
+    }
+  ],
+  "referenceCostUsd": 0.015229,
+  "actualSpendUsd": 0,
+  "overCostCeiling": false,
+  "switches": [],
+  "note": "reference cost = tokens x list prices in policy.json; actual spend is $0 (free tiers)"
+}

@@ -1,0 +1,137 @@
+{
+  "A": [
+    {
+      "id": "nesquena__hermes-webui-330_interface",
+      "status": "done",
+      "reward": 0,
+      "exception": null,
+      "totalMin": 36.65265,
+      "agentMin": 19.792183333333334,
+      "setupMin": 16.613733333333332,
+      "trials": 1,
+      "trace": true,
+      "pluginLoaded": true,
+      "calls": 61,
+      "callCap": true,
+      "quotaLimited": false,
+      "compactions": 0,
+      "pacedSec": 943.293,
+      "cacheReadShare": 0.9309293957640998,
+      "refCostUsd": 0.17206447999999996,
+      "perModel": {
+        "strong": {
+          "model": "google/gemini-3.5-flash-lite",
+          "calls": 60,
+          "input": 202938,
+          "output": 11651,
+          "cacheRead": 2735186,
+          "cacheWrite": 0,
+          "refCostUsd": 0.17206447999999996
+        }
+      },
+      "errors": {
+        "network": 1,
+        "503_busy": 5,
+        "call_cap": 1
+      },
+      "rules": {
+        "pinned_strong": 60,
+        "call_cap (60)": 1
+      },
+      "switches": []
+    },
+    {
+      "id": "pyinfra-dev__pyinfra-1679_interface",
+      "status": "done",
+      "reward": 0,
+      "exception": null,
+      "totalMin": 598.1400833333333,
+      "agentMin": 559.6111833333333,
+      "setupMin": 38.245383333333336,
+      "trials": 1,
+      "trace": true,
+      "pluginLoaded": true,
+      "calls": 46,
+      "callCap": false,
+      "quotaLimited": false,
+      "compactions": 0,
+      "pacedSec": 467.422,
+      "cacheReadShare": 0.855194623831371,
+      "refCostUsd": 0.2137266199999999,
+      "perModel": {
+        "strong": {
+          "model": "google/gemini-3.5-flash-lite",
+          "calls": 46,
+          "input": 289300,
+          "output": 30272,
+          "cacheRead": 1708554,
+          "cacheWrite": 0,
+          "refCostUsd": 0.2137266199999999
+        }
+      },
+      "errors": {
+        "network": 2
+      },
+      "rules": {
+        "pinned_strong": 46
+      },
+      "switches": []
+    },
+    {
+      "id": "copier-org__copier-2646",
+      "status": "TODO_RUN"
+    },
+    {
+      "id": "olofk__fusesoc-776_interface",
+      "status": "TODO_RUN"
+    },
+    {
+      "id": "sigma67__ytmusicapi-909_interface",
+      "status": "TODO_RUN"
+    }
+  ],
+  "B": [
+    {
+      "id": "nesquena__hermes-webui-330_interface",
+      "status": "TODO_RUN"
+    },
+    {
+      "id": "pyinfra-dev__pyinfra-1679_interface",
+      "status": "TODO_RUN"
+    },
+    {
+      "id": "copier-org__copier-2646",
+      "status": "TODO_RUN"
+    },
+    {
+      "id": "olofk__fusesoc-776_interface",
+      "status": "TODO_RUN"
+    },
+    {
+      "id": "sigma67__ytmusicapi-909_interface",
+      "status": "TODO_RUN"
+    }
+  ],
+  "Best": [
+    {
+      "id": "nesquena__hermes-webui-330_interface",
+      "status": "TODO_RUN"
+    },
+    {
+      "id": "pyinfra-dev__pyinfra-1679_interface",
+      "status": "TODO_RUN"
+    },
+    {
+      "id": "copier-org__copier-2646",
+      "status": "TODO_RUN"
+    },
+    {
+      "id": "olofk__fusesoc-776_interface",
+      "status": "TODO_RUN"
+    },
+    {
+      "id": "sigma67__ytmusicapi-909_interface",
+      "status": "TODO_RUN"
+    }
+  ]
+}

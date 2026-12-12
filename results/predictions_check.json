@@ -1,0 +1,34 @@
+{
+  "tracesScanned": [
+    "traces/A/nesquena__hermes-webui-330_interface.trace.jsonl",
+    "traces/A/pyinfra-dev__pyinfra-1679_interface.trace.jsonl",
+    "experiments/harbor-practice/2026-12-11_pelita-863_router-v0.1.0/trace.jsonl",
+    "experiments/harbor-practice/2026-12-11_pelita-863_router-v0.2.0-request-pacing/trace.jsonl",
+    "experiments/harbor-practice/2026-12-11_pelita-863_router-v0.2.0-token-pacing/trace.jsonl",
+    "experiments/router-smoke/out/trace.jsonl",
+    "experiments/router-smoke/out-pinA/trace.jsonl"
+  ],
+  "scenario1_floorBelow": [],
+  "scenario3_thoughtSignature400": [],
+  "cacheReadOnWarmCalls": {
+    "google/gemini-3.5-flash-lite": {
+      "warmCalls": 159,
+      "withCacheRead": 141,
+      "files": [
+        "traces/A/nesquena__hermes-webui-330_interface.trace.jsonl",
+        "traces/A/pyinfra-dev__pyinfra-1679_interface.trace.jsonl",
+        "experiments/harbor-practice/2026-12-11_pelita-863_router-v0.1.0/trace.jsonl",
+        "experiments/harbor-practice/2026-12-11_pelita-863_router-v0.2.0-request-pacing/trace.jsonl",
+        "experiments/harbor-practice/2026-12-11_pelita-863_router-v0.2.0-token-pacing/trace.jsonl",
+        "experiments/router-smoke/out-pinA/trace.jsonl"
+      ]
+    },
+    "openrouter/nvidia/nemotron-3.5-lightning:free": {
+      "warmCalls": 3,
+      "withCacheRead": 0,
+      "files": [
+        "experiments/router-smoke/out/trace.jsonl"
+      ]
+    }
+  }
+}

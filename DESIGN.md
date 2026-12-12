@@ -1,0 +1,73 @@
+# Design — copperline-router (plugin 0.1.0, policy 0.3.0)
+
+## 1. The idea
+Copperline pays frontier prices for every Pi call. Most calls in a coding task are routine (read a file, run a
+command), but the first ones — understand the issue, find the bug, make the first fix — are the hard part.
+So the router **plans on a strong model and continues on a cheap one**, and steps back up only on clear trouble.
+
+## 2. Where it sits in Pi
+The plugin registers a **virtual model**, `copperline/auto` (Pi API `pi.registerVirtualModel`, see
+`docs/virtual-models.md` in Pi 1.8.0). Before **every** model request Pi calls our `route(request, ctx)`, which
+returns the physical model to use. Pi tells us *why* the request is made (`reason`: user, continuation, retry,
+direct) and keeps our small **router state** on the session (it survives compaction). We never edit Pi's request
+body (`before_provider_request`), so the prompt prefix — and the provider's cache — are not disturbed by us.
+
+## 3. One decision, step by step (`core.ts`)
+1. **Signals** are read from the conversation: successful edits, failed commands in a row (Pi's bash tool marks a
+   non-zero exit as `isError`), edits to the same file, paths touched.
+2. An **engine** gives advice: tier + confidence + why. Two engines share one interface (`Engine.advise`):
+   - `rules` (default): planning → first successful edit → cheap; on cheap, 2 failed commands in a row or the same
+     file edited 3 times → strong.
+   - `score`: a tiny hand-weighted logistic formula (no LLM, not trained), p(strong) from the same signals.
+   Swap with `COPPERLINE_ENGINE`.
+3. The **policy decides** (`decide()`), in this order: call cap → pinned config (A/B) → off switch → no switch on
+   retry → engine advice → once-only rules (step down once, step up once: no ping-pong) → **floor last**:
+   any touched path containing auth, payment, billing, security, crypto, secret or token forces the strong
+   model. The floor runs *after* the engine, so nothing in the task text can lower it.
+4. The **switch-cost estimate** is logged before the call, and the **actual usage** after it (`message_end`).
+5. **Pacing** waits if needed (section 5), then Pi sends the request.
+
+## 4. Switch economics
+Switching model throws away the warm prompt cache: the new model must read the whole prefix at full input price.
+
+```
+stay   = prefix × (cache warm ? strong.cacheRead : strong.input)
+switch = prefix × (cheap.input + cheap.cacheWrite)
+extra  = switch − stay                          (price of the cache miss, paid once)
+saving per later call = prefix × (strong.cacheRead − cheap.cacheRead) + out × (strong.output − cheap.output)
+break-even calls = extra ÷ saving
+```
+Worked example (unit test, list prices per 1M: strong cacheRead $0.03, output $2.50; cheap input $0.05,
+cacheRead $0.01, output $0.16), prefix 40,000 tokens, warm cache, 1,000 output tokens:
+stay = $0.0012, switch = $0.0020, extra = **$0.0008**; saving per later call = $0.0008 + $0.00234 = **$0.00314**;
+break-even after **1 call**. With a cold cache (after compaction, or a gap longer than `assume_warm_seconds`),
+staying costs $0.012 and switching is cheaper at once. So the one planned step-down pays back almost immediately;
+switching back and forth would not, which is why each direction is allowed once.
+Compaction is treated as a cache reset. The 300-second warm window is an assumption (not verified for either provider).
+
+## 5. Free-tier pacing (found in practice runs, not in the plan)
+Both models are free tiers. Practice runs on a non-held-out task (`ASPP__pelita-863`) showed:
+- Run 1: 18 calls in 32 s → Google HTTP 429. Fix: ≥4.5 s between strong calls, ≥3.5 s between cheap calls.
+- Run 2: ~230,000 tokens in 37 s (each call resends 35–47K tokens) → 429 again. Fix: a 60-second token window
+  for the strong model kept under 80% of 250,000 tokens/minute.
+- Run 3: no 429; Gemini's implicit cache was visible (cache read up to ~44,600 tokens per call), but the task hit
+  the 40-call cap before any edit. The cap was raised to 60 for all configurations.
+Evidence: `experiments/harbor-practice/`.
+
+## 6. Configurations
+All three run the **same plugin** inside Harbor, so pacing, cap and tracing are identical; only routing differs.
+A = `COPPERLINE_PIN=strong`, B = `COPPERLINE_PIN=cheap`, Best = routed (`rules` engine). Reasoning effort `low` for all.
+
+## 7. What an engineer sees
+- `trace.jsonl`: first line `plugin_loaded` (version, policy, engine, config, `inHarbor`), then one `decision`
+  record per call (reason, engine input and output, rule fired, floor applied, stay-vs-switch estimate, chosen
+  model), `paced` waits, `usage` after each response, `compaction`, `call_cap_reached`, and a `receipt`.
+- `receipt.json` at the end of the task: calls and tokens per model, reference cost, actual spend $0, switches with reasons.
+- `/route` inside Pi shows the same summary; `/route off` or `COPPERLINE_ROUTER_OFF=1` turns routing off.
+
+## 8. Limits of this design
+- Signals are counted from the messages Pi still holds; after compaction older edits are no longer visible.
+- Step-up into Gemini after cheap-model turns is guarded but **not verified**: on 9 Dec a Gemini→Gemini switch
+  mid-run returned HTTP 400 "missing thought_signature". The guard falls back to cheap if that happens.
+- Sub-task routing (a second routing level with a written spec) is not built: see KNOWN_GAPS.md.
+- The cap stops a run with an error; Harbor then grades whatever the model changed so far.

@@ -1,4 +1,4 @@
-# Copperline routing policy — version 0.2.0
+# Copperline routing policy — version 0.3.0
 
 The rules live in one file: `pi-agent/extensions/copperline-router/policy.json`.
 The router's engines only **advise** ("I think the cheap model is fine now"). **This policy decides.**
@@ -18,7 +18,7 @@ planning the fix is the hardest part.
 
 | Limit | Value | What happens |
 |---|---|---|
-| Model calls | 40 at most | The run stops and is marked "call cap reached" |
+| Model calls | 60 at most | The run stops and is marked "call cap reached" |
 | Cost ceiling | $0.60 at list prices | Logged as a warning in the receipt (our real spend is $0 on free tiers) |
 | Time target | 30 minutes | Logged in the receipt; not enforced |
 
@@ -73,3 +73,4 @@ and writes one trace line saying routing is off.
 |---|---|---|
 | 0.1.0 | 11 Dec 2026 | First policy |
 | 0.2.0 | 11 Dec 2026 | Added pacing after HTTP 429 in practice runs (tuning, not held-out): requests and tokens per minute |
+| 0.3.0 | 11 Dec 2026 | Call cap raised from 40 to 60 for all configurations: practice run 3 (pelita-863, not held-out) used all 40 calls before making any edit. Frozen before the held-out runs started. |

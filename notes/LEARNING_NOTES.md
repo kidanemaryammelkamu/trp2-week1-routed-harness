@@ -233,6 +233,34 @@ A: With the Brier score: (probability − outcome)², averaged over scenarios. L
 - Check every estimate against the reported usage (`input`, `cacheRead`, `cacheWrite`, `output`) and the bill.
 - Their numbers are their own measurements — never copy them into our results.
 
+## 5b. Final week — Sat 12 Dec (plugin built, held-out runs)
+
+### New words
+- **Virtual model** (`copperline/auto`): a fake model name. Pi asks it "which real model?" before every call, and our `route()` answers. Like a taxi dispatcher: you call one number, the dispatcher sends a car.
+- **Pin** (`COPPERLINE_PIN`): force one model for every call. A = pin strong, B = pin cheap. Same plugin, so the test is fair.
+- **Pacing**: waiting a few seconds between calls on purpose, so the free tier does not answer 429. Like two speed limits: cars per minute, and total weight per minute (tokens).
+- **429 / 503**: 429 = "too many requests, slow down"; 503 = "server busy, try later".
+- **Call cap**: max 60 model calls per task. Stops a task that is going in circles.
+- **Receipt**: the bill at the end of a task (calls per model, tokens, reference cost).
+- **Reference cost**: tokens × list price. We paid $0 (free tiers), so this is an estimate of what it *would* cost.
+- **Cache-read share**: how much of the input came from the provider's cache. On A it was 86–93%.
+- **Brier score**: mean of (my probability − what happened)². 0 = perfect. Mine is 0.108 for now.
+- **Queue**: a list of runs that start one after another by themselves.
+
+### Decisions today and why
+- Laptop slept overnight → set "never sleep when plugged in" (`powercfg`). Task 2's time is not fair, and I say so.
+- Run script skipped copier after a Harbor network error → fixed the script (match the task by name and start time), rerun copier.
+- Order Best before B → both use OpenRouter's 50 free calls/day; Best needs a few for its cheap steps.
+- Every number comes from a script (`compute_results.mjs`), so nothing is typed by hand.
+
+### Interview answers (my words)
+- **"How does your router decide?"** Every call, Pi asks our virtual model which real model to use. The engine looks at signals (edits, failed commands) and gives advice. Then the policy decides, and the floor is checked last, so nothing can go below it. Every decision is written to the trace.
+- **"Why start on the strong model?"** Planning at the start is the hardest part. After the first successful edit, the routine work can go to the cheap model.
+- **"What does a switch cost?"** The new model has no cache for our history, so it reads the whole prefix at full price. With a 40K prefix, staying (warm) costs about $0.0012, switching about $0.002. The extra $0.0008 is paid back after one cheaper call.
+- **"What went wrong?"** Free-tier 429s (fixed with pacing), a run that used all its calls without editing (cap raised to 60 before held-out), network errors, the laptop sleep, and a script bug that skipped one task. All written in FAILURES.md.
+- **"Your weakest claim?"** Step-up to the strong model: only unit-tested, never seen in a real run. And the cheap model's price is not checked on the live page.
+- **"How do I turn it off?"** `COPPERLINE_ROUTER_OFF=1`, or `/route off` inside Pi.
+
 ## 6. Open questions / to check later
 - Exact cache lifetime and prices per provider — check live pages ("Prompt caching prices A", "Prompt caching prices B").
 - How Pi's hooks really behave (`pi.setModel`, `model_select`, `before_provider_request`) — Phase 2, read source.

@@ -80,3 +80,21 @@ live OpenRouter page and record the date before RESULTS.md.
 - OpenRouter :free models: reported 20 requests/min and 50 requests/day.
 - Gemini free tier: limits per project, not per key. Free-tier data may be used to improve Google products.
 - Tutors saw 503s from Gemini 4 Hydrogen before it worked in Pi.
+
+## Live price check — 12 Dec 2026 (openrouter.ai/nvidia/nemotron-3.5-lightning)
+
+"Standard-variant prices for nvidia/nemotron-3.5-lightning, per provider" (per 1M tokens, input / output):
+
+| Provider | Input | Output |
+|---|---|---|
+| Darkbloom | $0.02 | $0.096 |
+| Fireworks Spot | $0.025 | $0.10 |
+| ModelRun | $0.05 | $0.16 |
+| CoreWeave | $0.05 | $0.16 |
+| Fireworks | $0.05 | $0.20 |
+| DeepInfra | $0.06 | $0.16 |
+
+- Our policy.json reference price ($0.05 / $0.16) = ModelRun / CoreWeave. The older note ($0.025 / $0.10) = Fireworks Spot. So both were real; the price depends on which provider OpenRouter routes to.
+- Cache-read price: not shown in the fetched page text. The `:free` variant is not listed on the page.
+- Pool gap at the cheapest provider: strong $0.30 / $2.50 vs $0.02 / $0.096 = 15x input, 26x output; at the dearest: 5x input, 12.5x output. The >=3x rule holds either way.
+- The Gemini price was not re-checked live today (it is not on OpenRouter's models list); it stays as Pi 1.8.0's list.

@@ -1,0 +1,35 @@
+{
+  "type": "receipt",
+  "plugin": "copperline-router",
+  "policyVersion": "0.3.0",
+  "engine": "rules",
+  "routing": "on",
+  "calls": 53,
+  "perModel": [
+    {
+      "model": "google/gemini-3.5-flash-lite",
+      "calls": 33,
+      "input": 105470,
+      "output": 9577,
+      "cacheRead": 454732,
+      "cacheWrite": 0,
+      "referenceCostUsd": 0.069225
+    },
+    {
+      "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "calls": 20,
+      "input": 44854,
+      "output": 4082,
+      "cacheRead": 456192,
+      "cacheWrite": 0,
+      "referenceCostUsd": 0.007458
+    }
+  ],
+  "referenceCostUsd": 0.076683,
+  "actualSpendUsd": 0,
+  "overCostCeiling": false,
+  "switches": [
+    "call 34: strong -> cheap (step_down)"
+  ],
+  "note": "reference cost = tokens x list prices in policy.json; actual spend is $0 (free tiers)"
+}

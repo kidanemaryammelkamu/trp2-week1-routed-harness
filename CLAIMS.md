@@ -13,8 +13,8 @@ Held-out result claims are filled in from `results/summary.md` (made by `scripts
 | 4 | The rules engine stepped down from strong (Gemini) to cheap (Nemotron) after a successful edit, in a real Pi run. | High (one run, outside Harbor) | `experiments/router-smoke/out/trace.jsonl`: 1 `step_down`, then calls on `openrouter/nvidia/nemotron-3.5-lightning:free` |
 | 5 | Floors are applied after the engine, and task text cannot lower a floor. | High (unit tests) | `tests/core.test.ts` — 17/17 pass (`node --test tests/core.test.ts`, run 12 Dec) |
 | 6 | Pinned configs A and B use only one model; routing off returns to the start tier. | High | `tests/core.test.ts`; `experiments/router-smoke/out-pinA/`; `traces/A/*`: 0 switches |
-| 7 | Step-up (cheap → strong after 2 failed commands or 3 edits to one file) works. | **Low** — unit tests only, never seen in a real run | `tests/core.test.ts`; KNOWN_GAPS.md §1 |
-| 8 | Switching to the strong model costs extra, and the estimate is logged before each call (`stayVsSwitch`). | Medium — estimate logged; whether it matches the actual bill is checked only by comparing with the `usage` line after | `traces/*/*.trace.jsonl` |
+| 7 | The step-up rule fires on run signals: Best copier-2646 call 28 stepped up cheap → strong after 2 failed commands in a row. **But the switched call failed** (HTTP 400 thought_signature) and ended the run, so step-up does not work with this pool. | High that it fired; High that it failed | `traces/Best/copier-org__copier-2646.trace.jsonl` (last decision and usage lines); FAILURES.md scenario 3 |
+| 8 | A stay/switch estimate is logged before every call (`stayVsSwitch`), and the one real held-out switch was estimated close to its reported cost ($0.0018 estimated vs $0.0017 reported, Best hermes-webui call 57). | High for the logging; **Low** for accuracy in general — summed over all calls the estimates are about half the reported cost (see KNOWN_GAPS §3 for why) | `traces/Best/*.trace.jsonl`; `results/summary.md` "estimate vs reported usage" |
 
 ## Free-tier pacing (found in practice runs, not held-out)
 
@@ -29,19 +29,20 @@ Held-out result claims are filled in from `results/summary.md` (made by `scripts
 
 | # | Claim | Confidence | Evidence |
 |---|---|---|---|
-| 13 | On held-out A tasks, most input tokens were cache reads (86% and 93% on the first two tasks). | High | `results/summary.md` "Cache-read share", from `traces/A/*` |
+| 13 | Most input tokens were cache reads: cache hit rate A 86.2%, B 94.5%, Best 83.2%. | High | `results/summary.md` "brief figures", from `traces/*/*` |
 
 ## Held-out results (A, B, Best)
 
 | # | Claim | Confidence | Evidence |
 |---|---|---|---|
-| 14 | Resolved tasks: A TODO_RUN/5, B TODO_RUN/5, Best TODO_RUN/5 | TODO_RUN | `results/summary.md` |
-| 15 | Reference cost per config | TODO_RUN | `results/summary.md` |
-| 16 | Where Best did worse than A | TODO_RUN | `results/summary.md` |
+| 14 | Resolved held-out tasks: A 1/5, B 1/5, Best 2/5. | High that these are the results; **Low** that Best is really better: one task of difference on 5 tasks, one run each, can be luck | `runs/*/*/reward.txt`; `results/summary.md` |
+| 15 | Reference cost (list prices, not money paid): A $0.8516, B $0.1731, Best $0.4541 for the 5 tasks. Best cost 47% less than A; B cost 80% less than A. | High for the arithmetic; Medium for the prices (cheap-model price varies by OpenRouter provider) | `results/summary.md`; `policy.json` prices |
+| 16 | Best never had a lower reward than A on any task; but B (cheap only) solved as many tasks as A at a fifth of A's cost, and Best cost 2.6× B. | High (from the same files) | `results/summary.md` "Compared with A" |
+| 19 | The step-down rule (strong → cheap after the first successful edit) fired on all 5 Best tasks, and the cheap model then read the history from its own cache from the next call on. | High | `traces/Best/*.trace.jsonl` decisions with `"rule":"step_down"`; e.g. hermes-webui calls 57 (cacheRead 0) and 58 (cacheRead 33,792) |
 
 ## Cost numbers are estimates
 
 | # | Claim | Confidence | Evidence |
 |---|---|---|---|
 | 17 | Actual spend was $0; every $ figure is tokens × list prices in `policy.json`. | High | `policy.json` `reference_prices_per_million_usd`; receipts `"actualSpendUsd":0` |
-| 18 | The cheap model's list price ($0.05 / $0.16 per 1M) is correct today. | **Low** — from Pi 1.8.0's model list, not checked on the live OpenRouter page | KNOWN_GAPS.md §2 |
+| 18 | The cheap model's reference price ($0.05 / $0.16 per 1M) is a real price today. | **Medium** — the live OpenRouter page (12 Dec) shows it for 2 of 6 providers; the range is $0.02–$0.06 in / $0.096–$0.20 out, and the cache-read price is not shown | notes/MODEL_POOL.md; KNOWN_GAPS.md §2 |

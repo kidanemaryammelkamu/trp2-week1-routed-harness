@@ -41,7 +41,8 @@ function task(cfg, id) {
     setupMin: minutes(r.environment_setup?.started_at, r.agent_setup?.finished_at),
     trials: existsSync(join(dir, "trials.txt")) ? readFileSync(join(dir, "trials.txt"), "utf8").trim().split("\n").length : 1,
   };
-  if (!existsSync(tracePath)) return { ...out, trace: false };
+  // No router trace = Pi never started (setup/network failure): not a model result.
+  if (!existsSync(tracePath)) return { id, status: "setup_failed", trials: out.trials, exception: out.exception };
   const lines = readFileSync(tracePath, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
   const decisions = lines.filter((l) => l.type === "decision" && l.reason !== "direct");
   const usage = lines.filter((l) => l.type === "usage");
@@ -63,6 +64,40 @@ function task(cfg, id) {
     pm.refCostUsd += c;
     refCost += c;
   }
+  // Estimate vs reported usage: the router's pre-call estimate for the option it took (stay or switch)
+  // against the reference cost of the usage the provider reported for that call.
+  const estPairs = [];
+  for (const u of usage) {
+    const d = decisions.find((x) => x.id === u.decisionId);
+    const p = PRICE[u.model];
+    if (!d?.stayVsSwitch || !p || u.stopReason === "error") continue;
+    const t = u.usage ?? {};
+    const actual = ((t.input ?? 0) * p.input + (t.output ?? 0) * p.output + (t.cacheRead ?? 0) * p.cacheRead + (t.cacheWrite ?? 0) * p.cacheWrite) / 1e6;
+    const est = d.from !== d.chosen ? d.stayVsSwitch.switchUsd : d.stayVsSwitch.stayUsd;
+    estPairs.push({ est, actual, switched: d.from !== d.chosen, call: d.call });
+  }
+  // Latency per LLM call: from the call start (the "paced" line if the router waited, else the decision line)
+  // to the provider's usage line. Error calls included (they are real waits for the engineer).
+  const latS = [];
+  for (const u of usage) {
+    const d = decisions.find((x) => x.id === u.decisionId);
+    if (!d) continue;
+    const p = lines.find((l) => l.type === "paced" && l.decisionId === d.id);
+    latS.push((Date.parse(u.time) - Date.parse((p ?? d).time)) / 1000);
+  }
+  // Cost split (reference prices) and the estimate of the same tokens all billed at the strong (A) model's prices.
+  const split = { cachedIn: 0, uncachedIn: 0, out: 0 };
+  let pinnedA = 0;
+  const S = policy.reference_prices_per_million_usd.strong;
+  for (const u of usage) {
+    const p = PRICE[u.model];
+    if (!p) continue;
+    const t = u.usage ?? {};
+    split.cachedIn += ((t.cacheRead ?? 0) * p.cacheRead + (t.cacheWrite ?? 0) * p.cacheWrite) / 1e6;
+    split.uncachedIn += ((t.input ?? 0) * p.input) / 1e6;
+    split.out += ((t.output ?? 0) * p.output) / 1e6;
+    pinnedA += ((t.input ?? 0) * S.input + (t.output ?? 0) * S.output + (t.cacheRead ?? 0) * S.cacheRead + (t.cacheWrite ?? 0) * S.cacheWrite) / 1e6;
+  }
   const rules = {};
   for (const d of decisions) rules[d.rule] = (rules[d.rule] ?? 0) + 1;
   const switches = decisions.filter((d) => d.from && d.chosen && d.from !== d.chosen).map((d) => ({ call: d.call, from: d.from, to: d.chosen, rule: d.rule }));
@@ -79,7 +114,7 @@ function task(cfg, id) {
     pacedSec,
     cacheReadShare: fresh + cached > 0 ? cached / (fresh + cached) : null,
     refCostUsd: refCost,
-    perModel, errors, rules, switches,
+    perModel, errors, rules, switches, estPairs, latS, split, pinnedAUsd: pinnedA,
   };
 }
 
@@ -94,14 +129,36 @@ for (const cfg of CONFIGS) {
   all[cfg] = rows;
   md += `## Config ${cfg}\n\n| Task | Reward | Calls | Strong / cheap calls | Switches | Ref. cost | Agent min | Total min | Paced s | Cache-read share | Errors | Flags |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n`;
   for (const t of rows) {
+    if (t.status === "setup_failed") { md += `| ${t.id} | not run: setup failed (${t.trials} attempts, no model call) |||||||||||\n`; continue; }
     if (t.status !== "done") { md += `| ${t.id} | TODO_RUN |||||||||||\n`; continue; }
-    const flags = [t.callCap && "call cap", t.quotaLimited && "quota-limited", t.exception && `exception: ${t.exception}`, t.trials > 1 && `${t.trials} trials (latest used)`, t.trace === false && "no trace"].filter(Boolean).join("; ");
+    const flags = [t.callCap && "call cap", t.quotaLimited && "quota-limited", t.exception && `exception: ${t.exception}`, t.trials > 1 && `${t.trials} attempts (others failed in setup; the one where Pi ran is used)`, t.trace === false && "no trace"].filter(Boolean).join("; ");
     const errs = Object.entries(t.errors ?? {}).map(([k, v]) => `${k}:${v}`).join(" ");
     md += `| ${t.id} | ${t.reward ?? "–"} | ${t.calls ?? "–"} | ${t.perModel?.strong?.calls ?? 0} / ${t.perModel?.cheap?.calls ?? 0} | ${t.switches?.length ?? "–"} | ${usd(t.refCostUsd)} | ${fmt(t.agentMin)} | ${fmt(t.totalMin)} | ${fmt(t.pacedSec, 0)} | ${t.cacheReadShare == null ? "–" : (100 * t.cacheReadShare).toFixed(0) + "%"} | ${errs || "–"} | ${flags || "–"} |\n`;
   }
   const done = rows.filter((t) => t.status === "done");
   const sum = (f) => done.reduce((s, t) => s + (f(t) ?? 0), 0);
-  md += `\n**${cfg} totals:** ${done.length}/${ids.length} tasks run; resolved ${sum((t) => t.reward)}/${done.length}; reference cost ${usd(sum((t) => t.refCostUsd))}; agent minutes ${fmt(sum((t) => t.agentMin))}; calls ${sum((t) => t.calls)}; quota-limited tasks ${done.filter((t) => t.quotaLimited).length}.\n\n`;
+  const solved = sum((t) => t.reward);
+  const cost = sum((t) => t.refCostUsd);
+  md += `\n**${cfg} totals:** ${done.length}/${ids.length} tasks run; resolved ${solved}/${done.length}; reference cost ${usd(cost)}; cost per passed task ${solved ? usd(cost / solved) : "– (none passed)"}; agent minutes ${fmt(sum((t) => t.agentMin))}; calls ${sum((t) => t.calls)}; quota-limited tasks ${done.filter((t) => t.quotaLimited).length}.\n\n`;
+  const lat = done.flatMap((t) => t.latS ?? []).sort((a, b) => a - b);
+  const med = lat.length ? (lat.length % 2 ? lat[(lat.length - 1) / 2] : (lat[lat.length / 2 - 1] + lat[lat.length / 2]) / 2) : null;
+  const sp = { c: sum((t) => t.split?.cachedIn), u: sum((t) => t.split?.uncachedIn), o: sum((t) => t.split?.out) };
+  const hitDen = done.reduce((s, t) => s + Object.values(t.perModel ?? {}).reduce((x, m) => x + m.input + m.cacheRead, 0), 0);
+  const hitNum = done.reduce((s, t) => s + Object.values(t.perModel ?? {}).reduce((x, m) => x + m.cacheRead, 0), 0);
+  const wall = done.map((t) => t.totalMin).filter((x) => x != null).sort((a, b) => a - b);
+  md += `**${cfg} brief figures:** passed ${solved}/${ids.length} held-out; cost split (reference prices) cached input ${usd(sp.c)}, uncached input ${usd(sp.u)}, output ${usd(sp.o)}`;
+  md += solved ? `; per passed task: cached ${usd(sp.c / solved)}, uncached ${usd(sp.u / solved)}, output ${usd(sp.o / solved)}` : `; per passed task: – (none passed)`;
+  md += `; cache hit rate ${hitDen ? ((100 * hitNum) / hitDen).toFixed(1) + "%" : "–"} (cache-read tokens / all input tokens); median latency per LLM call ${med == null ? "–" : med.toFixed(1) + " s"} (${lat.length} calls incl. failed ones; excludes router pacing waits); wall-clock per task ${wall.map((x) => x.toFixed(1)).join(", ") || "–"} min; switches ${sum((t) => t.switches?.length)}.`;
+  if (cfg !== "A") md += ` Estimated cost if the same tokens were billed at A's model prices: ${usd(sum((t) => t.pinnedAUsd))} (an estimate: a pinned-A run would not use the same tokens).`;
+  md += `\n\n`;
+  const ep = done.flatMap((t) => (t.estPairs ?? []).map((e) => ({ ...e, id: t.id })));
+  if (ep.length) {
+    const mae = ep.reduce((s, e) => s + Math.abs(e.est - e.actual), 0) / ep.length;
+    const sE = ep.reduce((s, e) => s + e.est, 0), sA = ep.reduce((s, e) => s + e.actual, 0);
+    md += `**${cfg} estimate vs reported usage:** ${ep.length} calls; sum of pre-call estimates ${usd(sE)} vs reference cost of reported usage ${usd(sA)}; mean absolute error ${usd(mae)} per call (estimates assume 1,000 output tokens).\n`;
+    for (const e of ep.filter((x) => x.switched)) md += `- switch at ${e.id} call ${e.call}: estimated ${usd(e.est)}, reported-usage cost ${usd(e.actual)}\n`;
+    md += `\n`;
+  }
 }
 
 // Comparison against A, only on tasks that BOTH configs finished (same tasks = fair comparison).

@@ -38,7 +38,402 @@
         "pinned_strong": 60,
         "call_cap (60)": 1
       },
-      "switches": []
+      "switches": [],
+      "estPairs": [
+        {
+          "est": 0.000038,
+          "actual": 0.000647,
+          "switched": false,
+          "call": 1
+        },
+        {
+          "est": 0.00006,
+          "actual": 0.0007107999999999999,
+          "switched": false,
+          "call": 2
+        },
+        {
+          "est": 0.000062,
+          "actual": 0.0009653,
+          "switched": false,
+          "call": 3
+        },
+        {
+          "est": 0.000091,
+          "actual": 0.0057698,
+          "switched": false,
+          "call": 4
+        },
+        {
+          "est": 0.000571,
+          "actual": 0.0025893,
+          "switched": false,
+          "call": 5
+        },
+        {
+          "est": 0.000714,
+          "actual": 0.0016321500000000002,
+          "switched": false,
+          "call": 6
+        },
+        {
+          "est": 0.000749,
+          "actual": 0.0026510299999999995,
+          "switched": false,
+          "call": 7
+        },
+        {
+          "est": 0.000791,
+          "actual": 0.00748233,
+          "switched": false,
+          "call": 8
+        },
+        {
+          "est": 0.000922,
+          "actual": 0.002371,
+          "switched": false,
+          "call": 9
+        },
+        {
+          "est": 0.000941,
+          "actual": 0.00218525,
+          "switched": false,
+          "call": 10
+        },
+        {
+          "est": 0.000974,
+          "actual": 0.00221065,
+          "switched": false,
+          "call": 11
+        },
+        {
+          "est": 0.000981,
+          "actual": 0.00219865,
+          "switched": false,
+          "call": 12
+        },
+        {
+          "est": 0.000986,
+          "actual": 0.0062924700000000005,
+          "switched": false,
+          "call": 13
+        },
+        {
+          "est": 0.001067,
+          "actual": 0.0028959899999999998,
+          "switched": false,
+          "call": 14
+        },
+        {
+          "est": 0.001127,
+          "actual": 0.0022199499999999996,
+          "switched": false,
+          "call": 15
+        },
+        {
+          "est": 0.001144,
+          "actual": 0.0021230900000000002,
+          "switched": false,
+          "call": 16
+        },
+        {
+          "est": 0.001147,
+          "actual": 0.0021334600000000002,
+          "switched": false,
+          "call": 17
+        },
+        {
+          "est": 0.001151,
+          "actual": 0.00219183,
+          "switched": false,
+          "call": 18
+        },
+        {
+          "est": 0.001155,
+          "actual": 0.00197316,
+          "switched": false,
+          "call": 19
+        },
+        {
+          "est": 0.00119,
+          "actual": 0.00204404,
+          "switched": false,
+          "call": 22
+        },
+        {
+          "est": 0.001202,
+          "actual": 0.00734635,
+          "switched": false,
+          "call": 23
+        },
+        {
+          "est": 0.001771,
+          "actual": 0.00258152,
+          "switched": false,
+          "call": 24
+        },
+        {
+          "est": 0.0018,
+          "actual": 0.0026650299999999997,
+          "switched": false,
+          "call": 25
+        },
+        {
+          "est": 0.001812,
+          "actual": 0.00284354,
+          "switched": false,
+          "call": 26
+        },
+        {
+          "est": 0.001825,
+          "actual": 0.00267986,
+          "switched": false,
+          "call": 27
+        },
+        {
+          "est": 0.001865,
+          "actual": 0.0028591999999999997,
+          "switched": false,
+          "call": 29
+        },
+        {
+          "est": 0.001878,
+          "actual": 0.0028926399999999997,
+          "switched": false,
+          "call": 30
+        },
+        {
+          "est": 0.001888,
+          "actual": 0.00303495,
+          "switched": false,
+          "call": 32
+        },
+        {
+          "est": 0.001906,
+          "actual": 0.00275589,
+          "switched": false,
+          "call": 33
+        },
+        {
+          "est": 0.001923,
+          "actual": 0.00294726,
+          "switched": false,
+          "call": 34
+        },
+        {
+          "est": 0.001929,
+          "actual": 0.0032298999999999995,
+          "switched": false,
+          "call": 35
+        },
+        {
+          "est": 0.001945,
+          "actual": 0.0036522699999999996,
+          "switched": false,
+          "call": 36
+        },
+        {
+          "est": 0.001956,
+          "actual": 0.0032139399999999998,
+          "switched": false,
+          "call": 37
+        },
+        {
+          "est": 0.002012,
+          "actual": 0.0035548800000000003,
+          "switched": false,
+          "call": 38
+        },
+        {
+          "est": 0.002027,
+          "actual": 0.0036785699999999995,
+          "switched": false,
+          "call": 39
+        },
+        {
+          "est": 0.002069,
+          "actual": 0.00306221,
+          "switched": false,
+          "call": 40
+        },
+        {
+          "est": 0.002073,
+          "actual": 0.00332325,
+          "switched": false,
+          "call": 41
+        },
+        {
+          "est": 0.002095,
+          "actual": 0.0031076100000000002,
+          "switched": false,
+          "call": 42
+        },
+        {
+          "est": 0.002132,
+          "actual": 0.0037902799999999996,
+          "switched": false,
+          "call": 43
+        },
+        {
+          "est": 0.002151,
+          "actual": 0.005056270000000001,
+          "switched": false,
+          "call": 44
+        },
+        {
+          "est": 0.002195,
+          "actual": 0.00405869,
+          "switched": false,
+          "call": 45
+        },
+        {
+          "est": 0.002211,
+          "actual": 0.00334603,
+          "switched": false,
+          "call": 46
+        },
+        {
+          "est": 0.002214,
+          "actual": 0.00393631,
+          "switched": false,
+          "call": 47
+        },
+        {
+          "est": 0.002243,
+          "actual": 0.00366554,
+          "switched": false,
+          "call": 48
+        },
+        {
+          "est": 0.00226,
+          "actual": 0.0033080099999999997,
+          "switched": false,
+          "call": 50
+        },
+        {
+          "est": 0.002263,
+          "actual": 0.00371815,
+          "switched": false,
+          "call": 51
+        },
+        {
+          "est": 0.002278,
+          "actual": 0.00346095,
+          "switched": false,
+          "call": 52
+        },
+        {
+          "est": 0.002281,
+          "actual": 0.00418583,
+          "switched": false,
+          "call": 54
+        },
+        {
+          "est": 0.002307,
+          "actual": 0.00323429,
+          "switched": false,
+          "call": 55
+        },
+        {
+          "est": 0.002311,
+          "actual": 0.00348413,
+          "switched": false,
+          "call": 56
+        },
+        {
+          "est": 0.002325,
+          "actual": 0.0035701399999999994,
+          "switched": false,
+          "call": 57
+        },
+        {
+          "est": 0.002343,
+          "actual": 0.0032674600000000002,
+          "switched": false,
+          "call": 58
+        },
+        {
+          "est": 0.002373,
+          "actual": 0.00361714,
+          "switched": false,
+          "call": 59
+        },
+        {
+          "est": 0.002402,
+          "actual": 0.0036491399999999995,
+          "switched": false,
+          "call": 60
+        }
+      ],
+      "latS": [
+        5.608,
+        0.926,
+        3.418,
+        5.54,
+        3.869,
+        2.673,
+        1.937,
+        6.778,
+        1.428,
+        1.783,
+        2.539,
+        1.402,
+        5.101,
+        1.669,
+        3.294,
+        2.953,
+        2.618,
+        1.903,
+        1.499,
+        10.55,
+        1.137,
+        5.482,
+        5.476,
+        2.757,
+        5.517,
+        1.568,
+        3.552,
+        5.507,
+        2.811,
+        4.139,
+        3.743,
+        4.107,
+        1.104,
+        4.961,
+        2.163,
+        7.229,
+        5.959,
+        3.296,
+        2.477,
+        2.416,
+        1.596,
+        3.741,
+        2.584,
+        4.214,
+        2.179,
+        3.362,
+        3.031,
+        2.098,
+        2.385,
+        2.974,
+        1.461,
+        1.655,
+        4.03,
+        2.742,
+        3.87,
+        2.349,
+        1.699,
+        4.539,
+        3.221,
+        1.801,
+        0.006
+      ],
+      "split": {
+        "cachedIn": 0.08205558000000002,
+        "uncachedIn": 0.0608814,
+        "out": 0.0291275
+      },
+      "pinnedAUsd": 0.17206447999999996
     },
     {
       "id": "pyinfra-dev__pyinfra-1679_interface",
@@ -75,63 +470,4980 @@
       "rules": {
         "pinned_strong": 46
       },
-      "switches": []
+      "switches": [],
+      "estPairs": [
+        {
+          "est": 0.000216,
+          "actual": 0.0012633,
+          "switched": false,
+          "call": 1
+        },
+        {
+          "est": 0.000073,
+          "actual": 0.000849,
+          "switched": false,
+          "call": 2
+        },
+        {
+          "est": 0.00075,
+          "actual": 0.0015118,
+          "switched": false,
+          "call": 4
+        },
+        {
+          "est": 0.001338,
+          "actual": 0.0013646899999999998,
+          "switched": false,
+          "call": 5
+        },
+        {
+          "est": 0.000234,
+          "actual": 0.0011883,
+          "switched": false,
+          "call": 6
+        },
+        {
+          "est": 0.000267,
+          "actual": 0.00184551,
+          "switched": false,
+          "call": 7
+        },
+        {
+          "est": 0.00039,
+          "actual": 0.0026928399999999997,
+          "switched": false,
+          "call": 8
+        },
+        {
+          "est": 0.000592,
+          "actual": 0.00164319,
+          "switched": false,
+          "call": 9
+        },
+        {
+          "est": 0.000594,
+          "actual": 0.00316471,
+          "switched": false,
+          "call": 10
+        },
+        {
+          "est": 0.000654,
+          "actual": 0.00172565,
+          "switched": false,
+          "call": 11
+        },
+        {
+          "est": 0.00066,
+          "actual": 0.00183421,
+          "switched": false,
+          "call": 12
+        },
+        {
+          "est": 0.000662,
+          "actual": 0.00186287,
+          "switched": false,
+          "call": 13
+        },
+        {
+          "est": 0.000666,
+          "actual": 0.00711133,
+          "switched": false,
+          "call": 14
+        },
+        {
+          "est": 0.000732,
+          "actual": 0.00565333,
+          "switched": false,
+          "call": 15
+        },
+        {
+          "est": 0.000841,
+          "actual": 0.00236143,
+          "switched": false,
+          "call": 16
+        },
+        {
+          "est": 0.00088,
+          "actual": 0.00183269,
+          "switched": false,
+          "call": 17
+        },
+        {
+          "est": 0.000884,
+          "actual": 0.0031595300000000002,
+          "switched": false,
+          "call": 18
+        },
+        {
+          "est": 0.000905,
+          "actual": 0.0020109200000000002,
+          "switched": false,
+          "call": 19
+        },
+        {
+          "est": 0.000912,
+          "actual": 0.00654796,
+          "switched": false,
+          "call": 20
+        },
+        {
+          "est": 0.001052,
+          "actual": 0.00233615,
+          "switched": false,
+          "call": 21
+        },
+        {
+          "est": 0.001063,
+          "actual": 0.02298853,
+          "switched": false,
+          "call": 22
+        },
+        {
+          "est": 0.001396,
+          "actual": 0.004566720000000001,
+          "switched": false,
+          "call": 23
+        },
+        {
+          "est": 0.001478,
+          "actual": 0.01016916,
+          "switched": false,
+          "call": 24
+        },
+        {
+          "est": 0.001596,
+          "actual": 0.0028547699999999995,
+          "switched": false,
+          "call": 25
+        },
+        {
+          "est": 0.001608,
+          "actual": 0.018868899999999997,
+          "switched": false,
+          "call": 26
+        },
+        {
+          "est": 0.01756,
+          "actual": 0.0026786499999999994,
+          "switched": false,
+          "call": 27
+        },
+        {
+          "est": 0.00176,
+          "actual": 0.00270843,
+          "switched": false,
+          "call": 28
+        },
+        {
+          "est": 0.001799,
+          "actual": 0.00641933,
+          "switched": false,
+          "call": 29
+        },
+        {
+          "est": 0.001864,
+          "actual": 0.00266541,
+          "switched": false,
+          "call": 30
+        },
+        {
+          "est": 0.001869,
+          "actual": 0.00456561,
+          "switched": false,
+          "call": 31
+        },
+        {
+          "est": 0.001934,
+          "actual": 0.0028290299999999997,
+          "switched": false,
+          "call": 32
+        },
+        {
+          "est": 0.001938,
+          "actual": 0.00780007,
+          "switched": false,
+          "call": 33
+        },
+        {
+          "est": 0.002047,
+          "actual": 0.0029102299999999998,
+          "switched": false,
+          "call": 34
+        },
+        {
+          "est": 0.002064,
+          "actual": 0.00623188,
+          "switched": false,
+          "call": 35
+        },
+        {
+          "est": 0.002126,
+          "actual": 0.0029789799999999996,
+          "switched": false,
+          "call": 36
+        },
+        {
+          "est": 0.002136,
+          "actual": 0.00444111,
+          "switched": false,
+          "call": 37
+        },
+        {
+          "est": 0.002203,
+          "actual": 0.00312909,
+          "switched": false,
+          "call": 38
+        },
+        {
+          "est": 0.002207,
+          "actual": 0.00947873,
+          "switched": false,
+          "call": 39
+        },
+        {
+          "est": 0.002334,
+          "actual": 0.00339188,
+          "switched": false,
+          "call": 40
+        },
+        {
+          "est": 0.00235,
+          "actual": 0.004662019999999999,
+          "switched": false,
+          "call": 41
+        },
+        {
+          "est": 0.002383,
+          "actual": 0.024007599999999997,
+          "switched": false,
+          "call": 43
+        },
+        {
+          "est": 0.02388,
+          "actual": 0.00322915,
+          "switched": false,
+          "call": 44
+        },
+        {
+          "est": 0.002394,
+          "actual": 0.0036135499999999997,
+          "switched": false,
+          "call": 45
+        },
+        {
+          "est": 0.002434,
+          "actual": 0.004578379999999999,
+          "switched": false,
+          "call": 46
+        }
+      ],
+      "latS": [
+        7.584,
+        5.544,
+        4.764,
+        5482.143,
+        0.865,
+        0.736,
+        0.994,
+        0.814,
+        0.868,
+        2.423,
+        0.982,
+        0.916,
+        0.949,
+        5.597,
+        3.278,
+        3.587,
+        1.794,
+        2.913,
+        1.683,
+        4.767,
+        1.501,
+        19.262,
+        1.563,
+        7.78,
+        2.269,
+        11.829,
+        1.762,
+        1.875,
+        4.301,
+        2.524,
+        2.768,
+        1.407,
+        6.862,
+        5.974,
+        4.322,
+        1.701,
+        3.069,
+        2.903,
+        11.099,
+        4.788,
+        4.654,
+        1.063,
+        2.776,
+        1.107,
+        1.531,
+        2.039
+      ],
+      "split": {
+        "cachedIn": 0.05125661999999999,
+        "uncachedIn": 0.08678999999999999,
+        "out": 0.07568000000000004
+      },
+      "pinnedAUsd": 0.2137266199999999
     },
     {
       "id": "copier-org__copier-2646",
-      "status": "TODO_RUN"
+      "status": "done",
+      "reward": 0,
+      "exception": null,
+      "totalMin": 4.16735,
+      "agentMin": 1.0688833333333334,
+      "setupMin": 2.3601,
+      "trials": 9,
+      "trace": true,
+      "pluginLoaded": true,
+      "calls": 12,
+      "callCap": false,
+      "quotaLimited": false,
+      "compactions": 0,
+      "pacedSec": 24.551,
+      "cacheReadShare": 0.23964653591082263,
+      "refCostUsd": 0.04614593,
+      "perModel": {
+        "strong": {
+          "model": "google/gemini-3.5-flash-lite",
+          "calls": 12,
+          "input": 129327,
+          "output": 2450,
+          "cacheRead": 40761,
+          "cacheWrite": 0,
+          "refCostUsd": 0.04614593
+        }
+      },
+      "errors": {
+        "503_busy": 5
+      },
+      "rules": {
+        "pinned_strong": 12
+      },
+      "switches": [],
+      "estPairs": [
+        {
+          "est": 0.000073,
+          "actual": 0.0005909,
+          "switched": false,
+          "call": 1
+        },
+        {
+          "est": 0.000048,
+          "actual": 0.0005862,
+          "switched": false,
+          "call": 2
+        },
+        {
+          "est": 0.00005,
+          "actual": 0.0011668,
+          "switched": false,
+          "call": 3
+        },
+        {
+          "est": 0.000103,
+          "actual": 0.0028956999999999997,
+          "switched": false,
+          "call": 4
+        },
+        {
+          "est": 0.000279,
+          "actual": 0.0014576799999999998,
+          "switched": false,
+          "call": 5
+        },
+        {
+          "est": 0.000295,
+          "actual": 0.00474645,
+          "switched": false,
+          "call": 6
+        },
+        {
+          "est": 0.000682,
+          "actual": 0.001769,
+          "switched": false,
+          "call": 8
+        }
+      ],
+      "latS": [
+        1.17,
+        1.979,
+        0.754,
+        0.861,
+        0.963,
+        1.079,
+        1.181,
+        1.277,
+        2.3,
+        2.409,
+        2.241,
+        4.503
+      ],
+      "split": {
+        "cachedIn": 0.0012228299999999998,
+        "uncachedIn": 0.0387981,
+        "out": 0.006125
+      },
+      "pinnedAUsd": 0.04614593
     },
     {
       "id": "olofk__fusesoc-776_interface",
-      "status": "TODO_RUN"
+      "status": "done",
+      "reward": 1,
+      "exception": null,
+      "totalMin": 23.74235,
+      "agentMin": 10.438166666666667,
+      "setupMin": 12.96725,
+      "trials": 1,
+      "trace": true,
+      "pluginLoaded": true,
+      "calls": 61,
+      "callCap": true,
+      "quotaLimited": false,
+      "compactions": 0,
+      "pacedSec": 332.456,
+      "cacheReadShare": 0.8779928191965882,
+      "refCostUsd": 0.11412610000000005,
+      "perModel": {
+        "strong": {
+          "model": "google/gemini-3.5-flash-lite",
+          "calls": 60,
+          "input": 192709,
+          "output": 5884,
+          "cacheRead": 1386780,
+          "cacheWrite": 0,
+          "refCostUsd": 0.11412610000000005
+        }
+      },
+      "errors": {
+        "call_cap": 1
+      },
+      "rules": {
+        "pinned_strong": 60,
+        "call_cap (60)": 1
+      },
+      "switches": [],
+      "estPairs": [
+        {
+          "est": 0.000149,
+          "actual": 0.0005756,
+          "switched": false,
+          "call": 1
+        },
+        {
+          "est": 0.000053,
+          "actual": 0.0006018999999999999,
+          "switched": false,
+          "call": 2
+        },
+        {
+          "est": 0.000055,
+          "actual": 0.0006458,
+          "switched": false,
+          "call": 3
+        },
+        {
+          "est": 0.000059,
+          "actual": 0.0006787,
+          "switched": false,
+          "call": 4
+        },
+        {
+          "est": 0.000061,
+          "actual": 0.0012411,
+          "switched": false,
+          "call": 5
+        },
+        {
+          "est": 0.000117,
+          "actual": 0.0018586,
+          "switched": false,
+          "call": 6
+        },
+        {
+          "est": 0.00018,
+          "actual": 0.0013258999999999999,
+          "switched": false,
+          "call": 7
+        },
+        {
+          "est": 0.000181,
+          "actual": 0.00229913,
+          "switched": false,
+          "call": 8
+        },
+        {
+          "est": 0.000332,
+          "actual": 0.0014785599999999999,
+          "switched": false,
+          "call": 9
+        },
+        {
+          "est": 0.000359,
+          "actual": 0.00116371,
+          "switched": false,
+          "call": 10
+        },
+        {
+          "est": 0.000384,
+          "actual": 0.0011847000000000001,
+          "switched": false,
+          "call": 11
+        },
+        {
+          "est": 0.000386,
+          "actual": 0.00123129,
+          "switched": false,
+          "call": 12
+        },
+        {
+          "est": 0.00039,
+          "actual": 0.00125838,
+          "switched": false,
+          "call": 13
+        },
+        {
+          "est": 0.000391,
+          "actual": 0.00154194,
+          "switched": false,
+          "call": 14
+        },
+        {
+          "est": 0.00042,
+          "actual": 0.0012361,
+          "switched": false,
+          "call": 15
+        },
+        {
+          "est": 0.000446,
+          "actual": 0.00125209,
+          "switched": false,
+          "call": 16
+        },
+        {
+          "est": 0.000447,
+          "actual": 0.0012803799999999998,
+          "switched": false,
+          "call": 17
+        },
+        {
+          "est": 0.000451,
+          "actual": 0.0024384899999999998,
+          "switched": false,
+          "call": 18
+        },
+        {
+          "est": 0.00062,
+          "actual": 0.0017228599999999997,
+          "switched": false,
+          "call": 19
+        },
+        {
+          "est": 0.000715,
+          "actual": 0.00171301,
+          "switched": false,
+          "call": 20
+        },
+        {
+          "est": 0.00077,
+          "actual": 0.0018456299999999998,
+          "switched": false,
+          "call": 21
+        },
+        {
+          "est": 0.00078,
+          "actual": 0.00160677,
+          "switched": false,
+          "call": 22
+        },
+        {
+          "est": 0.000811,
+          "actual": 0.0027871700000000003,
+          "switched": false,
+          "call": 23
+        },
+        {
+          "est": 0.00085,
+          "actual": 0.00202472,
+          "switched": false,
+          "call": 24
+        },
+        {
+          "est": 0.000852,
+          "actual": 0.00172861,
+          "switched": false,
+          "call": 25
+        },
+        {
+          "est": 0.000869,
+          "actual": 0.0022779700000000003,
+          "switched": false,
+          "call": 26
+        },
+        {
+          "est": 0.000878,
+          "actual": 0.00175359,
+          "switched": false,
+          "call": 27
+        },
+        {
+          "est": 0.00088,
+          "actual": 0.00179875,
+          "switched": false,
+          "call": 28
+        },
+        {
+          "est": 0.000884,
+          "actual": 0.00158889,
+          "switched": false,
+          "call": 29
+        },
+        {
+          "est": 0.000917,
+          "actual": 0.00240346,
+          "switched": false,
+          "call": 30
+        },
+        {
+          "est": 0.000947,
+          "actual": 0.0019083799999999997,
+          "switched": false,
+          "call": 31
+        },
+        {
+          "est": 0.000949,
+          "actual": 0.0025725699999999997,
+          "switched": false,
+          "call": 32
+        },
+        {
+          "est": 0.000964,
+          "actual": 0.00207722,
+          "switched": false,
+          "call": 33
+        },
+        {
+          "est": 0.000966,
+          "actual": 0.0028564799999999993,
+          "switched": false,
+          "call": 34
+        },
+        {
+          "est": 0.000977,
+          "actual": 0.00167165,
+          "switched": false,
+          "call": 35
+        },
+        {
+          "est": 0.00098,
+          "actual": 0.0025294099999999997,
+          "switched": false,
+          "call": 36
+        },
+        {
+          "est": 0.000993,
+          "actual": 0.00183386,
+          "switched": false,
+          "call": 37
+        },
+        {
+          "est": 0.000996,
+          "actual": 0.0019077799999999998,
+          "switched": false,
+          "call": 38
+        },
+        {
+          "est": 0.001003,
+          "actual": 0.00263053,
+          "switched": false,
+          "call": 39
+        },
+        {
+          "est": 0.00102,
+          "actual": 0.0021012799999999996,
+          "switched": false,
+          "call": 40
+        },
+        {
+          "est": 0.001022,
+          "actual": 0.00214154,
+          "switched": false,
+          "call": 41
+        },
+        {
+          "est": 0.001026,
+          "actual": 0.00257,
+          "switched": false,
+          "call": 42
+        },
+        {
+          "est": 0.001032,
+          "actual": 0.0016854499999999998,
+          "switched": false,
+          "call": 43
+        },
+        {
+          "est": 0.001034,
+          "actual": 0.0017058800000000001,
+          "switched": false,
+          "call": 44
+        },
+        {
+          "est": 0.001036,
+          "actual": 0.0023673,
+          "switched": false,
+          "call": 45
+        },
+        {
+          "est": 0.00105,
+          "actual": 0.00187415,
+          "switched": false,
+          "call": 46
+        },
+        {
+          "est": 0.001053,
+          "actual": 0.0022498,
+          "switched": false,
+          "call": 47
+        },
+        {
+          "est": 0.001065,
+          "actual": 0.00260889,
+          "switched": false,
+          "call": 48
+        },
+        {
+          "est": 0.001074,
+          "actual": 0.0021157399999999996,
+          "switched": false,
+          "call": 49
+        },
+        {
+          "est": 0.001076,
+          "actual": 0.0048563899999999995,
+          "switched": false,
+          "call": 50
+        },
+        {
+          "est": 0.001117,
+          "actual": 0.0019934099999999997,
+          "switched": false,
+          "call": 51
+        },
+        {
+          "est": 0.001119,
+          "actual": 0.0020108,
+          "switched": false,
+          "call": 52
+        },
+        {
+          "est": 0.001123,
+          "actual": 0.0023135900000000004,
+          "switched": false,
+          "call": 53
+        },
+        {
+          "est": 0.001151,
+          "actual": 0.00209098,
+          "switched": false,
+          "call": 54
+        },
+        {
+          "est": 0.001162,
+          "actual": 0.0019120699999999999,
+          "switched": false,
+          "call": 55
+        },
+        {
+          "est": 0.001165,
+          "actual": 0.00226229,
+          "switched": false,
+          "call": 56
+        },
+        {
+          "est": 0.001174,
+          "actual": 0.00200668,
+          "switched": false,
+          "call": 57
+        },
+        {
+          "est": 0.001176,
+          "actual": 0.00209803,
+          "switched": false,
+          "call": 58
+        },
+        {
+          "est": 0.001184,
+          "actual": 0.0024208800000000003,
+          "switched": false,
+          "call": 59
+        },
+        {
+          "est": 0.001194,
+          "actual": 0.0022092699999999997,
+          "switched": false,
+          "call": 60
+        }
+      ],
+      "latS": [
+        1.056,
+        0.866,
+        0.732,
+        0.889,
+        0.738,
+        0.833,
+        0.903,
+        0.778,
+        0.913,
+        0.897,
+        1.13,
+        0.692,
+        0.784,
+        1.468,
+        1.441,
+        0.852,
+        0.799,
+        1.381,
+        0.856,
+        2.563,
+        1.198,
+        0.979,
+        1.801,
+        0.889,
+        0.92,
+        1.345,
+        2.665,
+        4.416,
+        6.603,
+        4.296,
+        3.214,
+        5.17,
+        1.551,
+        5.012,
+        1.572,
+        2.403,
+        1.028,
+        0.744,
+        6.257,
+        2.717,
+        8.45,
+        2.247,
+        1.326,
+        1.158,
+        2.674,
+        2.253,
+        5.678,
+        3.477,
+        4.083,
+        4.357,
+        2.684,
+        4.749,
+        1.742,
+        1.592,
+        2.51,
+        2.992,
+        1.644,
+        5.754,
+        1.627,
+        1.233,
+        0.002
+      ],
+      "split": {
+        "cachedIn": 0.0416034,
+        "uncachedIn": 0.05781269999999999,
+        "out": 0.014710000000000003
+      },
+      "pinnedAUsd": 0.11412610000000005
     },
     {
       "id": "sigma67__ytmusicapi-909_interface",
-      "status": "TODO_RUN"
+      "status": "done",
+      "reward": 0,
+      "exception": null,
+      "totalMin": 27.3906,
+      "agentMin": 24.947366666666667,
+      "setupMin": 2.118533333333333,
+      "trials": 7,
+      "trace": true,
+      "pluginLoaded": true,
+      "calls": 47,
+      "callCap": false,
+      "quotaLimited": false,
+      "compactions": 0,
+      "pacedSec": 1180.137,
+      "cacheReadShare": 0.8294128837556531,
+      "refCostUsd": 0.3055296099999999,
+      "perModel": {
+        "strong": {
+          "model": "google/gemini-3.5-flash-lite",
+          "calls": 47,
+          "input": 591823,
+          "output": 16663,
+          "cacheRead": 2877507,
+          "cacheWrite": 0,
+          "refCostUsd": 0.3055296099999999
+        }
+      },
+      "errors": {
+        "503_busy": 7
+      },
+      "rules": {
+        "pinned_strong": 47
+      },
+      "switches": [],
+      "estPairs": [
+        {
+          "est": 0.000186,
+          "actual": 0.0008906000000000001,
+          "switched": false,
+          "call": 1
+        },
+        {
+          "est": 0.000062,
+          "actual": 0.0007175,
+          "switched": false,
+          "call": 2
+        },
+        {
+          "est": 0.000064,
+          "actual": 0.0013070999999999998,
+          "switched": false,
+          "call": 3
+        },
+        {
+          "est": 0.00011,
+          "actual": 0.0019247000000000001,
+          "switched": false,
+          "call": 4
+        },
+        {
+          "est": 0.000179,
+          "actual": 0.0018516199999999998,
+          "switched": false,
+          "call": 5
+        },
+        {
+          "est": 0.000274,
+          "actual": 0.00135838,
+          "switched": false,
+          "call": 6
+        },
+        {
+          "est": 0.00028,
+          "actual": 0.0013414999999999998,
+          "switched": false,
+          "call": 7
+        },
+        {
+          "est": 0.000336,
+          "actual": 0.0016686,
+          "switched": false,
+          "call": 9
+        },
+        {
+          "est": 0.000367,
+          "actual": 0.0017746799999999998,
+          "switched": false,
+          "call": 10
+        },
+        {
+          "est": 0.000432,
+          "actual": 0.00145529,
+          "switched": false,
+          "call": 11
+        },
+        {
+          "est": 0.000455,
+          "actual": 0.00151984,
+          "switched": false,
+          "call": 12
+        },
+        {
+          "est": 0.000467,
+          "actual": 0.00240348,
+          "switched": false,
+          "call": 13
+        },
+        {
+          "est": 0.000495,
+          "actual": 0.00722316,
+          "switched": false,
+          "call": 14
+        },
+        {
+          "est": 0.001081,
+          "actual": 0.00335816,
+          "switched": false,
+          "call": 16
+        },
+        {
+          "est": 0.001675,
+          "actual": 0.00250741,
+          "switched": false,
+          "call": 17
+        },
+        {
+          "est": 0.001679,
+          "actual": 0.00277204,
+          "switched": false,
+          "call": 18
+        },
+        {
+          "est": 0.00169,
+          "actual": 0.00755337,
+          "switched": false,
+          "call": 19
+        },
+        {
+          "est": 0.002117,
+          "actual": 0.00326992,
+          "switched": false,
+          "call": 20
+        },
+        {
+          "est": 0.002124,
+          "actual": 0.00328435,
+          "switched": false,
+          "call": 23
+        },
+        {
+          "est": 0.002131,
+          "actual": 0.00464708,
+          "switched": false,
+          "call": 24
+        },
+        {
+          "est": 0.00216,
+          "actual": 0.00799449,
+          "switched": false,
+          "call": 25
+        },
+        {
+          "est": 0.002586,
+          "actual": 0.005248719999999999,
+          "switched": false,
+          "call": 26
+        },
+        {
+          "est": 0.002658,
+          "actual": 0.0054861499999999995,
+          "switched": false,
+          "call": 29
+        },
+        {
+          "est": 0.003239,
+          "actual": 0.011475949999999999,
+          "switched": false,
+          "call": 30
+        },
+        {
+          "est": 0.003833,
+          "actual": 0.00755107,
+          "switched": false,
+          "call": 31
+        },
+        {
+          "est": 0.003906,
+          "actual": 0.004950459999999999,
+          "switched": false,
+          "call": 32
+        },
+        {
+          "est": 0.003915,
+          "actual": 0.007411729999999999,
+          "switched": false,
+          "call": 34
+        },
+        {
+          "est": 0.00395,
+          "actual": 0.039848,
+          "switched": false,
+          "call": 35
+        },
+        {
+          "est": 0.003963,
+          "actual": 0.0124789,
+          "switched": false,
+          "call": 36
+        },
+        {
+          "est": 0.004056,
+          "actual": 0.00542779,
+          "switched": false,
+          "call": 37
+        },
+        {
+          "est": 0.004091,
+          "actual": 0.00588055,
+          "switched": false,
+          "call": 38
+        },
+        {
+          "est": 0.004127,
+          "actual": 0.006222299999999999,
+          "switched": false,
+          "call": 39
+        },
+        {
+          "est": 0.004152,
+          "actual": 0.007937940000000001,
+          "switched": false,
+          "call": 40
+        },
+        {
+          "est": 0.004184,
+          "actual": 0.0068758,
+          "switched": false,
+          "call": 41
+        },
+        {
+          "est": 0.004223,
+          "actual": 0.011113729999999999,
+          "switched": false,
+          "call": 42
+        },
+        {
+          "est": 0.004351,
+          "actual": 0.00863176,
+          "switched": false,
+          "call": 43
+        },
+        {
+          "est": 0.004412,
+          "actual": 0.00632217,
+          "switched": false,
+          "call": 44
+        },
+        {
+          "est": 0.004419,
+          "actual": 0.00678637,
+          "switched": false,
+          "call": 45
+        },
+        {
+          "est": 0.004473,
+          "actual": 0.006998689999999999,
+          "switched": false,
+          "call": 46
+        },
+        {
+          "est": 0.004493,
+          "actual": 0.007562459999999999,
+          "switched": false,
+          "call": 47
+        }
+      ],
+      "latS": [
+        1.269,
+        0.749,
+        5.26,
+        1.618,
+        2.134,
+        3.165,
+        2.299,
+        1.212,
+        3.826,
+        2.588,
+        2.563,
+        0.926,
+        3.881,
+        3.514,
+        3.268,
+        4.028,
+        2.39,
+        1.895,
+        4.803,
+        2.244,
+        2.786,
+        4.323,
+        1.965,
+        2.655,
+        2.578,
+        3.667,
+        3.654,
+        3.335,
+        4.025,
+        4.084,
+        6.054,
+        2.129,
+        5.14,
+        4.403,
+        8.077,
+        6.496,
+        4.237,
+        5.788,
+        4.396,
+        5.571,
+        4.362,
+        6.685,
+        4.026,
+        2.016,
+        2.531,
+        2.38,
+        5.733
+      ],
+      "split": {
+        "cachedIn": 0.08632521,
+        "uncachedIn": 0.1775469,
+        "out": 0.04165749999999999
+      },
+      "pinnedAUsd": 0.3055296099999999
     }
   ],
   "B": [
     {
       "id": "nesquena__hermes-webui-330_interface",
-      "status": "TODO_RUN"
+      "status": "done",
+      "reward": 0,
+      "exception": null,
+      "totalMin": 11.430966666666666,
+      "agentMin": 8.8713,
+      "setupMin": 2.3236666666666665,
+      "trials": 3,
+      "trace": true,
+      "pluginLoaded": true,
+      "calls": 61,
+      "callCap": true,
+      "quotaLimited": false,
+      "compactions": 0,
+      "pacedSec": 52.069,
+      "cacheReadShare": 0.9604998278348612,
+      "refCostUsd": 0.038886470000000006,
+      "perModel": {
+        "cheap": {
+          "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+          "calls": 60,
+          "input": 118731,
+          "output": 25493,
+          "cacheRead": 2887104,
+          "cacheWrite": 0,
+          "refCostUsd": 0.038886470000000006
+        }
+      },
+      "errors": {
+        "call_cap": 1
+      },
+      "rules": {
+        "pinned_cheap": 60,
+        "call_cap (60)": 1
+      },
+      "switches": [],
+      "estPairs": [
+        {
+          "est": 0.000006,
+          "actual": 0.00013937000000000002,
+          "switched": false,
+          "call": 1
+        },
+        {
+          "est": 0.000025,
+          "actual": 0.0000759,
+          "switched": false,
+          "call": 2
+        },
+        {
+          "est": 0.00003,
+          "actual": 0.00007786,
+          "switched": false,
+          "call": 3
+        },
+        {
+          "est": 0.000032,
+          "actual": 0.00036106000000000007,
+          "switched": false,
+          "call": 4
+        },
+        {
+          "est": 0.000071,
+          "actual": 0.00022329,
+          "switched": false,
+          "call": 5
+        },
+        {
+          "est": 0.000094,
+          "actual": 0.001146,
+          "switched": false,
+          "call": 6
+        },
+        {
+          "est": 0.000223,
+          "actual": 0.00028445000000000006,
+          "switched": false,
+          "call": 7
+        },
+        {
+          "est": 0.000225,
+          "actual": 0.00057709,
+          "switched": false,
+          "call": 8
+        },
+        {
+          "est": 0.000267,
+          "actual": 0.00033935000000000004,
+          "switched": false,
+          "call": 9
+        },
+        {
+          "est": 0.00027,
+          "actual": 0.00100335,
+          "switched": false,
+          "call": 10
+        },
+        {
+          "est": 0.000387,
+          "actual": 0.00043863,
+          "switched": false,
+          "call": 11
+        },
+        {
+          "est": 0.00039,
+          "actual": 0.0007688700000000002,
+          "switched": false,
+          "call": 12
+        },
+        {
+          "est": 0.000412,
+          "actual": 0.0005199600000000001,
+          "switched": false,
+          "call": 13
+        },
+        {
+          "est": 0.000423,
+          "actual": 0.00045494000000000003,
+          "switched": false,
+          "call": 14
+        },
+        {
+          "est": 0.000428,
+          "actual": 0.00046132000000000004,
+          "switched": false,
+          "call": 15
+        },
+        {
+          "est": 0.000429,
+          "actual": 0.00056296,
+          "switched": false,
+          "call": 16
+        },
+        {
+          "est": 0.00044,
+          "actual": 0.0005300500000000001,
+          "switched": false,
+          "call": 17
+        },
+        {
+          "est": 0.000441,
+          "actual": 0.0006452799999999999,
+          "switched": false,
+          "call": 18
+        },
+        {
+          "est": 0.000454,
+          "actual": 0.00052719,
+          "switched": false,
+          "call": 19
+        },
+        {
+          "est": 0.000458,
+          "actual": 0.0005736599999999999,
+          "switched": false,
+          "call": 20
+        },
+        {
+          "est": 0.000468,
+          "actual": 0.00049278,
+          "switched": false,
+          "call": 21
+        },
+        {
+          "est": 0.000469,
+          "actual": 0.0004950099999999999,
+          "switched": false,
+          "call": 22
+        },
+        {
+          "est": 0.00047,
+          "actual": 0.00050208,
+          "switched": false,
+          "call": 23
+        },
+        {
+          "est": 0.000471,
+          "actual": 0.0005080999999999999,
+          "switched": false,
+          "call": 24
+        },
+        {
+          "est": 0.000472,
+          "actual": 0.0005654,
+          "switched": false,
+          "call": 25
+        },
+        {
+          "est": 0.00048,
+          "actual": 0.00056556,
+          "switched": false,
+          "call": 26
+        },
+        {
+          "est": 0.000482,
+          "actual": 0.00065177,
+          "switched": false,
+          "call": 27
+        },
+        {
+          "est": 0.00049,
+          "actual": 0.00060775,
+          "switched": false,
+          "call": 28
+        },
+        {
+          "est": 0.000499,
+          "actual": 0.00069572,
+          "switched": false,
+          "call": 29
+        },
+        {
+          "est": 0.000509,
+          "actual": 0.0005240599999999999,
+          "switched": false,
+          "call": 30
+        },
+        {
+          "est": 0.000509,
+          "actual": 0.0005303300000000001,
+          "switched": false,
+          "call": 31
+        },
+        {
+          "est": 0.00051,
+          "actual": 0.00053083,
+          "switched": false,
+          "call": 32
+        },
+        {
+          "est": 0.000511,
+          "actual": 0.00054001,
+          "switched": false,
+          "call": 33
+        },
+        {
+          "est": 0.000512,
+          "actual": 0.00055175,
+          "switched": false,
+          "call": 34
+        },
+        {
+          "est": 0.000514,
+          "actual": 0.0006657200000000001,
+          "switched": false,
+          "call": 35
+        },
+        {
+          "est": 0.000524,
+          "actual": 0.0006097300000000001,
+          "switched": false,
+          "call": 36
+        },
+        {
+          "est": 0.000526,
+          "actual": 0.00088438,
+          "switched": false,
+          "call": 37
+        },
+        {
+          "est": 0.000547,
+          "actual": 0.00072682,
+          "switched": false,
+          "call": 38
+        },
+        {
+          "est": 0.000554,
+          "actual": 0.00065123,
+          "switched": false,
+          "call": 39
+        },
+        {
+          "est": 0.000561,
+          "actual": 0.00125138,
+          "switched": false,
+          "call": 40
+        },
+        {
+          "est": 0.000603,
+          "actual": 0.0008581700000000001,
+          "switched": false,
+          "call": 41
+        },
+        {
+          "est": 0.000618,
+          "actual": 0.00094036,
+          "switched": false,
+          "call": 42
+        },
+        {
+          "est": 0.000639,
+          "actual": 0.00069592,
+          "switched": false,
+          "call": 43
+        },
+        {
+          "est": 0.000645,
+          "actual": 0.00099782,
+          "switched": false,
+          "call": 44
+        },
+        {
+          "est": 0.00067,
+          "actual": 0.0008612,
+          "switched": false,
+          "call": 45
+        },
+        {
+          "est": 0.000684,
+          "actual": 0.0008941400000000001,
+          "switched": false,
+          "call": 46
+        },
+        {
+          "est": 0.000701,
+          "actual": 0.00080311,
+          "switched": false,
+          "call": 47
+        },
+        {
+          "est": 0.000709,
+          "actual": 0.0007768,
+          "switched": false,
+          "call": 48
+        },
+        {
+          "est": 0.000711,
+          "actual": 0.00090718,
+          "switched": false,
+          "call": 49
+        },
+        {
+          "est": 0.00072,
+          "actual": 0.0008441300000000001,
+          "switched": false,
+          "call": 50
+        },
+        {
+          "est": 0.000719,
+          "actual": 0.00077051,
+          "switched": false,
+          "call": 51
+        },
+        {
+          "est": 0.000722,
+          "actual": 0.00078317,
+          "switched": false,
+          "call": 52
+        },
+        {
+          "est": 0.000725,
+          "actual": 0.00079952,
+          "switched": false,
+          "call": 53
+        },
+        {
+          "est": 0.000728,
+          "actual": 0.00082133,
+          "switched": false,
+          "call": 54
+        },
+        {
+          "est": 0.000732,
+          "actual": 0.00079255,
+          "switched": false,
+          "call": 55
+        },
+        {
+          "est": 0.000732,
+          "actual": 0.00079673,
+          "switched": false,
+          "call": 56
+        },
+        {
+          "est": 0.000733,
+          "actual": 0.00083283,
+          "switched": false,
+          "call": 57
+        },
+        {
+          "est": 0.000736,
+          "actual": 0.00081358,
+          "switched": false,
+          "call": 58
+        },
+        {
+          "est": 0.000736,
+          "actual": 0.0008164000000000001,
+          "switched": false,
+          "call": 59
+        },
+        {
+          "est": 0.000737,
+          "actual": 0.0008200300000000001,
+          "switched": false,
+          "call": 60
+        }
+      ],
+      "latS": [
+        2.267,
+        1.078,
+        0.938,
+        1.344,
+        1.222,
+        3.252,
+        1.067,
+        8.651,
+        1.089,
+        7.486,
+        1.625,
+        21.1,
+        1.54,
+        1.298,
+        14.019,
+        5.186,
+        1.83,
+        16.333,
+        1.512,
+        1.601,
+        1.758,
+        1.318,
+        1.339,
+        1.426,
+        2.721,
+        2.696,
+        15.895,
+        6.007,
+        8.693,
+        1.374,
+        1.148,
+        5.427,
+        1.214,
+        2.201,
+        6.929,
+        1.411,
+        35.318,
+        6.59,
+        6.306,
+        30.839,
+        10.867,
+        19.449,
+        3.295,
+        16.589,
+        7.62,
+        9.758,
+        5.347,
+        2.407,
+        7.099,
+        3.738,
+        3.327,
+        3.537,
+        3.239,
+        3.986,
+        1.964,
+        1.202,
+        3.167,
+        1.834,
+        1.868,
+        1.795,
+        0.002
+      ],
+      "split": {
+        "cachedIn": 0.028871039999999994,
+        "uncachedIn": 0.0059365500000000005,
+        "out": 0.00407888
+      },
+      "pinnedAUsd": 0.18596491999999998
     },
     {
       "id": "pyinfra-dev__pyinfra-1679_interface",
-      "status": "TODO_RUN"
+      "status": "done",
+      "reward": 0,
+      "exception": null,
+      "totalMin": 19.184616666666667,
+      "agentMin": 17.0328,
+      "setupMin": 1.8397833333333333,
+      "trials": 4,
+      "trace": true,
+      "pluginLoaded": true,
+      "calls": 44,
+      "callCap": false,
+      "quotaLimited": false,
+      "compactions": 0,
+      "pacedSec": 30.58,
+      "cacheReadShare": 0.9254628246262513,
+      "refCostUsd": 0.01652077,
+      "perModel": {
+        "cheap": {
+          "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+          "calls": 44,
+          "input": 85561,
+          "output": 10121,
+          "cacheRead": 1062336,
+          "cacheWrite": 0,
+          "refCostUsd": 0.01652077
+        }
+      },
+      "errors": {},
+      "rules": {
+        "pinned_cheap": 44
+      },
+      "switches": [],
+      "estPairs": [
+        {
+          "est": 0.000036,
+          "actual": 0.00017218,
+          "switched": false,
+          "call": 1
+        },
+        {
+          "est": 0.000028,
+          "actual": 0.00006916000000000001,
+          "switched": false,
+          "call": 2
+        },
+        {
+          "est": 0.000029,
+          "actual": 0.00035838,
+          "switched": false,
+          "call": 3
+        },
+        {
+          "est": 0.000061,
+          "actual": 0.00067208,
+          "switched": false,
+          "call": 4
+        },
+        {
+          "est": 0.000122,
+          "actual": 0.00020591,
+          "switched": false,
+          "call": 5
+        },
+        {
+          "est": 0.000124,
+          "actual": 0.00034044,
+          "switched": false,
+          "call": 6
+        },
+        {
+          "est": 0.000138,
+          "actual": 0.00026890999999999997,
+          "switched": false,
+          "call": 7
+        },
+        {
+          "est": 0.000144,
+          "actual": 0.00025372,
+          "switched": false,
+          "call": 8
+        },
+        {
+          "est": 0.000147,
+          "actual": 0.00025637,
+          "switched": false,
+          "call": 9
+        },
+        {
+          "est": 0.000151,
+          "actual": 0.00033256000000000003,
+          "switched": false,
+          "call": 10
+        },
+        {
+          "est": 0.000165,
+          "actual": 0.00026812,
+          "switched": false,
+          "call": 11
+        },
+        {
+          "est": 0.00017,
+          "actual": 0.00019197,
+          "switched": false,
+          "call": 12
+        },
+        {
+          "est": 0.000172,
+          "actual": 0.00020363,
+          "switched": false,
+          "call": 13
+        },
+        {
+          "est": 0.000175,
+          "actual": 0.000212,
+          "switched": false,
+          "call": 14
+        },
+        {
+          "est": 0.000176,
+          "actual": 0.00028366000000000003,
+          "switched": false,
+          "call": 15
+        },
+        {
+          "est": 0.000182,
+          "actual": 0.00025089000000000003,
+          "switched": false,
+          "call": 16
+        },
+        {
+          "est": 0.000184,
+          "actual": 0.000272,
+          "switched": false,
+          "call": 17
+        },
+        {
+          "est": 0.000187,
+          "actual": 0.00026905,
+          "switched": false,
+          "call": 18
+        },
+        {
+          "est": 0.000188,
+          "actual": 0.00027386,
+          "switched": false,
+          "call": 19
+        },
+        {
+          "est": 0.000189,
+          "actual": 0.00028475,
+          "switched": false,
+          "call": 20
+        },
+        {
+          "est": 0.00019,
+          "actual": 0.00021711,
+          "switched": false,
+          "call": 21
+        },
+        {
+          "est": 0.000194,
+          "actual": 0.00022783000000000002,
+          "switched": false,
+          "call": 22
+        },
+        {
+          "est": 0.000196,
+          "actual": 0.00024629000000000003,
+          "switched": false,
+          "call": 23
+        },
+        {
+          "est": 0.001,
+          "actual": 0.00025964,
+          "switched": false,
+          "call": 24
+        },
+        {
+          "est": 0.000202,
+          "actual": 0.00026142,
+          "switched": false,
+          "call": 25
+        },
+        {
+          "est": 0.000203,
+          "actual": 0.00028619,
+          "switched": false,
+          "call": 26
+        },
+        {
+          "est": 0.000208,
+          "actual": 0.00033629,
+          "switched": false,
+          "call": 27
+        },
+        {
+          "est": 0.000211,
+          "actual": 0.00109303,
+          "switched": false,
+          "call": 28
+        },
+        {
+          "est": 0.000381,
+          "actual": 0.00041102000000000006,
+          "switched": false,
+          "call": 29
+        },
+        {
+          "est": 0.000383,
+          "actual": 0.00041535000000000004,
+          "switched": false,
+          "call": 30
+        },
+        {
+          "est": 0.000386,
+          "actual": 0.00042783000000000003,
+          "switched": false,
+          "call": 31
+        },
+        {
+          "est": 0.000388,
+          "actual": 0.00053173,
+          "switched": false,
+          "call": 32
+        },
+        {
+          "est": 0.000404,
+          "actual": 0.00046207,
+          "switched": false,
+          "call": 33
+        },
+        {
+          "est": 0.000408,
+          "actual": 0.0004485600000000001,
+          "switched": false,
+          "call": 34
+        },
+        {
+          "est": 0.000409,
+          "actual": 0.00046392,
+          "switched": false,
+          "call": 35
+        },
+        {
+          "est": 0.000412,
+          "actual": 0.0004957000000000001,
+          "switched": false,
+          "call": 36
+        },
+        {
+          "est": 0.000418,
+          "actual": 0.00062317,
+          "switched": false,
+          "call": 37
+        },
+        {
+          "est": 0.000435,
+          "actual": 0.00058684,
+          "switched": false,
+          "call": 38
+        },
+        {
+          "est": 0.000443,
+          "actual": 0.0005686,
+          "switched": false,
+          "call": 39
+        },
+        {
+          "est": 0.000446,
+          "actual": 0.00059052,
+          "switched": false,
+          "call": 40
+        },
+        {
+          "est": 0.000455,
+          "actual": 0.00058983,
+          "switched": false,
+          "call": 41
+        },
+        {
+          "est": 0.000465,
+          "actual": 0.0005194900000000001,
+          "switched": false,
+          "call": 42
+        },
+        {
+          "est": 0.000468,
+          "actual": 0.0004948,
+          "switched": false,
+          "call": 43
+        },
+        {
+          "est": 0.000469,
+          "actual": 0.0005239,
+          "switched": false,
+          "call": 44
+        }
+      ],
+      "latS": [
+        3.277,
+        1.534,
+        4.586,
+        5.539,
+        1.094,
+        6.385,
+        4.627,
+        2.567,
+        1.315,
+        10.473,
+        1.285,
+        30.629,
+        7.788,
+        1.757,
+        3.991,
+        1.587,
+        1.613,
+        1.264,
+        1.06,
+        2.208,
+        1.35,
+        1.456,
+        1.264,
+        1.833,
+        1.303,
+        3.657,
+        3.888,
+        3.975,
+        3.463,
+        1.663,
+        1.416,
+        3.589,
+        2.501,
+        1.557,
+        1.347,
+        1.93,
+        4.578,
+        5.678,
+        4.083,
+        8.852,
+        3.901,
+        3.161,
+        1.524,
+        2.424
+      ],
+      "split": {
+        "cachedIn": 0.010623360000000004,
+        "uncachedIn": 0.004278050000000001,
+        "out": 0.00161936
+      },
+      "pinnedAUsd": 0.08284088
     },
     {
       "id": "copier-org__copier-2646",
-      "status": "TODO_RUN"
+      "status": "done",
+      "reward": 0,
+      "exception": null,
+      "totalMin": 21.674866666666667,
+      "agentMin": 18.8144,
+      "setupMin": 2.021933333333333,
+      "trials": 4,
+      "trace": true,
+      "pluginLoaded": true,
+      "calls": 61,
+      "callCap": true,
+      "quotaLimited": false,
+      "compactions": 0,
+      "pacedSec": 37.844,
+      "cacheReadShare": 0.9534740446676384,
+      "refCostUsd": 0.030878390000000002,
+      "perModel": {
+        "cheap": {
+          "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+          "calls": 60,
+          "input": 110787,
+          "output": 16469,
+          "cacheRead": 2270400,
+          "cacheWrite": 0,
+          "refCostUsd": 0.030878390000000002
+        }
+      },
+      "errors": {
+        "call_cap": 1
+      },
+      "rules": {
+        "pinned_cheap": 60,
+        "call_cap (60)": 1
+      },
+      "switches": [],
+      "estPairs": [
+        {
+          "est": 0.000012,
+          "actual": 0.00012678,
+          "switched": false,
+          "call": 1
+        },
+        {
+          "est": 0.000021,
+          "actual": 0.00013291,
+          "switched": false,
+          "call": 2
+        },
+        {
+          "est": 0.000025,
+          "actual": 0.00008788,
+          "switched": false,
+          "call": 3
+        },
+        {
+          "est": 0.000033,
+          "actual": 0.0002943,
+          "switched": false,
+          "call": 4
+        },
+        {
+          "est": 0.000056,
+          "actual": 0.00012721,
+          "switched": false,
+          "call": 5
+        },
+        {
+          "est": 0.000058,
+          "actual": 0.00039552000000000006,
+          "switched": false,
+          "call": 6
+        },
+        {
+          "est": 0.00011,
+          "actual": 0.0006977500000000001,
+          "switched": false,
+          "call": 7
+        },
+        {
+          "est": 0.000222,
+          "actual": 0.00068049,
+          "switched": false,
+          "call": 8
+        },
+        {
+          "est": 0.000283,
+          "actual": 0.00035472000000000005,
+          "switched": false,
+          "call": 9
+        },
+        {
+          "est": 0.000289,
+          "actual": 0.00037745,
+          "switched": false,
+          "call": 10
+        },
+        {
+          "est": 0.000294,
+          "actual": 0.0005914000000000001,
+          "switched": false,
+          "call": 11
+        },
+        {
+          "est": 0.000327,
+          "actual": 0.00037616,
+          "switched": false,
+          "call": 12
+        },
+        {
+          "est": 0.000327,
+          "actual": 0.00038384000000000004,
+          "switched": false,
+          "call": 13
+        },
+        {
+          "est": 0.000329,
+          "actual": 0.00050317,
+          "switched": false,
+          "call": 14
+        },
+        {
+          "est": 0.000338,
+          "actual": 0.0004421,
+          "switched": false,
+          "call": 15
+        },
+        {
+          "est": 0.00034,
+          "actual": 0.00042036,
+          "switched": false,
+          "call": 16
+        },
+        {
+          "est": 0.000346,
+          "actual": 0.00039608000000000004,
+          "switched": false,
+          "call": 17
+        },
+        {
+          "est": 0.000348,
+          "actual": 0.00041137,
+          "switched": false,
+          "call": 18
+        },
+        {
+          "est": 0.000352,
+          "actual": 0.00042056,
+          "switched": false,
+          "call": 19
+        },
+        {
+          "est": 0.000353,
+          "actual": 0.0005294100000000001,
+          "switched": false,
+          "call": 20
+        },
+        {
+          "est": 0.000362,
+          "actual": 0.00038801000000000005,
+          "switched": false,
+          "call": 21
+        },
+        {
+          "est": 0.001818,
+          "actual": 0.00041998000000000003,
+          "switched": false,
+          "call": 22
+        },
+        {
+          "est": 0.000368,
+          "actual": 0.00048201,
+          "switched": false,
+          "call": 23
+        },
+        {
+          "est": 0.000378,
+          "actual": 0.0004931800000000001,
+          "switched": false,
+          "call": 24
+        },
+        {
+          "est": 0.000381,
+          "actual": 0.00045840000000000003,
+          "switched": false,
+          "call": 25
+        },
+        {
+          "est": 0.000386,
+          "actual": 0.00047275,
+          "switched": false,
+          "call": 26
+        },
+        {
+          "est": 0.000391,
+          "actual": 0.00054873,
+          "switched": false,
+          "call": 27
+        },
+        {
+          "est": 0.000394,
+          "actual": 0.00050646,
+          "switched": false,
+          "call": 28
+        },
+        {
+          "est": 0.000398,
+          "actual": 0.00055199,
+          "switched": false,
+          "call": 29
+        },
+        {
+          "est": 0.000404,
+          "actual": 0.00049814,
+          "switched": false,
+          "call": 30
+        },
+        {
+          "est": 0.00041,
+          "actual": 0.00053972,
+          "switched": false,
+          "call": 31
+        },
+        {
+          "est": 0.000418,
+          "actual": 0.00057087,
+          "switched": false,
+          "call": 32
+        },
+        {
+          "est": 0.000424,
+          "actual": 0.00054054,
+          "switched": false,
+          "call": 33
+        },
+        {
+          "est": 0.000432,
+          "actual": 0.0005824700000000001,
+          "switched": false,
+          "call": 34
+        },
+        {
+          "est": 0.00044,
+          "actual": 0.00052795,
+          "switched": false,
+          "call": 35
+        },
+        {
+          "est": 0.000442,
+          "actual": 0.00052899,
+          "switched": false,
+          "call": 36
+        },
+        {
+          "est": 0.000442,
+          "actual": 0.00053499,
+          "switched": false,
+          "call": 37
+        },
+        {
+          "est": 0.000444,
+          "actual": 0.00046069,
+          "switched": false,
+          "call": 38
+        },
+        {
+          "est": 0.000445,
+          "actual": 0.00055172,
+          "switched": false,
+          "call": 39
+        },
+        {
+          "est": 0.000455,
+          "actual": 0.0005857999999999999,
+          "switched": false,
+          "call": 40
+        },
+        {
+          "est": 0.00046,
+          "actual": 0.00054019,
+          "switched": false,
+          "call": 41
+        },
+        {
+          "est": 0.000461,
+          "actual": 0.0006147300000000001,
+          "switched": false,
+          "call": 42
+        },
+        {
+          "est": 0.00047,
+          "actual": 0.00060863,
+          "switched": false,
+          "call": 43
+        },
+        {
+          "est": 0.000483,
+          "actual": 0.00066852,
+          "switched": false,
+          "call": 44
+        },
+        {
+          "est": 0.000494,
+          "actual": 0.0006356599999999999,
+          "switched": false,
+          "call": 45
+        },
+        {
+          "est": 0.000506,
+          "actual": 0.0006930599999999999,
+          "switched": false,
+          "call": 46
+        },
+        {
+          "est": 0.000517,
+          "actual": 0.00066664,
+          "switched": false,
+          "call": 47
+        },
+        {
+          "est": 0.000528,
+          "actual": 0.0006380499999999999,
+          "switched": false,
+          "call": 48
+        },
+        {
+          "est": 0.00054,
+          "actual": 0.00063012,
+          "switched": false,
+          "call": 49
+        },
+        {
+          "est": 0.000547,
+          "actual": 0.0006632200000000001,
+          "switched": false,
+          "call": 50
+        },
+        {
+          "est": 0.00055,
+          "actual": 0.0005979500000000001,
+          "switched": false,
+          "call": 51
+        },
+        {
+          "est": 0.000557,
+          "actual": 0.0006290800000000001,
+          "switched": false,
+          "call": 52
+        },
+        {
+          "est": 0.00056,
+          "actual": 0.0007179,
+          "switched": false,
+          "call": 53
+        },
+        {
+          "est": 0.000571,
+          "actual": 0.00062205,
+          "switched": false,
+          "call": 54
+        },
+        {
+          "est": 0.000579,
+          "actual": 0.00062515,
+          "switched": false,
+          "call": 55
+        },
+        {
+          "est": 0.00058,
+          "actual": 0.00064207,
+          "switched": false,
+          "call": 56
+        },
+        {
+          "est": 0.000583,
+          "actual": 0.0006488300000000001,
+          "switched": false,
+          "call": 57
+        },
+        {
+          "est": 0.000584,
+          "actual": 0.00071221,
+          "switched": false,
+          "call": 58
+        },
+        {
+          "est": 0.000589,
+          "actual": 0.00070432,
+          "switched": false,
+          "call": 59
+        },
+        {
+          "est": 0.000596,
+          "actual": 0.00062716,
+          "switched": false,
+          "call": 60
+        }
+      ],
+      "latS": [
+        3.377,
+        1.146,
+        1.446,
+        2.145,
+        1.203,
+        3.955,
+        1.409,
+        10.093,
+        2.025,
+        1.393,
+        4.957,
+        2.747,
+        2.011,
+        6.807,
+        2.53,
+        3.931,
+        1.556,
+        1.435,
+        1.702,
+        7.833,
+        1.937,
+        2.73,
+        35.809,
+        3.959,
+        5.487,
+        40.556,
+        3.368,
+        7.953,
+        45.918,
+        6.197,
+        24.88,
+        6.969,
+        6.672,
+        7.12,
+        1.833,
+        2.997,
+        2.045,
+        1.728,
+        5.766,
+        30.657,
+        2.52,
+        4.435,
+        4.687,
+        6.234,
+        5.588,
+        5.68,
+        4.466,
+        5.312,
+        1.561,
+        3.308,
+        2.558,
+        3.075,
+        6.259,
+        1.507,
+        1.996,
+        3.783,
+        2.16,
+        4.348,
+        2.077,
+        1.833,
+        0.002
+      ],
+      "split": {
+        "cachedIn": 0.022703999999999995,
+        "uncachedIn": 0.005539349999999999,
+        "out": 0.002635040000000001
+      },
+      "pinnedAUsd": 0.14252060000000003
     },
     {
       "id": "olofk__fusesoc-776_interface",
-      "status": "TODO_RUN"
+      "status": "done",
+      "reward": 1,
+      "exception": null,
+      "totalMin": 28.956783333333334,
+      "agentMin": 26.53173333333333,
+      "setupMin": 2.039,
+      "trials": 2,
+      "trace": true,
+      "pluginLoaded": true,
+      "calls": 42,
+      "callCap": false,
+      "quotaLimited": false,
+      "compactions": 0,
+      "pacedSec": 41.749,
+      "cacheReadShare": 0.8854740297584357,
+      "refCostUsd": 0.01108952,
+      "perModel": {
+        "cheap": {
+          "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+          "calls": 42,
+          "input": 77032,
+          "output": 8013,
+          "cacheRead": 595584,
+          "cacheWrite": 0,
+          "refCostUsd": 0.01108952
+        }
+      },
+      "errors": {},
+      "rules": {
+        "pinned_cheap": 42
+      },
+      "switches": [],
+      "estPairs": [
+        {
+          "est": 0.000025,
+          "actual": 0.00013108000000000003,
+          "switched": false,
+          "call": 1
+        },
+        {
+          "est": 0.000023,
+          "actual": 0.00004621,
+          "switched": false,
+          "call": 2
+        },
+        {
+          "est": 0.000025,
+          "actual": 0.0000782,
+          "switched": false,
+          "call": 3
+        },
+        {
+          "est": 0.000031,
+          "actual": 0.00034453,
+          "switched": false,
+          "call": 4
+        },
+        {
+          "est": 0.000081,
+          "actual": 0.00016499,
+          "switched": false,
+          "call": 5
+        },
+        {
+          "est": 0.000083,
+          "actual": 0.00017596000000000002,
+          "switched": false,
+          "call": 6
+        },
+        {
+          "est": 0.000085,
+          "actual": 0.00015815,
+          "switched": false,
+          "call": 7
+        },
+        {
+          "est": 0.000093,
+          "actual": 0.00013723,
+          "switched": false,
+          "call": 8
+        },
+        {
+          "est": 0.000094,
+          "actual": 0.00016752,
+          "switched": false,
+          "call": 9
+        },
+        {
+          "est": 0.000096,
+          "actual": 0.00018661,
+          "switched": false,
+          "call": 10
+        },
+        {
+          "est": 0.000104,
+          "actual": 0.00019260000000000002,
+          "switched": false,
+          "call": 11
+        },
+        {
+          "est": 0.000105,
+          "actual": 0.0005506,
+          "switched": false,
+          "call": 12
+        },
+        {
+          "est": 0.000132,
+          "actual": 0.00027927,
+          "switched": false,
+          "call": 13
+        },
+        {
+          "est": 0.000154,
+          "actual": 0.0002279,
+          "switched": false,
+          "call": 14
+        },
+        {
+          "est": 0.000157,
+          "actual": 0.00020767000000000002,
+          "switched": false,
+          "call": 15
+        },
+        {
+          "est": 0.000158,
+          "actual": 0.00021315,
+          "switched": false,
+          "call": 16
+        },
+        {
+          "est": 0.000159,
+          "actual": 0.00025778,
+          "switched": false,
+          "call": 17
+        },
+        {
+          "est": 0.000164,
+          "actual": 0.00024023000000000002,
+          "switched": false,
+          "call": 18
+        },
+        {
+          "est": 0.000165,
+          "actual": 0.0002498,
+          "switched": false,
+          "call": 19
+        },
+        {
+          "est": 0.000167,
+          "actual": 0.00028537,
+          "switched": false,
+          "call": 20
+        },
+        {
+          "est": 0.000174,
+          "actual": 0.00021505000000000002,
+          "switched": false,
+          "call": 21
+        },
+        {
+          "est": 0.000176,
+          "actual": 0.00022091000000000002,
+          "switched": false,
+          "call": 22
+        },
+        {
+          "est": 0.000178,
+          "actual": 0.00023968,
+          "switched": false,
+          "call": 23
+        },
+        {
+          "est": 0.000182,
+          "actual": 0.00025516000000000004,
+          "switched": false,
+          "call": 24
+        },
+        {
+          "est": 0.000183,
+          "actual": 0.00025873000000000004,
+          "switched": false,
+          "call": 25
+        },
+        {
+          "est": 0.000185,
+          "actual": 0.0002794,
+          "switched": false,
+          "call": 26
+        },
+        {
+          "est": 0.000189,
+          "actual": 0.00029696000000000003,
+          "switched": false,
+          "call": 27
+        },
+        {
+          "est": 0.000191,
+          "actual": 0.00021802,
+          "switched": false,
+          "call": 28
+        },
+        {
+          "est": 0.000193,
+          "actual": 0.00022017000000000003,
+          "switched": false,
+          "call": 29
+        },
+        {
+          "est": 0.000194,
+          "actual": 0.00022054000000000003,
+          "switched": false,
+          "call": 30
+        },
+        {
+          "est": 0.000195,
+          "actual": 0.00023131,
+          "switched": false,
+          "call": 31
+        },
+        {
+          "est": 0.000197,
+          "actual": 0.00029919000000000007,
+          "switched": false,
+          "call": 32
+        },
+        {
+          "est": 0.000205,
+          "actual": 0.00031407,
+          "switched": false,
+          "call": 33
+        },
+        {
+          "est": 0.00104,
+          "actual": 0.00112376,
+          "switched": false,
+          "call": 34
+        },
+        {
+          "est": 0.000217,
+          "actual": 0.00032054,
+          "switched": false,
+          "call": 35
+        },
+        {
+          "est": 0.000223,
+          "actual": 0.00028126,
+          "switched": false,
+          "call": 36
+        },
+        {
+          "est": 0.000224,
+          "actual": 0.00034848,
+          "switched": false,
+          "call": 37
+        },
+        {
+          "est": 0.000232,
+          "actual": 0.0003306,
+          "switched": false,
+          "call": 38
+        },
+        {
+          "est": 0.000233,
+          "actual": 0.00027657,
+          "switched": false,
+          "call": 39
+        },
+        {
+          "est": 0.000236,
+          "actual": 0.00026187,
+          "switched": false,
+          "call": 40
+        },
+        {
+          "est": 0.000237,
+          "actual": 0.00029661,
+          "switched": false,
+          "call": 41
+        },
+        {
+          "est": 0.00024,
+          "actual": 0.00028578999999999996,
+          "switched": false,
+          "call": 42
+        }
+      ],
+      "latS": [
+        3.127,
+        1.093,
+        1.349,
+        3.885,
+        1.53,
+        1.65,
+        3.476,
+        1.515,
+        2.622,
+        1.263,
+        1.246,
+        18.976,
+        3.039,
+        3.321,
+        1.736,
+        1.47,
+        3.34,
+        1.502,
+        1.288,
+        1.362,
+        3.661,
+        2.263,
+        1.503,
+        1.84,
+        1.8,
+        2.112,
+        2.349,
+        5.243,
+        2.017,
+        1.232,
+        2.101,
+        7.14,
+        3.399,
+        4.937,
+        7.195,
+        1.209,
+        4.169,
+        1.618,
+        3.18,
+        1.675,
+        2.725,
+        1.553
+      ],
+      "split": {
+        "cachedIn": 0.005955840000000002,
+        "uncachedIn": 0.0038516,
+        "out": 0.00128208
+      },
+      "pinnedAUsd": 0.06100962000000001
     },
     {
       "id": "sigma67__ytmusicapi-909_interface",
-      "status": "TODO_RUN"
+      "status": "done",
+      "reward": 0,
+      "exception": null,
+      "totalMin": 17.414166666666667,
+      "agentMin": 14.9464,
+      "setupMin": 2.26655,
+      "trials": 3,
+      "trace": true,
+      "pluginLoaded": true,
+      "calls": 55,
+      "callCap": false,
+      "quotaLimited": false,
+      "compactions": 0,
+      "pacedSec": 37.549,
+      "cacheReadShare": 0.9444714270173471,
+      "refCostUsd": 0.0757437,
+      "perModel": {
+        "cheap": {
+          "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+          "calls": 55,
+          "input": 331786,
+          "output": 17011,
+          "cacheRead": 5643264,
+          "cacheWrite": 0,
+          "refCostUsd": 0.0757437
+        }
+      },
+      "errors": {
+        "network": 1,
+        "other": 1
+      },
+      "rules": {
+        "pinned_cheap": 55
+      },
+      "switches": [],
+      "estPairs": [
+        {
+          "est": 0.000031,
+          "actual": 0.00013441000000000004,
+          "switched": false,
+          "call": 1
+        },
+        {
+          "est": 0.000024,
+          "actual": 0.00005025,
+          "switched": false,
+          "call": 2
+        },
+        {
+          "est": 0.000025,
+          "actual": 0.00008818000000000001,
+          "switched": false,
+          "call": 3
+        },
+        {
+          "est": 0.000033,
+          "actual": 0.00008943,
+          "switched": false,
+          "call": 4
+        },
+        {
+          "est": 0.000033,
+          "actual": 0.00010998000000000001,
+          "switched": false,
+          "call": 5
+        },
+        {
+          "est": 0.000038,
+          "actual": 0.00044963,
+          "switched": false,
+          "call": 6
+        },
+        {
+          "est": 0.000088,
+          "actual": 0.00011556,
+          "switched": false,
+          "call": 7
+        },
+        {
+          "est": 0.000089,
+          "actual": 0.00032008000000000004,
+          "switched": false,
+          "call": 8
+        },
+        {
+          "est": 0.000113,
+          "actual": 0.00015662,
+          "switched": false,
+          "call": 9
+        },
+        {
+          "est": 0.000114,
+          "actual": 0.00017036000000000002,
+          "switched": false,
+          "call": 10
+        },
+        {
+          "est": 0.000117,
+          "actual": 0.00017052000000000001,
+          "switched": false,
+          "call": 11
+        },
+        {
+          "est": 0.000117,
+          "actual": 0.00017822000000000004,
+          "switched": false,
+          "call": 12
+        },
+        {
+          "est": 0.000119,
+          "actual": 0.00017928000000000003,
+          "switched": false,
+          "call": 13
+        },
+        {
+          "est": 0.000119,
+          "actual": 0.00019914000000000002,
+          "switched": false,
+          "call": 14
+        },
+        {
+          "est": 0.000123,
+          "actual": 0.00020119,
+          "switched": false,
+          "call": 15
+        },
+        {
+          "est": 0.000123,
+          "actual": 0.00020285000000000002,
+          "switched": false,
+          "call": 16
+        },
+        {
+          "est": 0.000124,
+          "actual": 0.00030107000000000007,
+          "switched": false,
+          "call": 17
+        },
+        {
+          "est": 0.000131,
+          "actual": 0.00032157999999999997,
+          "switched": false,
+          "call": 18
+        },
+        {
+          "est": 0.000137,
+          "actual": 0.00040611,
+          "switched": false,
+          "call": 19
+        },
+        {
+          "est": 0.000171,
+          "actual": 0.00019001000000000003,
+          "switched": false,
+          "call": 20
+        },
+        {
+          "est": 0.000172,
+          "actual": 0.00019665,
+          "switched": false,
+          "call": 21
+        },
+        {
+          "est": 0.000173,
+          "actual": 0.00035925,
+          "switched": false,
+          "call": 22
+        },
+        {
+          "est": 0.000204,
+          "actual": 0.00027361000000000003,
+          "switched": false,
+          "call": 23
+        },
+        {
+          "est": 0.000205,
+          "actual": 0.00030246000000000006,
+          "switched": false,
+          "call": 24
+        },
+        {
+          "est": 0.000208,
+          "actual": 0.00224879,
+          "switched": false,
+          "call": 25
+        },
+        {
+          "est": 0.000443,
+          "actual": 0.0018230400000000002,
+          "switched": false,
+          "call": 26
+        },
+        {
+          "est": 0.000684,
+          "actual": 0.0019126100000000001,
+          "switched": false,
+          "call": 27
+        },
+        {
+          "est": 0.000919,
+          "actual": 0.0022497199999999998,
+          "switched": false,
+          "call": 28
+        },
+        {
+          "est": 0.001159,
+          "actual": 0.00249422,
+          "switched": false,
+          "call": 29
+        },
+        {
+          "est": 0.001398,
+          "actual": 0.0015318900000000002,
+          "switched": false,
+          "call": 30
+        },
+        {
+          "est": 0.001406,
+          "actual": 0.00274805,
+          "switched": false,
+          "call": 31
+        },
+        {
+          "est": 0.001646,
+          "actual": 0.0029697700000000005,
+          "switched": false,
+          "call": 32
+        },
+        {
+          "est": 0.001884,
+          "actual": 0.00202828,
+          "switched": false,
+          "call": 33
+        },
+        {
+          "est": 0.001894,
+          "actual": 0.00205185,
+          "switched": false,
+          "call": 34
+        },
+        {
+          "est": 0.001901,
+          "actual": 0.00214677,
+          "switched": false,
+          "call": 37
+        },
+        {
+          "est": 0.001927,
+          "actual": 0.00205132,
+          "switched": false,
+          "call": 38
+        },
+        {
+          "est": 0.001937,
+          "actual": 0.0022854700000000004,
+          "switched": false,
+          "call": 39
+        },
+        {
+          "est": 0.001959,
+          "actual": 0.0020376599999999997,
+          "switched": false,
+          "call": 40
+        },
+        {
+          "est": 0.00196,
+          "actual": 0.00205268,
+          "switched": false,
+          "call": 41
+        },
+        {
+          "est": 0.001963,
+          "actual": 0.0020530500000000003,
+          "switched": false,
+          "call": 42
+        },
+        {
+          "est": 0.001964,
+          "actual": 0.0020880900000000003,
+          "switched": false,
+          "call": 43
+        },
+        {
+          "est": 0.001966,
+          "actual": 0.0031602700000000006,
+          "switched": false,
+          "call": 44
+        },
+        {
+          "est": 0.0022,
+          "actual": 0.0022522199999999997,
+          "switched": false,
+          "call": 45
+        },
+        {
+          "est": 0.002204,
+          "actual": 0.00224436,
+          "switched": false,
+          "call": 46
+        },
+        {
+          "est": 0.002205,
+          "actual": 0.00228402,
+          "switched": false,
+          "call": 47
+        },
+        {
+          "est": 0.002209,
+          "actual": 0.0034612799999999997,
+          "switched": false,
+          "call": 48
+        },
+        {
+          "est": 0.002444,
+          "actual": 0.0037882900000000006,
+          "switched": false,
+          "call": 49
+        },
+        {
+          "est": 0.002684,
+          "actual": 0.0027720600000000002,
+          "switched": false,
+          "call": 50
+        },
+        {
+          "est": 0.002689,
+          "actual": 0.0027287500000000003,
+          "switched": false,
+          "call": 51
+        },
+        {
+          "est": 0.00269,
+          "actual": 0.0027705900000000003,
+          "switched": false,
+          "call": 52
+        },
+        {
+          "est": 0.002694,
+          "actual": 0.0027914000000000003,
+          "switched": false,
+          "call": 53
+        },
+        {
+          "est": 0.002697,
+          "actual": 0.00276134,
+          "switched": false,
+          "call": 54
+        },
+        {
+          "est": 0.002697,
+          "actual": 0.00278942,
+          "switched": false,
+          "call": 55
+        }
+      ],
+      "latS": [
+        5.977,
+        3.751,
+        1.647,
+        1.134,
+        0.93,
+        1.852,
+        1.201,
+        7.317,
+        2.048,
+        1.325,
+        0.965,
+        1.194,
+        0.927,
+        4.74,
+        1.055,
+        1.246,
+        5.236,
+        6.105,
+        4.595,
+        1.29,
+        1.022,
+        1.964,
+        3.164,
+        3.049,
+        3.902,
+        7.648,
+        8.992,
+        13.755,
+        7.652,
+        6.949,
+        9.838,
+        6.346,
+        6.969,
+        6.015,
+        4.342,
+        2.589,
+        13.918,
+        6.043,
+        13.969,
+        2.579,
+        3.583,
+        2.169,
+        4.918,
+        4.492,
+        4.627,
+        2.088,
+        3.164,
+        5.351,
+        8.541,
+        4.607,
+        2.821,
+        20.176,
+        4.453,
+        2.132,
+        2.954
+      ],
+      "split": {
+        "cachedIn": 0.05643264000000001,
+        "uncachedIn": 0.016589300000000005,
+        "out": 0.0027217600000000006
+      },
+      "pinnedAUsd": 0.31136122000000005
     }
   ],
   "Best": [
     {
       "id": "nesquena__hermes-webui-330_interface",
-      "status": "TODO_RUN"
+      "status": "done",
+      "reward": 0,
+      "exception": null,
+      "totalMin": 19.341166666666666,
+      "agentMin": 7.40035,
+      "setupMin": 11.532616666666666,
+      "trials": 3,
+      "trace": true,
+      "pluginLoaded": true,
+      "calls": 61,
+      "callCap": true,
+      "quotaLimited": false,
+      "compactions": 0,
+      "pacedSec": 323.578,
+      "cacheReadShare": 0.8531203644068044,
+      "refCostUsd": 0.09177864,
+      "perModel": {
+        "strong": {
+          "model": "google/gemini-3.5-flash-lite",
+          "calls": 56,
+          "input": 165190,
+          "output": 2870,
+          "cacheRead": 1069559,
+          "cacheWrite": 0,
+          "refCostUsd": 0.08881876999999999
+        },
+        "cheap": {
+          "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+          "calls": 4,
+          "input": 36407,
+          "output": 786,
+          "cacheRead": 101376,
+          "cacheWrite": 0,
+          "refCostUsd": 0.00295987
+        }
+      },
+      "errors": {
+        "call_cap": 1
+      },
+      "rules": {
+        "stay": 59,
+        "step_down": 1,
+        "call_cap (60)": 1
+      },
+      "switches": [
+        {
+          "call": 57,
+          "from": "strong",
+          "to": "cheap",
+          "rule": "step_down"
+        }
+      ],
+      "estPairs": [
+        {
+          "est": 0.000038,
+          "actual": 0.000647,
+          "switched": false,
+          "call": 1
+        },
+        {
+          "est": 0.00006,
+          "actual": 0.0006933,
+          "switched": false,
+          "call": 2
+        },
+        {
+          "est": 0.000062,
+          "actual": 0.0009532,
+          "switched": false,
+          "call": 3
+        },
+        {
+          "est": 0.000091,
+          "actual": 0.0015712999999999999,
+          "switched": false,
+          "call": 4
+        },
+        {
+          "est": 0.00015,
+          "actual": 0.00087641,
+          "switched": false,
+          "call": 5
+        },
+        {
+          "est": 0.00019,
+          "actual": 0.00095123,
+          "switched": false,
+          "call": 6
+        },
+        {
+          "est": 0.000192,
+          "actual": 0.00106987,
+          "switched": false,
+          "call": 7
+        },
+        {
+          "est": 0.000206,
+          "actual": 0.00107435,
+          "switched": false,
+          "call": 8
+        },
+        {
+          "est": 0.00021,
+          "actual": 0.00109159,
+          "switched": false,
+          "call": 9
+        },
+        {
+          "est": 0.000266,
+          "actual": 0.0013831899999999999,
+          "switched": false,
+          "call": 10
+        },
+        {
+          "est": 0.000351,
+          "actual": 0.00107848,
+          "switched": false,
+          "call": 11
+        },
+        {
+          "est": 0.000374,
+          "actual": 0.00150356,
+          "switched": false,
+          "call": 12
+        },
+        {
+          "est": 0.000472,
+          "actual": 0.0014523499999999998,
+          "switched": false,
+          "call": 13
+        },
+        {
+          "est": 0.000521,
+          "actual": 0.0015315699999999997,
+          "switched": false,
+          "call": 14
+        },
+        {
+          "est": 0.000529,
+          "actual": 0.0017244399999999998,
+          "switched": false,
+          "call": 15
+        },
+        {
+          "est": 0.000604,
+          "actual": 0.0014283499999999999,
+          "switched": false,
+          "call": 16
+        },
+        {
+          "est": 0.000629,
+          "actual": 0.0015044400000000001,
+          "switched": false,
+          "call": 17
+        },
+        {
+          "est": 0.000634,
+          "actual": 0.00153553,
+          "switched": false,
+          "call": 18
+        },
+        {
+          "est": 0.000639,
+          "actual": 0.0018238599999999998,
+          "switched": false,
+          "call": 19
+        },
+        {
+          "est": 0.000669,
+          "actual": 0.0014003899999999998,
+          "switched": false,
+          "call": 20
+        },
+        {
+          "est": 0.000681,
+          "actual": 0.0014103499999999999,
+          "switched": false,
+          "call": 21
+        },
+        {
+          "est": 0.000684,
+          "actual": 0.00165706,
+          "switched": false,
+          "call": 22
+        },
+        {
+          "est": 0.0007,
+          "actual": 0.00161112,
+          "switched": false,
+          "call": 23
+        },
+        {
+          "est": 0.000702,
+          "actual": 0.0016531799999999998,
+          "switched": false,
+          "call": 24
+        },
+        {
+          "est": 0.000705,
+          "actual": 0.00181949,
+          "switched": false,
+          "call": 25
+        },
+        {
+          "est": 0.000721,
+          "actual": 0.00183038,
+          "switched": false,
+          "call": 26
+        },
+        {
+          "est": 0.000723,
+          "actual": 0.00136356,
+          "switched": false,
+          "call": 27
+        },
+        {
+          "est": 0.000731,
+          "actual": 0.00138542,
+          "switched": false,
+          "call": 28
+        },
+        {
+          "est": 0.000732,
+          "actual": 0.0014791700000000001,
+          "switched": false,
+          "call": 29
+        },
+        {
+          "est": 0.000742,
+          "actual": 0.00159275,
+          "switched": false,
+          "call": 30
+        },
+        {
+          "est": 0.000754,
+          "actual": 0.0016427100000000001,
+          "switched": false,
+          "call": 31
+        },
+        {
+          "est": 0.000756,
+          "actual": 0.00165977,
+          "switched": false,
+          "call": 32
+        },
+        {
+          "est": 0.000759,
+          "actual": 0.00170656,
+          "switched": false,
+          "call": 33
+        },
+        {
+          "est": 0.000762,
+          "actual": 0.00176682,
+          "switched": false,
+          "call": 34
+        },
+        {
+          "est": 0.000764,
+          "actual": 0.0017930799999999998,
+          "switched": false,
+          "call": 35
+        },
+        {
+          "est": 0.000766,
+          "actual": 0.0018344699999999997,
+          "switched": false,
+          "call": 36
+        },
+        {
+          "est": 0.00077,
+          "actual": 0.0017838600000000002,
+          "switched": false,
+          "call": 37
+        },
+        {
+          "est": 0.000771,
+          "actual": 0.00182565,
+          "switched": false,
+          "call": 38
+        },
+        {
+          "est": 0.000774,
+          "actual": 0.0019172299999999998,
+          "switched": false,
+          "call": 39
+        },
+        {
+          "est": 0.000784,
+          "actual": 0.0014056399999999999,
+          "switched": false,
+          "call": 40
+        },
+        {
+          "est": 0.000787,
+          "actual": 0.00149127,
+          "switched": false,
+          "call": 41
+        },
+        {
+          "est": 0.000789,
+          "actual": 0.00144843,
+          "switched": false,
+          "call": 42
+        },
+        {
+          "est": 0.00079,
+          "actual": 0.00184114,
+          "switched": false,
+          "call": 43
+        },
+        {
+          "est": 0.000821,
+          "actual": 0.00150288,
+          "switched": false,
+          "call": 44
+        },
+        {
+          "est": 0.000848,
+          "actual": 0.0015606399999999999,
+          "switched": false,
+          "call": 45
+        },
+        {
+          "est": 0.000851,
+          "actual": 0.0015756999999999998,
+          "switched": false,
+          "call": 46
+        },
+        {
+          "est": 0.000852,
+          "actual": 0.00167377,
+          "switched": false,
+          "call": 47
+        },
+        {
+          "est": 0.000866,
+          "actual": 0.0021722,
+          "switched": false,
+          "call": 48
+        },
+        {
+          "est": 0.000888,
+          "actual": 0.00165847,
+          "switched": false,
+          "call": 49
+        },
+        {
+          "est": 0.000915,
+          "actual": 0.00174654,
+          "switched": false,
+          "call": 50
+        },
+        {
+          "est": 0.000929,
+          "actual": 0.00203702,
+          "switched": false,
+          "call": 51
+        },
+        {
+          "est": 0.000958,
+          "actual": 0.00216128,
+          "switched": false,
+          "call": 52
+        },
+        {
+          "est": 0.000996,
+          "actual": 0.00213606,
+          "switched": false,
+          "call": 53
+        },
+        {
+          "est": 0.001023,
+          "actual": 0.00195776,
+          "switched": false,
+          "call": 54
+        },
+        {
+          "est": 0.001053,
+          "actual": 0.0019490199999999999,
+          "switched": false,
+          "call": 55
+        },
+        {
+          "est": 0.001055,
+          "actual": 0.0034739099999999998,
+          "switched": false,
+          "call": 56
+        },
+        {
+          "est": 0.001792,
+          "actual": 0.0017137699999999999,
+          "switched": true,
+          "call": 57
+        },
+        {
+          "est": 0.000339,
+          "actual": 0.00038793,
+          "switched": false,
+          "call": 58
+        },
+        {
+          "est": 0.000346,
+          "actual": 0.00042744000000000007,
+          "switched": false,
+          "call": 59
+        },
+        {
+          "est": 0.000349,
+          "actual": 0.00043073000000000005,
+          "switched": false,
+          "call": 60
+        }
+      ],
+      "latS": [
+        0.882,
+        0.814,
+        0.638,
+        1.713,
+        0.928,
+        1.072,
+        1.079,
+        0.974,
+        3.346,
+        1.01,
+        1.223,
+        1.541,
+        1.105,
+        1.183,
+        1.461,
+        1.062,
+        2.014,
+        1.162,
+        2,
+        2.809,
+        1.806,
+        1.056,
+        0.904,
+        0.709,
+        0.988,
+        0.705,
+        1.882,
+        1.103,
+        1.047,
+        1.154,
+        0.802,
+        0.793,
+        1.086,
+        0.829,
+        0.759,
+        1.17,
+        1.323,
+        0.737,
+        0.858,
+        2.157,
+        1.774,
+        1.228,
+        1.188,
+        1.165,
+        1.997,
+        0.911,
+        1.184,
+        1.051,
+        1.559,
+        1.159,
+        0.801,
+        1.337,
+        1.111,
+        0.868,
+        0.896,
+        2.51,
+        4.232,
+        1.49,
+        3.162,
+        2.298,
+        0.001
+      ],
+      "split": {
+        "cachedIn": 0.033100529999999996,
+        "uncachedIn": 0.05137735,
+        "out": 0.007300760000000001
+      },
+      "pinnedAUsd": 0.10474715
     },
     {
       "id": "pyinfra-dev__pyinfra-1679_interface",
-      "status": "TODO_RUN"
+      "status": "done",
+      "reward": 0,
+      "exception": null,
+      "totalMin": 6.5899833333333335,
+      "agentMin": 4.6893666666666665,
+      "setupMin": 1.6115333333333333,
+      "trials": 7,
+      "trace": true,
+      "pluginLoaded": true,
+      "calls": 39,
+      "callCap": false,
+      "quotaLimited": false,
+      "compactions": 0,
+      "pacedSec": 88.583,
+      "cacheReadShare": 0.7912950246635871,
+      "refCostUsd": 0.12915965999999998,
+      "perModel": {
+        "strong": {
+          "model": "google/gemini-3.5-flash-lite",
+          "calls": 22,
+          "input": 164394,
+          "output": 25085,
+          "cacheRead": 276844,
+          "cacheWrite": 0,
+          "refCostUsd": 0.12033601999999999
+        },
+        "cheap": {
+          "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+          "calls": 17,
+          "input": 54012,
+          "output": 3817,
+          "cacheRead": 551232,
+          "cacheWrite": 0,
+          "refCostUsd": 0.00882364
+        }
+      },
+      "errors": {
+        "503_busy": 2,
+        "other": 1
+      },
+      "rules": {
+        "stay": 35,
+        "no_switch_on_retry": 3,
+        "step_down": 1
+      },
+      "switches": [
+        {
+          "call": 23,
+          "from": "strong",
+          "to": "cheap",
+          "rule": "step_down"
+        }
+      ],
+      "estPairs": [
+        {
+          "est": 0.000216,
+          "actual": 0.0008083,
+          "switched": false,
+          "call": 1
+        },
+        {
+          "est": 0.000067,
+          "actual": 0.0011994,
+          "switched": false,
+          "call": 2
+        },
+        {
+          "est": 0.000074,
+          "actual": 0.00186,
+          "switched": false,
+          "call": 3
+        },
+        {
+          "est": 0.000174,
+          "actual": 0.0026701699999999995,
+          "switched": false,
+          "call": 4
+        },
+        {
+          "est": 0.000232,
+          "actual": 0.0014506200000000001,
+          "switched": false,
+          "call": 5
+        },
+        {
+          "est": 0.00024,
+          "actual": 0.0016121699999999998,
+          "switched": false,
+          "call": 6
+        },
+        {
+          "est": 0.000244,
+          "actual": 0.0014566199999999998,
+          "switched": false,
+          "call": 7
+        },
+        {
+          "est": 0.000247,
+          "actual": 0.0010598399999999998,
+          "switched": false,
+          "call": 8
+        },
+        {
+          "est": 0.000251,
+          "actual": 0.00201213,
+          "switched": false,
+          "call": 9
+        },
+        {
+          "est": 0.000266,
+          "actual": 0.0014264299999999998,
+          "switched": false,
+          "call": 10
+        },
+        {
+          "est": 0.00029,
+          "actual": 0.004883639999999999,
+          "switched": false,
+          "call": 11
+        },
+        {
+          "est": 0.000517,
+          "actual": 0.00203332,
+          "switched": false,
+          "call": 12
+        },
+        {
+          "est": 0.000552,
+          "actual": 0.00643935,
+          "switched": false,
+          "call": 13
+        },
+        {
+          "est": 0.000611,
+          "actual": 0.01143625,
+          "switched": false,
+          "call": 14
+        },
+        {
+          "est": 0.000735,
+          "actual": 0.00255704,
+          "switched": false,
+          "call": 15
+        },
+        {
+          "est": 0.000761,
+          "actual": 0.00206933,
+          "switched": false,
+          "call": 16
+        },
+        {
+          "est": 0.000769,
+          "actual": 0.00546937,
+          "switched": false,
+          "call": 17
+        },
+        {
+          "est": 0.001158,
+          "actual": 0.0070615,
+          "switched": false,
+          "call": 18
+        },
+        {
+          "est": 0.001333,
+          "actual": 0.0050770699999999995,
+          "switched": false,
+          "call": 19
+        },
+        {
+          "est": 0.00138,
+          "actual": 0.028719770000000002,
+          "switched": false,
+          "call": 22
+        },
+        {
+          "est": 0.002952,
+          "actual": 0.00161597,
+          "switched": true,
+          "call": 23
+        },
+        {
+          "est": 0.000322,
+          "actual": 0.00043138,
+          "switched": false,
+          "call": 24
+        },
+        {
+          "est": 0.000338,
+          "actual": 0.00044664,
+          "switched": false,
+          "call": 25
+        },
+        {
+          "est": 0.000341,
+          "actual": 0.00037714,
+          "switched": false,
+          "call": 26
+        },
+        {
+          "est": 0.000343,
+          "actual": 0.00042519,
+          "switched": false,
+          "call": 27
+        },
+        {
+          "est": 0.000353,
+          "actual": 0.00047246,
+          "switched": false,
+          "call": 28
+        },
+        {
+          "est": 0.000359,
+          "actual": 0.00045909000000000005,
+          "switched": false,
+          "call": 29
+        },
+        {
+          "est": 0.00036,
+          "actual": 0.00040668000000000003,
+          "switched": false,
+          "call": 30
+        },
+        {
+          "est": 0.000366,
+          "actual": 0.00049961,
+          "switched": false,
+          "call": 31
+        },
+        {
+          "est": 0.000381,
+          "actual": 0.0004311900000000001,
+          "switched": false,
+          "call": 32
+        },
+        {
+          "est": 0.000389,
+          "actual": 0.0005439700000000001,
+          "switched": false,
+          "call": 34
+        },
+        {
+          "est": 0.000397,
+          "actual": 0.00055959,
+          "switched": false,
+          "call": 35
+        },
+        {
+          "est": 0.000408,
+          "actual": 0.00062323,
+          "switched": false,
+          "call": 36
+        },
+        {
+          "est": 0.000426,
+          "actual": 0.00050299,
+          "switched": false,
+          "call": 37
+        },
+        {
+          "est": 0.000434,
+          "actual": 0.00052411,
+          "switched": false,
+          "call": 38
+        },
+        {
+          "est": 0.000437,
+          "actual": 0.0005044,
+          "switched": false,
+          "call": 39
+        }
+      ],
+      "latS": [
+        1.17,
+        1.06,
+        1.059,
+        3.879,
+        1.534,
+        1.788,
+        1.535,
+        1.448,
+        2.169,
+        2.177,
+        3.174,
+        1.832,
+        5.475,
+        10.787,
+        2.756,
+        1.638,
+        1.844,
+        5.416,
+        4.423,
+        2.85,
+        7.288,
+        25.957,
+        2.498,
+        3.506,
+        1.636,
+        1.627,
+        1.52,
+        2.757,
+        1.28,
+        1.581,
+        2.863,
+        1.422,
+        0.539,
+        8.471,
+        4.479,
+        9.938,
+        2.209,
+        2.926,
+        1.247
+      ],
+      "split": {
+        "cachedIn": 0.013817640000000003,
+        "uncachedIn": 0.052018800000000004,
+        "out": 0.06332322000000001
+      },
+      "pinnedAUsd": 0.16261907999999997
     },
     {
       "id": "copier-org__copier-2646",
-      "status": "TODO_RUN"
+      "status": "done",
+      "reward": 1,
+      "exception": null,
+      "totalMin": 8.971533333333333,
+      "agentMin": 6.490716666666667,
+      "setupMin": 1.61295,
+      "trials": 3,
+      "trace": true,
+      "pluginLoaded": true,
+      "calls": 28,
+      "callCap": false,
+      "quotaLimited": false,
+      "compactions": 0,
+      "pacedSec": 124.999,
+      "cacheReadShare": 0.7917557375065543,
+      "refCostUsd": 0.0879535,
+      "perModel": {
+        "strong": {
+          "model": "google/gemini-3.5-flash-lite",
+          "calls": 24,
+          "input": 119381,
+          "output": 13609,
+          "cacheRead": 496594,
+          "cacheWrite": 0,
+          "refCostUsd": 0.08473462000000001
+        },
+        "cheap": {
+          "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+          "calls": 4,
+          "input": 40672,
+          "output": 412,
+          "cacheRead": 111936,
+          "cacheWrite": 0,
+          "refCostUsd": 0.00321888
+        }
+      },
+      "errors": {
+        "503_busy": 3,
+        "other": 1
+      },
+      "rules": {
+        "stay": 23,
+        "no_switch_on_retry": 3,
+        "step_down": 1,
+        "step_up": 1
+      },
+      "switches": [
+        {
+          "call": 24,
+          "from": "strong",
+          "to": "cheap",
+          "rule": "step_down"
+        },
+        {
+          "call": 28,
+          "from": "cheap",
+          "to": "strong",
+          "rule": "step_up"
+        }
+      ],
+      "estPairs": [
+        {
+          "est": 0.000073,
+          "actual": 0.0005409,
+          "switched": false,
+          "call": 1
+        },
+        {
+          "est": 0.000047,
+          "actual": 0.0005702000000000001,
+          "switched": false,
+          "call": 2
+        },
+        {
+          "est": 0.000049,
+          "actual": 0.0013633,
+          "switched": false,
+          "call": 3
+        },
+        {
+          "est": 0.00011,
+          "actual": 0.0015065999999999999,
+          "switched": false,
+          "call": 4
+        },
+        {
+          "est": 0.00013,
+          "actual": 0.0011089,
+          "switched": false,
+          "call": 5
+        },
+        {
+          "est": 0.000204,
+          "actual": 0.00101807,
+          "switched": false,
+          "call": 6
+        },
+        {
+          "est": 0.000252,
+          "actual": 0.00225294,
+          "switched": false,
+          "call": 7
+        },
+        {
+          "est": 0.00043,
+          "actual": 0.00134364,
+          "switched": false,
+          "call": 8
+        },
+        {
+          "est": 0.000449,
+          "actual": 0.00463414,
+          "switched": false,
+          "call": 9
+        },
+        {
+          "est": 0.000836,
+          "actual": 0.006147159999999999,
+          "switched": false,
+          "call": 10
+        },
+        {
+          "est": 0.001054,
+          "actual": 0.0020361999999999997,
+          "switched": false,
+          "call": 11
+        },
+        {
+          "est": 0.001076,
+          "actual": 0.00182707,
+          "switched": false,
+          "call": 12
+        },
+        {
+          "est": 0.001113,
+          "actual": 0.00894621,
+          "switched": false,
+          "call": 13
+        },
+        {
+          "est": 0.001293,
+          "actual": 0.0027164700000000003,
+          "switched": false,
+          "call": 14
+        },
+        {
+          "est": 0.001314,
+          "actual": 0.01451383,
+          "switched": false,
+          "call": 17
+        },
+        {
+          "est": 0.001471,
+          "actual": 0.00329487,
+          "switched": false,
+          "call": 18
+        },
+        {
+          "est": 0.00151,
+          "actual": 0.00342336,
+          "switched": false,
+          "call": 19
+        },
+        {
+          "est": 0.001525,
+          "actual": 0.005671389999999999,
+          "switched": false,
+          "call": 20
+        },
+        {
+          "est": 0.001575,
+          "actual": 0.00284827,
+          "switched": false,
+          "call": 22
+        },
+        {
+          "est": 0.001591,
+          "actual": 0.0058112,
+          "switched": false,
+          "call": 23
+        },
+        {
+          "est": 0.002756,
+          "actual": 0.00187667,
+          "switched": true,
+          "call": 24
+        },
+        {
+          "est": 0.000374,
+          "actual": 0.00048167,
+          "switched": false,
+          "call": 25
+        },
+        {
+          "est": 0.000382,
+          "actual": 0.00043391,
+          "switched": false,
+          "call": 26
+        },
+        {
+          "est": 0.000386,
+          "actual": 0.00042663000000000005,
+          "switched": false,
+          "call": 27
+        }
+      ],
+      "latS": [
+        1.047,
+        0.985,
+        0.848,
+        0.774,
+        0.952,
+        0.953,
+        1.373,
+        0.944,
+        0.968,
+        3.96,
+        0.932,
+        0.976,
+        7.942,
+        2.352,
+        2.512,
+        3.008,
+        14.414,
+        2.524,
+        2.229,
+        4.462,
+        1.275,
+        1.507,
+        3.447,
+        2.667,
+        2.911,
+        2.505,
+        1.097,
+        1.103
+      ],
+      "split": {
+        "cachedIn": 0.01601718,
+        "uncachedIn": 0.037847900000000004,
+        "out": 0.03408842
+      },
+      "pinnedAUsd": 0.1013243
     },
     {
       "id": "olofk__fusesoc-776_interface",
-      "status": "TODO_RUN"
+      "status": "done",
+      "reward": 1,
+      "exception": null,
+      "totalMin": 11.771783333333333,
+      "agentMin": 9.480083333333333,
+      "setupMin": 2.0067666666666666,
+      "trials": 3,
+      "trace": true,
+      "pluginLoaded": true,
+      "calls": 53,
+      "callCap": false,
+      "quotaLimited": true,
+      "compactions": 0,
+      "pacedSec": 107.939,
+      "cacheReadShare": 0.8583516765167049,
+      "refCostUsd": 0.07668319999999998,
+      "perModel": {
+        "strong": {
+          "model": "google/gemini-3.5-flash-lite",
+          "calls": 33,
+          "input": 105470,
+          "output": 9577,
+          "cacheRead": 454732,
+          "cacheWrite": 0,
+          "refCostUsd": 0.06922545999999999
+        },
+        "cheap": {
+          "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+          "calls": 20,
+          "input": 44854,
+          "output": 4082,
+          "cacheRead": 456192,
+          "cacheWrite": 0,
+          "refCostUsd": 0.00745774
+        }
+      },
+      "errors": {
+        "429_quota": 4
+      },
+      "rules": {
+        "stay": 49,
+        "step_down": 1,
+        "no_switch_on_retry": 3
+      },
+      "switches": [
+        {
+          "call": 34,
+          "from": "strong",
+          "to": "cheap",
+          "rule": "step_down"
+        }
+      ],
+      "estPairs": [
+        {
+          "est": 0.000149,
+          "actual": 0.0005756,
+          "switched": false,
+          "call": 1
+        },
+        {
+          "est": 0.000053,
+          "actual": 0.0006144,
+          "switched": false,
+          "call": 2
+        },
+        {
+          "est": 0.000055,
+          "actual": 0.0006275,
+          "switched": false,
+          "call": 3
+        },
+        {
+          "est": 0.000056,
+          "actual": 0.00066,
+          "switched": false,
+          "call": 4
+        },
+        {
+          "est": 0.000059,
+          "actual": 0.0009586999999999999,
+          "switched": false,
+          "call": 5
+        },
+        {
+          "est": 0.000089,
+          "actual": 0.0010015999999999998,
+          "switched": false,
+          "call": 6
+        },
+        {
+          "est": 0.000093,
+          "actual": 0.0025373,
+          "switched": false,
+          "call": 7
+        },
+        {
+          "est": 0.000135,
+          "actual": 0.0014723999999999998,
+          "switched": false,
+          "call": 8
+        },
+        {
+          "est": 0.00014,
+          "actual": 0.00127006,
+          "switched": false,
+          "call": 9
+        },
+        {
+          "est": 0.000174,
+          "actual": 0.0013731,
+          "switched": false,
+          "call": 10
+        },
+        {
+          "est": 0.000181,
+          "actual": 0.0018179699999999997,
+          "switched": false,
+          "call": 11
+        },
+        {
+          "est": 0.000277,
+          "actual": 0.0016419799999999997,
+          "switched": false,
+          "call": 12
+        },
+        {
+          "est": 0.000372,
+          "actual": 0.0011721999999999998,
+          "switched": false,
+          "call": 13
+        },
+        {
+          "est": 0.000375,
+          "actual": 0.00147196,
+          "switched": false,
+          "call": 14
+        },
+        {
+          "est": 0.000405,
+          "actual": 0.00143848,
+          "switched": false,
+          "call": 15
+        },
+        {
+          "est": 0.000406,
+          "actual": 0.0018928,
+          "switched": false,
+          "call": 16
+        },
+        {
+          "est": 0.000502,
+          "actual": 0.00134071,
+          "switched": false,
+          "call": 17
+        },
+        {
+          "est": 0.000505,
+          "actual": 0.0014351899999999998,
+          "switched": false,
+          "call": 18
+        },
+        {
+          "est": 0.000518,
+          "actual": 0.0019862,
+          "switched": false,
+          "call": 19
+        },
+        {
+          "est": 0.000616,
+          "actual": 0.00157829,
+          "switched": false,
+          "call": 20
+        },
+        {
+          "est": 0.000636,
+          "actual": 0.00128783,
+          "switched": false,
+          "call": 21
+        },
+        {
+          "est": 0.00067,
+          "actual": 0.00375262,
+          "switched": false,
+          "call": 22
+        },
+        {
+          "est": 0.000705,
+          "actual": 0.0018068399999999999,
+          "switched": false,
+          "call": 23
+        },
+        {
+          "est": 0.00072,
+          "actual": 0.00146058,
+          "switched": false,
+          "call": 24
+        },
+        {
+          "est": 0.000741,
+          "actual": 0.00456611,
+          "switched": false,
+          "call": 25
+        },
+        {
+          "est": 0.000793,
+          "actual": 0.00215833,
+          "switched": false,
+          "call": 26
+        },
+        {
+          "est": 0.000806,
+          "actual": 0.0039244,
+          "switched": false,
+          "call": 27
+        },
+        {
+          "est": 0.00085,
+          "actual": 0.0030646999999999996,
+          "switched": false,
+          "call": 28
+        },
+        {
+          "est": 0.000892,
+          "actual": 0.00670448,
+          "switched": false,
+          "call": 29
+        },
+        {
+          "est": 0.000981,
+          "actual": 0.00284535,
+          "switched": false,
+          "call": 30
+        },
+        {
+          "est": 0.001032,
+          "actual": 0.00209298,
+          "switched": false,
+          "call": 31
+        },
+        {
+          "est": 0.001044,
+          "actual": 0.00382579,
+          "switched": false,
+          "call": 32
+        },
+        {
+          "est": 0.00108,
+          "actual": 0.00486901,
+          "switched": false,
+          "call": 33
+        },
+        {
+          "est": 0.001885,
+          "actual": 0.0014681300000000002,
+          "switched": true,
+          "call": 34
+        },
+        {
+          "est": 0.000285,
+          "actual": 0.00045585000000000005,
+          "switched": false,
+          "call": 35
+        },
+        {
+          "est": 0.000296,
+          "actual": 0.00039556,
+          "switched": false,
+          "call": 36
+        },
+        {
+          "est": 0.000297,
+          "actual": 0.00032997,
+          "switched": false,
+          "call": 37
+        },
+        {
+          "est": 0.000301,
+          "actual": 0.00035509,
+          "switched": false,
+          "call": 38
+        },
+        {
+          "est": 0.000304,
+          "actual": 0.00035199,
+          "switched": false,
+          "call": 39
+        },
+        {
+          "est": 0.000305,
+          "actual": 0.00038015,
+          "switched": false,
+          "call": 40
+        },
+        {
+          "est": 0.000311,
+          "actual": 0.00042693,
+          "switched": false,
+          "call": 41
+        },
+        {
+          "est": 0.000315,
+          "actual": 0.00042760000000000004,
+          "switched": false,
+          "call": 42
+        },
+        {
+          "est": 0.000318,
+          "actual": 0.00033706000000000003,
+          "switched": false,
+          "call": 43
+        },
+        {
+          "est": 0.00032,
+          "actual": 0.0003556,
+          "switched": false,
+          "call": 44
+        },
+        {
+          "est": 0.000321,
+          "actual": 0.00039759,
+          "switched": false,
+          "call": 45
+        },
+        {
+          "est": 0.000325,
+          "actual": 0.00044107000000000006,
+          "switched": false,
+          "call": 46
+        },
+        {
+          "est": 0.000331,
+          "actual": 0.00045018,
+          "switched": false,
+          "call": 47
+        },
+        {
+          "est": 0.000336,
+          "actual": 0.00050051,
+          "switched": false,
+          "call": 48
+        },
+        {
+          "est": 0.000341,
+          "actual": 0.00038446000000000004,
+          "switched": false,
+          "call": 49
+        }
+      ],
+      "latS": [
+        0.897,
+        0.673,
+        1.025,
+        0.7,
+        0.619,
+        1.996,
+        1.74,
+        0.676,
+        0.737,
+        1.176,
+        0.946,
+        0.769,
+        1.298,
+        2.358,
+        1.035,
+        1.795,
+        1.514,
+        0.758,
+        0.969,
+        0.81,
+        1.358,
+        4.053,
+        1.288,
+        1.865,
+        3.797,
+        1.435,
+        3.087,
+        2.567,
+        5.235,
+        1.11,
+        1.458,
+        1.918,
+        2.596,
+        5.571,
+        6.943,
+        1.984,
+        1.208,
+        1.704,
+        1.675,
+        1.366,
+        4.484,
+        4.634,
+        1.12,
+        2.756,
+        3.258,
+        3.728,
+        2.982,
+        4.908,
+        1.737,
+        0.725,
+        0.194,
+        0.236,
+        0.294
+      ],
+      "split": {
+        "cachedIn": 0.01820387999999999,
+        "uncachedIn": 0.033883699999999996,
+        "out": 0.024595619999999995
+      },
+      "pinnedAUsd": 0.10657242000000003
     },
     {
       "id": "sigma67__ytmusicapi-909_interface",
-      "status": "TODO_RUN"
+      "status": "done",
+      "reward": 0,
+      "exception": null,
+      "totalMin": 7.6352,
+      "agentMin": 5.693116666666667,
+      "setupMin": 1.7487333333333333,
+      "trials": 3,
+      "trace": true,
+      "pluginLoaded": true,
+      "calls": 27,
+      "callCap": false,
+      "quotaLimited": true,
+      "compactions": 0,
+      "pacedSec": 96.551,
+      "cacheReadShare": 0.855775254881477,
+      "refCostUsd": 0.06853419,
+      "perModel": {
+        "strong": {
+          "model": "google/gemini-3.5-flash-lite",
+          "calls": 23,
+          "input": 96916,
+          "output": 8883,
+          "cacheRead": 575063,
+          "cacheWrite": 0,
+          "refCostUsd": 0.06853419
+        },
+        "cheap": {
+          "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+          "calls": 4,
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "refCostUsd": 0
+        }
+      },
+      "errors": {
+        "429_quota": 4
+      },
+      "rules": {
+        "stay": 23,
+        "step_down": 1,
+        "no_switch_on_retry": 3
+      },
+      "switches": [
+        {
+          "call": 24,
+          "from": "strong",
+          "to": "cheap",
+          "rule": "step_down"
+        }
+      ],
+      "estPairs": [
+        {
+          "est": 0.000186,
+          "actual": 0.0010756,
+          "switched": false,
+          "call": 1
+        },
+        {
+          "est": 0.000064,
+          "actual": 0.0007746999999999999,
+          "switched": false,
+          "call": 2
+        },
+        {
+          "est": 0.000067,
+          "actual": 0.001311,
+          "switched": false,
+          "call": 3
+        },
+        {
+          "est": 0.000113,
+          "actual": 0.0023677,
+          "switched": false,
+          "call": 4
+        },
+        {
+          "est": 0.000213,
+          "actual": 0.00137371,
+          "switched": false,
+          "call": 5
+        },
+        {
+          "est": 0.000233,
+          "actual": 0.00135454,
+          "switched": false,
+          "call": 6
+        },
+        {
+          "est": 0.000287,
+          "actual": 0.00115935,
+          "switched": false,
+          "call": 7
+        },
+        {
+          "est": 0.000318,
+          "actual": 0.00132406,
+          "switched": false,
+          "call": 8
+        },
+        {
+          "est": 0.000384,
+          "actual": 0.0014553399999999996,
+          "switched": false,
+          "call": 9
+        },
+        {
+          "est": 0.000399,
+          "actual": 0.0030823599999999997,
+          "switched": false,
+          "call": 10
+        },
+        {
+          "est": 0.000472,
+          "actual": 0.0013406,
+          "switched": false,
+          "call": 11
+        },
+        {
+          "est": 0.000512,
+          "actual": 0.0015045599999999996,
+          "switched": false,
+          "call": 12
+        },
+        {
+          "est": 0.000521,
+          "actual": 0.00651659,
+          "switched": false,
+          "call": 13
+        },
+        {
+          "est": 0.00095,
+          "actual": 0.00743503,
+          "switched": false,
+          "call": 14
+        },
+        {
+          "est": 0.001386,
+          "actual": 0.00643646,
+          "switched": false,
+          "call": 15
+        },
+        {
+          "est": 0.001444,
+          "actual": 0.00267746,
+          "switched": false,
+          "call": 16
+        },
+        {
+          "est": 0.001477,
+          "actual": 0.00266478,
+          "switched": false,
+          "call": 17
+        },
+        {
+          "est": 0.001524,
+          "actual": 0.0024701999999999997,
+          "switched": false,
+          "call": 18
+        },
+        {
+          "est": 0.001567,
+          "actual": 0.0029040599999999995,
+          "switched": false,
+          "call": 19
+        },
+        {
+          "est": 0.001603,
+          "actual": 0.00516957,
+          "switched": false,
+          "call": 20
+        },
+        {
+          "est": 0.001662,
+          "actual": 0.0058163799999999995,
+          "switched": false,
+          "call": 21
+        },
+        {
+          "est": 0.001707,
+          "actual": 0.004948569999999999,
+          "switched": false,
+          "call": 22
+        },
+        {
+          "est": 0.001749,
+          "actual": 0.0033715699999999995,
+          "switched": false,
+          "call": 23
+        }
+      ],
+      "latS": [
+        1.269,
+        0.638,
+        0.713,
+        0.887,
+        1.108,
+        0.716,
+        0.715,
+        0.923,
+        0.789,
+        2.088,
+        0.83,
+        1.534,
+        2.509,
+        2.9,
+        6.263,
+        2.48,
+        2.412,
+        1.883,
+        1.798,
+        3.676,
+        3.879,
+        3.42,
+        1.799,
+        0.765,
+        0.195,
+        0.257,
+        0.461
+      ],
+      "split": {
+        "cachedIn": 0.017251889999999995,
+        "uncachedIn": 0.0290748,
+        "out": 0.0222075
+      },
+      "pinnedAUsd": 0.06853419
     }
   ]
 }

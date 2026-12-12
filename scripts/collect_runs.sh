@@ -20,8 +20,12 @@ for ID in $IDS; do
   # trial folders whose result.json names this task
   TRIALS=$(grep -l "\"task_name\": \"swe-rebench/$ID\"" "$JOBS"/*/*/result.json 2>/dev/null | xargs -r -n1 dirname | sort || true)
   if [ -z "$TRIALS" ]; then echo "$ID: not run yet"; continue; fi
-  LAST=$(echo "$TRIALS" | tail -1)
-  OUT="$REPO/runs/$CONFIG/$ID"; mkdir -p "$OUT" "$REPO/traces/$CONFIG"
+  # Prefer the latest trial where Pi really ran (router trace exists); setup failures have no trace.
+  LAST=""
+  for T in $TRIALS; do [ -f "$T/agent/router/trace.jsonl" ] && LAST="$T"; done
+  [ -z "$LAST" ] && LAST=$(echo "$TRIALS" | tail -1)
+  OUT="$REPO/runs/$CONFIG/$ID"; rm -rf "$OUT"; rm -f "$REPO/traces/$CONFIG/$ID.trace.jsonl"
+  mkdir -p "$OUT" "$REPO/traces/$CONFIG"
   echo "$TRIALS" | sed "s|$WORK/||" > "$OUT/trials.txt"
   cp "$LAST/result.json" "$OUT/result.json"
   [ -f "$LAST/verifier/reward.txt" ] && cp "$LAST/verifier/reward.txt" "$OUT/reward.txt"

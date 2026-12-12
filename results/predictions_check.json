@@ -1,7 +1,20 @@
 {
   "tracesScanned": [
+    "traces/A/copier-org__copier-2646.trace.jsonl",
     "traces/A/nesquena__hermes-webui-330_interface.trace.jsonl",
+    "traces/A/olofk__fusesoc-776_interface.trace.jsonl",
     "traces/A/pyinfra-dev__pyinfra-1679_interface.trace.jsonl",
+    "traces/A/sigma67__ytmusicapi-909_interface.trace.jsonl",
+    "traces/B/copier-org__copier-2646.trace.jsonl",
+    "traces/B/nesquena__hermes-webui-330_interface.trace.jsonl",
+    "traces/B/olofk__fusesoc-776_interface.trace.jsonl",
+    "traces/B/pyinfra-dev__pyinfra-1679_interface.trace.jsonl",
+    "traces/B/sigma67__ytmusicapi-909_interface.trace.jsonl",
+    "traces/Best/copier-org__copier-2646.trace.jsonl",
+    "traces/Best/nesquena__hermes-webui-330_interface.trace.jsonl",
+    "traces/Best/olofk__fusesoc-776_interface.trace.jsonl",
+    "traces/Best/pyinfra-dev__pyinfra-1679_interface.trace.jsonl",
+    "traces/Best/sigma67__ytmusicapi-909_interface.trace.jsonl",
     "experiments/harbor-practice/2026-12-11_pelita-863_router-v0.1.0/trace.jsonl",
     "experiments/harbor-practice/2026-12-11_pelita-863_router-v0.2.0-request-pacing/trace.jsonl",
     "experiments/harbor-practice/2026-12-11_pelita-863_router-v0.2.0-token-pacing/trace.jsonl",
@@ -9,14 +22,29 @@
     "experiments/router-smoke/out-pinA/trace.jsonl"
   ],
   "scenario1_floorBelow": [],
-  "scenario3_thoughtSignature400": [],
+  "scenario3_thoughtSignature400": [
+    {
+      "file": "traces/Best/copier-org__copier-2646.trace.jsonl",
+      "decision": 28,
+      "afterSwitch": true,
+      "error": "{\"error\":{\"message\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 400,\\n    \\\"message\\\": \\\"Function call is missing a thought_signat"
+    }
+  ],
   "cacheReadOnWarmCalls": {
     "google/gemini-3.5-flash-lite": {
-      "warmCalls": 159,
-      "withCacheRead": 141,
+      "warmCalls": 410,
+      "withCacheRead": 362,
       "files": [
+        "traces/A/copier-org__copier-2646.trace.jsonl",
         "traces/A/nesquena__hermes-webui-330_interface.trace.jsonl",
+        "traces/A/olofk__fusesoc-776_interface.trace.jsonl",
         "traces/A/pyinfra-dev__pyinfra-1679_interface.trace.jsonl",
+        "traces/A/sigma67__ytmusicapi-909_interface.trace.jsonl",
+        "traces/Best/copier-org__copier-2646.trace.jsonl",
+        "traces/Best/nesquena__hermes-webui-330_interface.trace.jsonl",
+        "traces/Best/olofk__fusesoc-776_interface.trace.jsonl",
+        "traces/Best/pyinfra-dev__pyinfra-1679_interface.trace.jsonl",
+        "traces/Best/sigma67__ytmusicapi-909_interface.trace.jsonl",
         "experiments/harbor-practice/2026-12-11_pelita-863_router-v0.1.0/trace.jsonl",
         "experiments/harbor-practice/2026-12-11_pelita-863_router-v0.2.0-request-pacing/trace.jsonl",
         "experiments/harbor-practice/2026-12-11_pelita-863_router-v0.2.0-token-pacing/trace.jsonl",
@@ -24,9 +52,18 @@
       ]
     },
     "openrouter/nvidia/nemotron-3.5-lightning:free": {
-      "warmCalls": 3,
-      "withCacheRead": 0,
+      "warmCalls": 294,
+      "withCacheRead": 279,
       "files": [
+        "traces/B/copier-org__copier-2646.trace.jsonl",
+        "traces/B/nesquena__hermes-webui-330_interface.trace.jsonl",
+        "traces/B/olofk__fusesoc-776_interface.trace.jsonl",
+        "traces/B/pyinfra-dev__pyinfra-1679_interface.trace.jsonl",
+        "traces/B/sigma67__ytmusicapi-909_interface.trace.jsonl",
+        "traces/Best/copier-org__copier-2646.trace.jsonl",
+        "traces/Best/nesquena__hermes-webui-330_interface.trace.jsonl",
+        "traces/Best/olofk__fusesoc-776_interface.trace.jsonl",
+        "traces/Best/pyinfra-dev__pyinfra-1679_interface.trace.jsonl",
         "experiments/router-smoke/out/trace.jsonl"
       ]
     }

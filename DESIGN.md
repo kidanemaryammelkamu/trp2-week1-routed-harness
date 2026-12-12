@@ -67,7 +67,10 @@ A = `COPPERLINE_PIN=strong`, B = `COPPERLINE_PIN=cheap`, Best = routed (`rules` 
 
 ## 8. Limits of this design
 - Signals are counted from the messages Pi still holds; after compaction older edits are no longer visible.
-- Step-up into Gemini after cheap-model turns is guarded but **not verified**: on 9 Dec a Gemini→Gemini switch
-  mid-run returned HTTP 400 "missing thought_signature". The guard falls back to cheap if that happens.
+- **Step-up into Gemini fails.** What a switch loses: Pi drops the other model's thinking, and Gemini needs its own
+  `thought_signature` on earlier tool calls. On 9 Dec a Gemini→Gemini switch mid-run returned HTTP 400; in the
+  held-out runs the one step-up (Best copier-2646, call 28, Nemotron → Gemini) got the same 400 and the run ended.
+  The guard (fall back to cheap) only runs on a retry, and Pi does not retry a 400, so it never fired.
+  Step-downs (Gemini → Nemotron) worked on all 5 Best tasks.
 - Sub-task routing (a second routing level with a written spec) is not built: see KNOWN_GAPS.md.
 - The cap stops a run with an error; Harbor then grades whatever the model changed so far.

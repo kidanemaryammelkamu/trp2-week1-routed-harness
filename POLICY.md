@@ -20,7 +20,7 @@ planning the fix is the hardest part.
 |---|---|---|
 | Model calls | 60 at most | The run stops and is marked "call cap reached" |
 | Cost ceiling | $0.60 at list prices | Logged as a warning in the receipt (our real spend is $0 on free tiers) |
-| Time target | 30 minutes | Logged in the receipt; not enforced |
+| Time target | 30 minutes | A target only: the plugin does not enforce or log it. RESULTS.md reports each task's wall-clock time against it |
 
 These are starting values. They may change after tuning runs; every change bumps the version.
 

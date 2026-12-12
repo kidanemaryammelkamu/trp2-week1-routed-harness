@@ -157,3 +157,24 @@ test("receipt extras: cache hit rate and pinned-A estimate (labelled)", () => {
 	assert.match(r.pinnedAEstimateNote, /estimate/);
 	assert.equal(receiptExtras([], strong).cacheHitRate, null);
 });
+
+test("policy 0.4.0: step down only if the switch pays back within max_break_even_calls", () => {
+	const adv = rulesEngine.advise(sig({ successfulEdits: 1 }), fresh(), policy); // engine says cheap
+	// pays back after 1 call -> step down
+	assert.equal(decide("continuation", adv, sig({ successfulEdits: 1 }), fresh(), policy, false, undefined, { breakEvenCalls: 1, costSoFarUsd: 0 }).rule, "step_down");
+	// pays back only after 5 calls -> stay on strong
+	const d = decide("continuation", adv, sig({ successfulEdits: 1 }), fresh(), policy, false, undefined, { breakEvenCalls: 5, costSoFarUsd: 0 });
+	assert.equal(d.tier, "strong");
+	assert.match(d.rule, /pays back after 5 calls/);
+});
+
+test("policy 0.4.0: cost ceiling moves strong to cheap, but a floor still wins", () => {
+	const stay = rulesEngine.advise(sig(), fresh(), policy); // no signal: stay strong
+	const over = { breakEvenCalls: 1, costSoFarUsd: policy.limits.cost_ceiling_usd_per_task + 0.01 };
+	const d = decide("continuation", stay, sig(), fresh(), policy, false, undefined, over);
+	assert.equal(d.tier, "cheap");
+	assert.match(d.rule, /cost_ceiling/);
+	const f = decide("continuation", stay, sig({ touchedPaths: ["src/payment/charge.py"] }), fresh(), policy, false, undefined, over);
+	assert.equal(f.tier, "strong");
+	assert.equal(f.floorApplied, true);
+});

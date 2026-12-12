@@ -16,7 +16,7 @@ import {
 } from "./core.ts";
 
 const PLUGIN = "copperline-router";
-const PLUGIN_VERSION = "0.1.1"; // 0.1.0 ran the held-out tasks; 0.1.1 only adds receipt fields (no routing change)
+const PLUGIN_VERSION = "0.2.0"; // 0.1.0 ran the held-out tasks (policy 0.3.0); 0.1.1 receipt fields; 0.2.0 policy 0.4.0 rules (estimate gates step-down, cost ceiling enforced)
 const HERE = dirname(fileURLToPath(import.meta.url));
 
 const policy: Policy = JSON.parse(readFileSync(process.env.COPPERLINE_POLICY ?? join(HERE, "policy.json"), "utf8"));
@@ -113,26 +113,33 @@ export default function (pi: ExtensionAPI) {
 			const state: RouterState = request.state ?? { tier: PIN ?? policy.start_tier, calls: 0, switches: 0, stepDownDone: false, stepUpDone: false, lastCallAt: 0 };
 			const signals = signalsFrom(request.messages);
 			const advice = engine.advise(signals, state, policy);
-			let d = decide(request.reason, advice, signals, state, policy, routingOff(), PIN);
 
-			// Step-up guard: if the strong model rejected a request right after we stepped up, go back to cheap.
-			const err = (request.failed?.message as any)?.errorMessage ?? "";
-			if (request.reason === "retry" && state.tier === "strong" && state.stepUpDone && /thought_signature|400/i.test(err)) {
-				d = { ...d, tier: "cheap", rule: "step_up_guard_fallback" };
-			}
-
+			// Price stay vs switch BEFORE deciding (policy 0.4.0: the estimate takes part in the decision).
 			const cacheWarm = !cacheResetByCompaction && state.lastCallAt > 0 && now - state.lastCallAt < policy.cache.assume_warm_seconds * 1000;
 			const prefix = prefixTokensFrom(request.messages);
 			const other: Tier = state.tier === "strong" ? "cheap" : "strong";
 			const prices = policy.reference_prices_per_million_usd;
 			const estimate = estimateSwitch(prefix, cacheWarm, 1000, prices[state.tier], prices[other]);
+			const costSoFarUsd = Object.entries(totals).reduce((n, [model, u]) => {
+				const t = tierOf(model.split("/")[0], model.split("/").slice(1).join("/"));
+				return n + (t ? referenceCostUsd(u, prices[t]) : 0);
+			}, 0);
+
+			let d = decide(request.reason, advice, signals, state, policy, routingOff(), PIN, { breakEvenCalls: estimate.breakEvenCalls, costSoFarUsd });
+
+			// Step-up guard: if the strong model rejected a request right after we stepped up, go back to cheap.
+			// Only runs when Pi retries the call; Pi did not retry an HTTP 400 in the held-out runs.
+			const err = (request.failed?.message as any)?.errorMessage ?? "";
+			if (request.reason === "retry" && state.tier === "strong" && state.stepUpDone && /thought_signature|400/i.test(err)) {
+				d = { ...d, tier: "cheap", rule: "step_up_guard_fallback" };
+			}
 
 			const id = ++lastDecisionId;
 			lastDecision = {
 				type: "decision", id, call: state.calls + 1, reason: request.reason,
 				engineInput: signals, engineOutput: advice, rule: d.rule, floorApplied: d.floorApplied,
 				from: state.tier, chosen: d.tier, model: `${policy.models[d.tier].provider}/${policy.models[d.tier].id}`,
-				stayVsSwitch: { ...estimate, note: "estimate before the call; outTokens assumed 1000" },
+				stayVsSwitch: { ...estimate, costSoFarUsd: Math.round(costSoFarUsd * 1e6) / 1e6, note: "estimate before the call, used by the decision (policy 0.4.0); outTokens assumed 1000" },
 			};
 			trace(lastDecision);
 			cacheResetByCompaction = false;

@@ -17,7 +17,13 @@ export interface Policy {
 	floors: { strong_if_path_matches: string[] };
 	step_down: { after_successful_edits: number; only_once: boolean };
 	step_up: { enabled: boolean; failed_commands_in_a_row: number; repeated_edit_threshold: number; only_once: boolean };
+	// policy 0.4.0 (added 12 Dec after the held-out runs; checked against them with scripts/replay_policy.mjs)
+	switch_economics?: { max_break_even_calls: number };
+	enforce_cost_ceiling?: boolean;
 }
+
+/** Cost facts known before the call (policy 0.4.0). breakEvenCalls comes from estimateSwitch(). */
+export interface Economics { breakEvenCalls: number | null; costSoFarUsd: number }
 
 /** What the router can see before a call. Built from the conversation by signalsFrom(). */
 export interface Signals {
@@ -93,7 +99,7 @@ export function floorHit(s: Signals, p: Policy): string | null {
 	return null;
 }
 
-export function decide(reason: Reason, advice: Advice, s: Signals, state: RouterState, p: Policy, off: boolean, pin?: Tier): Decision {
+export function decide(reason: Reason, advice: Advice, s: Signals, state: RouterState, p: Policy, off: boolean, pin?: Tier, econ?: Economics): Decision {
 	if (state.calls >= p.limits.max_calls_per_task) {
 		return { tier: state.tier, rule: `call_cap (${p.limits.max_calls_per_task})`, floorApplied: false, capReached: true };
 	}
@@ -108,6 +114,17 @@ export function decide(reason: Reason, advice: Advice, s: Signals, state: Router
 	// once-only rules (no ping-pong between models)
 	if (rule === "step_down" && state.stepDownDone && p.step_down.only_once) { tier = state.tier; rule = "no_switch: step_down already used"; }
 	if (rule === "step_up" && (!p.step_up.enabled || (state.stepUpDone && p.step_up.only_once))) { tier = state.tier; rule = "no_switch: step_up not allowed"; }
+
+	// policy 0.4.0: the switch-cost estimate takes part in the decision.
+	// Step down only if the estimate says the cache miss pays back within max_break_even_calls.
+	const maxBE = p.switch_economics?.max_break_even_calls;
+	if (rule === "step_down" && econ && maxBE != null && (econ.breakEvenCalls == null || econ.breakEvenCalls > maxBE)) {
+		tier = state.tier; rule = `no_switch: step_down pays back after ${econ.breakEvenCalls ?? "never"} calls (max ${maxBE})`;
+	}
+	// policy 0.4.0: cost ceiling enforced — over the ceiling, use the cheap model (a floor below still wins).
+	if (p.enforce_cost_ceiling && econ && econ.costSoFarUsd > p.limits.cost_ceiling_usd_per_task && tier === "strong") {
+		tier = "cheap"; rule = `cost_ceiling ($${econ.costSoFarUsd.toFixed(4)} > $${p.limits.cost_ceiling_usd_per_task})`;
+	}
 
 	// FLOOR — applied after the engine. Task text cannot lower it.
 	const hit = floorHit(s, p);

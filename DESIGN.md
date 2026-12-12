@@ -41,8 +41,10 @@ body (`before_provider_request`), so the prompt prefix — and the provider's ca
    model. The floor runs *after* the engine, so nothing in the task text can lower it. Because the earlier steps
    return first, the floor is not checked for pinned runs, with routing off, or on a retry (POLICY.md §3).
 4. The **switch-cost estimate** is logged before the call, and the **actual usage** after it (`message_end`).
-   The estimate is made **after** `decide()` and does **not** change the choice: switches come only from run
-   signals. So cache warmth is priced and recorded, but it does not drive the model choice (a known limit).
+   **Held-out runs (policy 0.3.0):** the estimate was made after `decide()` and did not change the choice.
+   **From policy 0.4.0** it is made **before** `decide()`: a step-down must pay back within 3 calls (so cache
+   warmth now counts: cold cache = switch pays at once), and the cost ceiling is enforced. Replayed over all 208
+   held-out Best decisions (`scripts/replay_policy.mjs`): no decision changes. Not yet run live.
 5. **Pacing** waits if needed (section 5), then Pi sends the request.
 
 ## 4. Switch economics

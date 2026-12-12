@@ -1,0 +1,27 @@
+{
+  "policyVersion": "0.4.0",
+  "files": [
+    {
+      "file": "copier-org__copier-2646.trace.jsonl",
+      "finalCostUsd": 0.087953
+    },
+    {
+      "file": "nesquena__hermes-webui-330_interface.trace.jsonl",
+      "finalCostUsd": 0.091776
+    },
+    {
+      "file": "olofk__fusesoc-776_interface.trace.jsonl",
+      "finalCostUsd": 0.076684
+    },
+    {
+      "file": "pyinfra-dev__pyinfra-1679_interface.trace.jsonl",
+      "finalCostUsd": 0.129158
+    },
+    {
+      "file": "sigma67__ytmusicapi-909_interface.trace.jsonl",
+      "finalCostUsd": 0.068536
+    }
+  ],
+  "decisions": 208,
+  "changed": []
+}

@@ -1,4 +1,4 @@
-# Copperline routing policy — version 0.3.0
+# Copperline routing policy — version 0.4.0 (held-out runs used 0.3.0)
 
 The rules live in one file: `pi-agent/extensions/copperline-router/policy.json`.
 The router's engines only **advise** ("I think the cheap model is fine now"). **This policy decides.**
@@ -19,7 +19,7 @@ planning the fix is the hardest part.
 | Limit | Value | What happens |
 |---|---|---|
 | Model calls | 60 at most | The run stops and is marked "call cap reached" |
-| Cost ceiling | $0.60 at list prices | **Not enforced**: the receipt only flags it (`overCostCeiling: true`) after the task. Our real spend is $0 on free tiers |
+| Cost ceiling | $0.60 at list prices | From 0.4.0: when the task's reference cost so far is above it, the strong model is replaced by the cheap one (a floor still wins). The receipt also flags it (`overCostCeiling`). Our real spend is $0 on free tiers |
 | Time target | 30 minutes | A target only: the plugin does not enforce or log it. RESULTS.md reports each task's wall-clock time against it |
 
 These are starting values. They may change after tuning runs; every change bumps the version.
@@ -45,6 +45,11 @@ In the held-out runs no task touched a sensitive path, so the floor never fired 
 
 After the first file edit that works, the router moves to the cheap model **once**.
 Switching throws away the warm prompt cache, so we accept that one planned cache miss and do not switch back and forth.
+
+**From 0.4.0, the switch must pay:** before the call, the router estimates staying vs switching (prefix size, cache
+warm or cold, both price lists). It steps down only if the extra cost of the cache miss is paid back by the cheaper
+calls within **3 calls**. Otherwise it stays and logs `no_switch: step_down pays back after N calls`. With a cold
+cache (after a pause or a compaction) switching is cheaper at once, so it always passes.
 
 ## 5. When the router steps up (cheap → strong)
 
@@ -87,23 +92,28 @@ The router then always uses the start model (the strong model), like a normal Pi
 
 ## 9. Where each rule is in the code
 
-All decisions are made in `decide()` in `core.ts` (lines 96–115), in this order: call cap → pinned → off → retry →
-engine advice → once-only rules → floor. The engines (`rulesEngine`, `scoreEngine`) only return advice.
+All decisions are made in `decide()` in `core.ts` (lines 102–133), in this order: call cap → pinned → off → retry →
+engine advice → once-only rules → **pay-back check → cost ceiling** → floor. The engines (`rulesEngine`,
+`scoreEngine`) only return advice. `index.ts` prices stay vs switch **before** calling `decide()` (line 122) and
+passes the result in (line 128).
 
 | Rule (section) | Code | Enforced? |
 |---|---|---|
 | Allowed models (1) | `policy.json` `models`; `index.ts` route() picks only these two | Yes |
-| Start on strong (1) | `policy.json` `start_tier`; `index.ts` line 112 | Yes |
-| Call cap (2) | `core.ts` lines 97–99; `index.ts` lines 140–141 stop the task | Yes |
-| Cost ceiling (2) | `index.ts` line 80 (`overCostCeiling` in the receipt) | Flag only |
+| Start on strong (1) | `policy.json` `start_tier`; `index.ts` line 113 | Yes |
+| Call cap (2) | `core.ts` lines 103–105; `index.ts` line 148 stops the task | Yes |
+| Cost ceiling (2) | `core.ts` line 126 (0.4.0); also flagged in the receipt (`index.ts` line 81) | Yes, from 0.4.0 |
 | Time target (2) | none | No (target only) |
-| Floor (3) | `core.ts` `floorHit()` lines 86–94; applied last at lines 112–114 | Yes, in Best; skipped in the cases listed in §3 |
-| Step-down (4) | advice: `core.ts` line 49; once-only: line 109 | Yes |
-| Step-up (5) | advice: `rulesEngine` in `core.ts` lines 46–64; once-only: line 110 | Yes (but see the guard condition) |
-| Step-up guard (5) | `index.ts` lines 117–121 | Only when Pi retries |
-| No switch on retry / 429 (6) | `core.ts` line 103 | Yes |
-| Pacing (7) | `index.ts` `pace()` line 42; `core.ts` `paceDelayMs` line 120, `tokenWaitMs` line 129 | Yes |
-| Off switch (8) | `core.ts` line 102; `/route` command `index.ts` line 183 | Yes |
+| Floor (3) | `core.ts` `floorHit()` lines 92–100; applied last at line 130 | Yes, in Best; skipped in the cases listed in §3 |
+| Step-down (4) | advice: `core.ts` line 55; once-only: line 115; pay-back check: line 122 (0.4.0) | Yes |
+| Step-up (5) | advice: `rulesEngine` in `core.ts` lines 52–68; once-only: line 116 | Yes (but see the guard condition) |
+| Step-up guard (5) | `index.ts` line 134 | Only when Pi retries |
+| No switch on retry / 429 (6) | `core.ts` line 109 | Yes |
+| Pacing (7) | `index.ts` `pace()` line 42; `core.ts` `paceDelayMs` line 137, `tokenWaitMs` line 146 | Yes |
+| Off switch (8) | `core.ts` line 108; `/route` command `index.ts` line 191 | Yes |
+
+**Checking a policy change against past runs:** `node scripts/replay_policy.mjs` runs the current `decide()` over
+every recorded Best decision (`results/policy_replay.json`). For 0.4.0: 208 decisions replayed, **0 changed**.
 
 ## Version history
 
@@ -113,3 +123,4 @@ engine advice → once-only rules → floor. The engines (`rulesEngine`, `scoreE
 | 0.2.0 | 11 Dec 2026 | Added pacing after HTTP 429 in practice runs (tuning, not held-out): requests and tokens per minute |
 | 0.3.0 | 11 Dec 2026 | Call cap raised from 40 to 60 for all configurations: practice run 3 (pelita-863, not held-out) used all 40 calls before making any edit. Frozen before the held-out runs started. |
 | 0.3.0 (text only) | 12 Dec 2026 | After the held-out runs: wording made exact so every rule matches the code (when the floor is skipped, the step-up guard's retry condition, no separate tool-loop check, cost ceiling is a flag). **No rule or value in `policy.json` changed.** |
+| **0.4.0** | 12 Dec 2026 | After the held-out runs, from grading feedback: (1) a step-down happens only if the stay-vs-switch estimate says it pays back within 3 calls; (2) the cost ceiling is enforced (over $0.60 → cheap model; a floor still wins). Checked with `scripts/replay_policy.mjs` against all 208 held-out Best decisions: **no decision changes** (every real step-down paid back in 1 call; the dearest Best task cost $0.1292). **The held-out runs used 0.3.0.** |

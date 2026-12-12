@@ -12,8 +12,8 @@ Run a larger test first (below).
 ## What we tested
 
 A plugin for Pi that chooses the model before every call: the strong model to plan, the cheap model after
-the first successful edit, and back to the strong model when commands keep failing. Paths like `auth`,
-`payment` and `billing` always get the strong model. We ran the same 5 real bug-fixing tasks (SWE-rebench,
+the first successful edit, and back to the strong model when commands keep failing. When the agent touches a file
+under paths like `auth`, `payment` or `billing`, the routed setup uses the strong model (no held-out task touched one). We ran the same 5 real bug-fixing tasks (SWE-rebench,
 through Harbor) three ways.
 
 ## What we found

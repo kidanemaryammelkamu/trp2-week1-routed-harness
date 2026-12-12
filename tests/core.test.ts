@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
-	decide, estimateSwitch, paceDelayMs, rulesEngine, scoreEngine, signalsFrom, prefixTokensFrom, referenceCostUsd, tokenWaitMs,
+	decide, estimateSwitch, paceDelayMs, receiptExtras, rulesEngine, scoreEngine, signalsFrom, prefixTokensFrom, referenceCostUsd, tokenWaitMs,
 	type Policy, type RouterState, type Signals,
 } from "../pi-agent/extensions/copperline-router/core.ts";
 
@@ -145,4 +145,15 @@ test("token pacing: wait until old calls leave the 60 s window", () => {
 
 test("reference cost", () => {
 	assert.equal(referenceCostUsd({ input: 1_000_000, output: 0, cacheRead: 0, cacheWrite: 0 }, policy.reference_prices_per_million_usd.strong), 0.3);
+});
+
+test("receipt extras: cache hit rate and pinned-A estimate (labelled)", () => {
+	const strong = policy.reference_prices_per_million_usd.strong;
+	// Best hermes-webui call 58 shape: 709 fresh + 33,792 cache read on the cheap model
+	const r = receiptExtras([{ input: 709, output: 91, cacheRead: 33_792, cacheWrite: 0 }], strong);
+	assert.equal(r.cacheHitRate, 0.979); // 33,792 / 34,501
+	// same tokens at strong prices: 709*0.30 + 91*2.50 + 33,792*0.03 per 1M
+	assert.equal(r.pinnedAEstimateUsd, 0.001454);
+	assert.match(r.pinnedAEstimateNote, /estimate/);
+	assert.equal(receiptExtras([], strong).cacheHitRate, null);
 });

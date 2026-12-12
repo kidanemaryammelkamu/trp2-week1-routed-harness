@@ -19,16 +19,27 @@ planning the fix is the hardest part.
 | Limit | Value | What happens |
 |---|---|---|
 | Model calls | 60 at most | The run stops and is marked "call cap reached" |
-| Cost ceiling | $0.60 at list prices | Logged as a warning in the receipt (our real spend is $0 on free tiers) |
+| Cost ceiling | $0.60 at list prices | **Not enforced**: the receipt only flags it (`overCostCeiling: true`) after the task. Our real spend is $0 on free tiers |
 | Time target | 30 minutes | A target only: the plugin does not enforce or log it. RESULTS.md reports each task's wall-clock time against it |
 
 These are starting values. They may change after tuning runs; every change bumps the version.
 
 ## 3. Floors (the router can never go below these)
 
-If the task touches a file whose path contains **auth, payment, billing, security, crypto, secret or token**,
-the strong model is always used. The floor is checked **after** the engine gives its advice, in code.
-Nothing written in the task text can switch a floor off.
+If a file the agent has **touched** (read, edited or written) has a path containing **auth, payment, billing,
+security, crypto, secret or token**, the routed configuration (Best) uses the strong model. The floor is checked
+**after** the engine gives its advice, as the last step of the routing decision, in code. The floor looks only at
+touched paths, and neither engine uses the task text (it is recorded in the trace but not read by any rule), so
+nothing written in the task can switch a floor off.
+
+**When the floor is not checked** (these steps come before it in the code):
+- **Pinned runs** (configurations A and B): every call uses the pinned model. B is the cheap-only baseline on purpose.
+- **Routing off**: every call uses the start model, which is the strong model, so this is never below the floor.
+- **A retry of a failed call**: the call stays on the model it was already on. If that was the cheap model, a
+  retry can be cheap even on a sensitive path; the next new call is checked again.
+- **Call cap reached**: the task stops; there is no next call.
+
+In the held-out runs no task touched a sensitive path, so the floor never fired in Harbor. It is tested in `tests/core.test.ts`.
 
 ## 4. When the router steps down (strong → cheap)
 
@@ -42,14 +53,20 @@ Two warning signs:
 2. **The same file edited 3 times** (the model is going in circles).
 
 On either sign the router moves back to the strong model, **at most once per task**.
-Safety guard: if Google rejects the switched request, the router goes back to the cheap model and writes it down.
-(Our own test on 9 Dec got an error when switching *into* Gemini in the middle of a run; this case is not verified yet.)
+
+Safety guard, **with a condition**: if Pi **retries** a call after Gemini rejected it with "thought_signature" or
+HTTP 400, the router sends the retry to the cheap model and writes `step_up_guard_fallback`. The guard only works
+when Pi retries. In the held-out runs the one step-up (Best copier-2646, call 28) got exactly this HTTP 400, **Pi did
+not retry it, so the guard never ran and the task ended**. Treat step-up into Gemini as not working with this pool.
 
 ## 6. When the router never switches
 
-- On a retry of a failed request.
-- On "too many requests" (HTTP 429): it waits and tries the **same** model again. A rate limit is not the model's fault.
-- In the middle of a tool loop, except the planned step-down and step-up above.
+- **On a retry** of a failed request: the retry stays on the same model (`no_switch_on_retry`).
+- **On "too many requests" (HTTP 429)**: this is the same rule. Pi retries the call, the router keeps the same model
+  and its pacing waits before sending. A rate limit is not the model's fault.
+- **Otherwise, only the two switches above exist.** There is no separate "inside a tool loop" check in the code: the
+  planned step-down and step-up are the only ways the model changes, and each happens at most once per task
+  (`no_switch: step_down already used`, `no_switch: step_up not allowed`).
 
 ## 7. Pacing (staying under free-tier limits)
 
@@ -64,8 +81,29 @@ in 37 s → HTTP 429 again. Both were practice tasks, not held-out tasks.
 
 ## 8. How to switch routing off
 
-Set `COPPERLINE_ROUTER_OFF=1`. The router then always uses the start model, like a normal Pi session,
-and writes one trace line saying routing is off.
+Set `COPPERLINE_ROUTER_OFF=1` before starting Pi, or type `/route off` inside Pi (`/route on` turns it back on).
+The router then always uses the start model (the strong model), like a normal Pi session. The first trace line
+(`plugin_loaded`) shows `"routing":"off"`, and `/route off` writes a `routing_toggled` line.
+
+## 9. Where each rule is in the code
+
+All decisions are made in `decide()` in `core.ts` (lines 96–115), in this order: call cap → pinned → off → retry →
+engine advice → once-only rules → floor. The engines (`rulesEngine`, `scoreEngine`) only return advice.
+
+| Rule (section) | Code | Enforced? |
+|---|---|---|
+| Allowed models (1) | `policy.json` `models`; `index.ts` route() picks only these two | Yes |
+| Start on strong (1) | `policy.json` `start_tier`; `index.ts` line 112 | Yes |
+| Call cap (2) | `core.ts` lines 97–99; `index.ts` lines 140–141 stop the task | Yes |
+| Cost ceiling (2) | `index.ts` line 80 (`overCostCeiling` in the receipt) | Flag only |
+| Time target (2) | none | No (target only) |
+| Floor (3) | `core.ts` `floorHit()` lines 86–94; applied last at lines 112–114 | Yes, in Best; skipped in the cases listed in §3 |
+| Step-down (4) | advice: `core.ts` line 49; once-only: line 109 | Yes |
+| Step-up (5) | advice: `rulesEngine` in `core.ts` lines 46–64; once-only: line 110 | Yes (but see the guard condition) |
+| Step-up guard (5) | `index.ts` lines 117–121 | Only when Pi retries |
+| No switch on retry / 429 (6) | `core.ts` line 103 | Yes |
+| Pacing (7) | `index.ts` `pace()` line 42; `core.ts` `paceDelayMs` line 120, `tokenWaitMs` line 129 | Yes |
+| Off switch (8) | `core.ts` line 102; `/route` command `index.ts` line 183 | Yes |
 
 ## Version history
 
@@ -74,3 +112,4 @@ and writes one trace line saying routing is off.
 | 0.1.0 | 11 Dec 2026 | First policy |
 | 0.2.0 | 11 Dec 2026 | Added pacing after HTTP 429 in practice runs (tuning, not held-out): requests and tokens per minute |
 | 0.3.0 | 11 Dec 2026 | Call cap raised from 40 to 60 for all configurations: practice run 3 (pelita-863, not held-out) used all 40 calls before making any edit. Frozen before the held-out runs started. |
+| 0.3.0 (text only) | 12 Dec 2026 | After the held-out runs: wording made exact so every rule matches the code (when the floor is skipped, the step-up guard's retry condition, no separate tool-loop check, cost ceiling is a flag). **No rule or value in `policy.json` changed.** |

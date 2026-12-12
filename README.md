@@ -17,7 +17,7 @@ configurations: **A** (strong model only), **B** (cheap model only) and **Best**
 | Harbor agent adapter | Harbor's built-in `pi` agent (`harbor/agents/installed/pi.py` in Harbor 0.28.0), run with `--ak version=1.8.0` |
 | Dataset | `swe-rebench/swe-rebench-leaderboard` on Harbor |
 | Node (in Harbor's task container) | 22, installed by the Harbor adapter |
-| Plugin | copperline-router 0.1.0, policy 0.3.0 |
+| Plugin | copperline-router 0.1.1, policy 0.3.0. Held-out runs used 0.1.0; 0.1.1 only adds the cache hit rate and pinned-A estimate to the receipt (no routing change) |
 
 ## Model pool
 

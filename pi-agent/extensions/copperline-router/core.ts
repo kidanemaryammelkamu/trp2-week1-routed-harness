@@ -165,6 +165,20 @@ export function referenceCostUsd(u: { input: number; output: number; cacheRead: 
 	return r6((u.input * price.input + u.output * price.output + u.cacheRead * price.cacheRead + u.cacheWrite * price.cacheWrite) / 1e6);
 }
 
+// Receipt extras (requirement 7), added 12 Dec after the held-out runs; they do not affect any routing decision.
+// cacheHitRate = cache-read tokens / all input tokens (fresh input + cache reads + cache writes).
+// pinnedAEstimateUsd = the same tokens priced at configuration A's (strong) model: an ESTIMATE, because a run
+// pinned to A would not have used exactly the same tokens.
+export function receiptExtras(usages: { input: number; output: number; cacheRead: number; cacheWrite: number }[], strong: Price) {
+	const sum = (k: "input" | "output" | "cacheRead" | "cacheWrite") => usages.reduce((n, u) => n + (u[k] ?? 0), 0);
+	const allIn = sum("input") + sum("cacheRead") + sum("cacheWrite");
+	return {
+		cacheHitRate: allIn > 0 ? Math.round((sum("cacheRead") / allIn) * 1000) / 1000 : null,
+		pinnedAEstimateUsd: referenceCostUsd({ input: sum("input"), output: sum("output"), cacheRead: sum("cacheRead"), cacheWrite: sum("cacheWrite") }, strong),
+		pinnedAEstimateNote: "estimate: the same tokens priced at configuration A's model; a pinned-A run would not use exactly the same tokens",
+	};
+}
+
 // ---------- Reading signals from Pi's messages ----------
 // Shapes checked in Pi 1.8.0's bundle: assistant content {type:"toolCall",name,arguments};
 // {role:"toolResult",toolName,isError}; bash sets isError:true when the exit code is not 0.

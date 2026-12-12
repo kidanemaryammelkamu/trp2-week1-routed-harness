@@ -11,12 +11,12 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import {
-	ENGINES, decide, estimateSwitch, paceDelayMs, prefixTokensFrom, referenceCostUsd, signalsFrom, tokenWaitMs,
+	ENGINES, decide, estimateSwitch, paceDelayMs, prefixTokensFrom, receiptExtras, referenceCostUsd, signalsFrom, tokenWaitMs,
 	type Policy, type RouterState, type Tier,
 } from "./core.ts";
 
 const PLUGIN = "copperline-router";
-const PLUGIN_VERSION = "0.1.0";
+const PLUGIN_VERSION = "0.1.1"; // 0.1.0 ran the held-out tasks; 0.1.1 only adds receipt fields (no routing change)
 const HERE = dirname(fileURLToPath(import.meta.url));
 
 const policy: Policy = JSON.parse(readFileSync(process.env.COPPERLINE_POLICY ?? join(HERE, "policy.json"), "utf8"));
@@ -77,6 +77,7 @@ function receipt() {
 		type: "receipt", plugin: PLUGIN, policyVersion: policy.version, engine: engine.name, routing: routingOff() ? "off" : "on",
 		calls: perModel.reduce((n, m) => n + m.calls, 0), perModel,
 		referenceCostUsd: Math.round(totalRef * 1e6) / 1e6, actualSpendUsd: 0,
+		...receiptExtras(Object.values(totals), policy.reference_prices_per_million_usd.strong),
 		overCostCeiling: totalRef > policy.limits.cost_ceiling_usd_per_task,
 		switches: switchLog,
 		note: "reference cost = tokens x list prices in policy.json; actual spend is $0 (free tiers)",

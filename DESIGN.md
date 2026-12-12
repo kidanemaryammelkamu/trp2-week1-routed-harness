@@ -12,6 +12,21 @@ returns the physical model to use. Pi tells us *why* the request is made (`reaso
 direct) and keeps our small **router state** on the session (it survives compaction). We never edit Pi's request
 body (`before_provider_request`), so the prompt prefix — and the provider's cache — are not disturbed by us.
 
+### What a switch keeps and what it loses
+- **Keeps:** the whole conversation. Pi resends the system prompt, tool list and full history on every call, and
+  the plugin does not rewrite any of it. Router state (tier, counters, once-only flags) lives in Pi's session state.
+- **Loses 1, the prompt cache:** the new model has never seen this prefix. Proof, Best hermes-webui: call 57 (first
+  Nemotron call) `cacheRead 0`, `input 33,709`; call 58 `cacheRead 33,792`, `input 709`.
+- **Loses 2, the old model's reasoning:** Pi drops the other model's thinking blocks after a switch, and providers
+  format tool calls differently. Gemini requires its own `thought_signature` on earlier tool calls, so switching
+  *into* Gemini mid-loop fails: Best copier-2646 call 28 got HTTP 400 and the run ended (section 8).
+- **Compaction** rewrites the history, so every model's cache is gone. The plugin listens to `session_compact`,
+  writes a `compaction` trace line and prices the next call as cold (`index.ts` lines 30, 123, 172). No compaction
+  happened in the held-out runs.
+- **Sub-task level (not built):** a child would get a short written spec (issue, files touched, failing commands,
+  plan) instead of the full history, starting cold on any model: the cheap moment to switch, with the parent
+  session left intact. See KNOWN_GAPS.md.
+
 ## 3. One decision, step by step (`core.ts`)
 1. **Signals** are read from the conversation: successful edits, failed commands in a row (Pi's bash tool marks a
    non-zero exit as `isError`), edits to the same file, paths touched.
@@ -23,8 +38,11 @@ body (`before_provider_request`), so the prompt prefix — and the provider's ca
 3. The **policy decides** (`decide()`), in this order: call cap → pinned config (A/B) → off switch → no switch on
    retry → engine advice → once-only rules (step down once, step up once: no ping-pong) → **floor last**:
    any touched path containing auth, payment, billing, security, crypto, secret or token forces the strong
-   model. The floor runs *after* the engine, so nothing in the task text can lower it.
+   model. The floor runs *after* the engine, so nothing in the task text can lower it. Because the earlier steps
+   return first, the floor is not checked for pinned runs, with routing off, or on a retry (POLICY.md §3).
 4. The **switch-cost estimate** is logged before the call, and the **actual usage** after it (`message_end`).
+   The estimate is made **after** `decide()` and does **not** change the choice: switches come only from run
+   signals. So cache warmth is priced and recorded, but it does not drive the model choice (a known limit).
 5. **Pacing** waits if needed (section 5), then Pi sends the request.
 
 ## 4. Switch economics
@@ -46,13 +64,9 @@ switching back and forth would not, which is why each direction is allowed once.
 Compaction is treated as a cache reset. The 300-second warm window is an assumption (not verified for either provider).
 
 ## 5. Free-tier pacing (found in practice runs, not in the plan)
-Both models are free tiers. Practice runs on a non-held-out task (`ASPP__pelita-863`) showed:
-- Run 1: 18 calls in 32 s → Google HTTP 429. Fix: ≥4.5 s between strong calls, ≥3.5 s between cheap calls.
-- Run 2: ~230,000 tokens in 37 s (each call resends 35–47K tokens) → 429 again. Fix: a 60-second token window
-  for the strong model kept under 80% of 250,000 tokens/minute.
-- Run 3: no 429; Gemini's implicit cache was visible (cache read up to ~44,600 tokens per call), but the task hit
-  the 40-call cap before any edit. The cap was raised to 60 for all configurations.
-Evidence: `experiments/harbor-practice/`.
+Practice runs (non-held-out `ASPP__pelita-863`) hit Google HTTP 429 twice: first too many requests (fix: ≥4.5 s
+between strong calls, ≥3.5 s cheap), then too many tokens per minute (fix: a 60-s token window under 80% of 250K).
+Run 3 had no 429 but hit the 40-call cap before any edit, so the cap became 60. Evidence: `experiments/harbor-practice/`.
 
 ## 6. Configurations
 All three run the **same plugin** inside Harbor, so pacing, cap and tracing are identical; only routing differs.
@@ -67,10 +81,7 @@ A = `COPPERLINE_PIN=strong`, B = `COPPERLINE_PIN=cheap`, Best = routed (`rules` 
 
 ## 8. Limits of this design
 - Signals are counted from the messages Pi still holds; after compaction older edits are no longer visible.
-- **Step-up into Gemini fails.** What a switch loses: Pi drops the other model's thinking, and Gemini needs its own
-  `thought_signature` on earlier tool calls. On 9 Dec a Gemini→Gemini switch mid-run returned HTTP 400; in the
-  held-out runs the one step-up (Best copier-2646, call 28, Nemotron → Gemini) got the same 400 and the run ended.
-  The guard (fall back to cheap) only runs on a retry, and Pi does not retry a 400, so it never fired.
-  Step-downs (Gemini → Nemotron) worked on all 5 Best tasks.
+- **Step-up into Gemini fails** (see "What a switch loses"). The guard (fall back to cheap) only runs on a retry,
+  and Pi did not retry the 400, so it never fired. Step-downs (Gemini → Nemotron) worked on all 5 Best tasks.
 - Sub-task routing (a second routing level with a written spec) is not built: see KNOWN_GAPS.md.
 - The cap stops a run with an error; Harbor then grades whatever the model changed so far.

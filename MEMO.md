@@ -27,14 +27,14 @@ through Harbor) three ways.
 
 - **Saved vs the strong model:** 47% of cost, no task lost. **Cost vs the cheap model:** 2.6× more, for one extra solved task, which on 5 tasks can be luck.
 - **A switch is not free:** the new model starts without the cache. Before each step-down the router estimated the extra cost and a pay-back of about one call; in the traces the cheap model read the history from its own cache from the next call on.
-- **A real failure:** when the router stepped *up* to the strong model mid-task, the provider rejected the call (HTTP 400) and the run ended. Until fixed, step-up should not be used with this provider.
+- **A real failure:** when the router stepped *up* to the strong model mid-task, the provider rejected the call (HTTP 400) and the run ended. Policy 0.4.0 now allows a step-up only at a cold point; this is replayed, not yet run live.
 - Costs are list-price estimates: we used free tiers and paid $0. Details: RESULTS.md, FAILURES.md, KNOWN_GAPS.md.
 
 ## What an engineer will see
 
 - One line per decision in `trace.jsonl`: which model, which rule, and the estimated cost of staying vs switching.
 - `/route` inside Pi: the latest decisions in plain words.
-- A receipt at the end of each task: calls and tokens per model, and the cost.
+- A receipt at the end of each task: calls and tokens per model, the cost, the cache hit rate and an estimate of the cost if pinned to the strong model (the last two from plugin 0.1.1).
 
 ## How to turn it off
 
@@ -42,6 +42,6 @@ Set `COPPERLINE_ROUTER_OFF=1`, or type `/route off` in Pi. Pi then uses one mode
 
 ## Next step if you agree
 
-1. Fix the step-up (only switch up at a cold-cache point, such as a new user turn).
+1. Run policy 0.4.0 live (step-up only at a cold point, step-down only when it pays back, estimate v2): it is unit-tested and replayed on these traces, not yet run.
 2. Rerun cheap-only vs routed on 30+ held-out tasks, 3 runs each, with paid limits, before deciding.
 3. If routing still does not beat cheap-only, the cheaper answer is to pin the cheap model and keep the strong model for the sensitive paths.

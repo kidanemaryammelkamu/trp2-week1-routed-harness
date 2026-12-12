@@ -44,12 +44,13 @@ body (`before_provider_request`), so the prompt prefix — and the provider's ca
    **Held-out runs (policy 0.3.0):** the estimate was made after `decide()` and did not change the choice.
    **From policy 0.4.0** it is made **before** `decide()`: a step-down must pay back within 3 calls (so cache
    warmth now counts: cold cache = switch pays at once), and the cost ceiling is enforced. Replayed over all 208
-   held-out Best decisions (`scripts/replay_policy.mjs`): no decision changes. Not yet run live.
+   held-out Best decisions (`scripts/replay_policy.mjs`): 1 changed (copier call 28: the failed step-up now waits for a cold point). The estimate is now v2 ("the next call looks like the last one": cached part, fresh input and output of the last call); on the same traces its totals are within 7% of reported usage, v1 was 24–73% low (`scripts/estimate_check.mjs`). Not yet run live.
 5. **Pacing** waits if needed (section 5), then Pi sends the request.
 
 ## 4. Switch economics
 Switching model throws away the warm prompt cache: the new model must read the whole prefix at full input price.
 
+v1 (`estimateSwitch`, used in the held-out runs; still used on a task's first call):
 ```
 stay   = prefix × (cache warm ? strong.cacheRead : strong.input)
 switch = prefix × (cheap.input + cheap.cacheWrite)
@@ -57,12 +58,16 @@ extra  = switch − stay                          (price of the cache miss, paid
 saving per later call = prefix × (strong.cacheRead − cheap.cacheRead) + out × (strong.output − cheap.output)
 break-even calls = extra ÷ saving
 ```
-Worked example (unit test, list prices per 1M: strong cacheRead $0.03, output $2.50; cheap input $0.05,
-cacheRead $0.01, output $0.16), prefix 40,000 tokens, warm cache, 1,000 output tokens:
-stay = $0.0012, switch = $0.0020, extra = **$0.0008**; saving per later call = $0.0008 + $0.00234 = **$0.00314**;
-break-even after **1 call**. With a cold cache (after compaction, or a gap longer than `assume_warm_seconds`),
-staying costs $0.012 and switching is cheaper at once. So the one planned step-down pays back almost immediately;
-switching back and forth would not, which is why each direction is allowed once.
+v2 (`estimateSwitchV2`, plugin 0.2.0): "the next call looks like the last one". From the last call's reported
+usage: cached = input + cacheRead + cacheWrite, fresh = input, out = output.
+```
+stay   = cached × (warm ? cur.cacheRead : cur.input) + fresh × cur.input + out × cur.output
+switch = (cached + fresh) × (next.input + next.cacheWrite) + out × next.output
+```
+On the real switch (Best hermes call 57, from call 56's usage): stay $0.003563, switch $0.002012, so switching
+was already cheaper on that call (reported cost of call 57: about $0.0017).
+v1 worked example (unit test): prefix 40,000, warm, 1,000 output tokens: stay $0.0012, switch $0.0020, extra $0.0008,
+saving $0.00314 per later call, break-even after **1 call**; with a cold cache staying costs $0.012. Each direction is allowed once.
 Compaction is treated as a cache reset. The 300-second warm window is an assumption (not verified for either provider).
 
 ## 5. Free-tier pacing (found in practice runs, not in the plan)
@@ -75,15 +80,14 @@ All three run the **same plugin** inside Harbor, so pacing, cap and tracing are 
 A = `COPPERLINE_PIN=strong`, B = `COPPERLINE_PIN=cheap`, Best = routed (`rules` engine). Reasoning effort `low` for all.
 
 ## 7. What an engineer sees
-- `trace.jsonl`: first line `plugin_loaded` (version, policy, engine, config, `inHarbor`), then one `decision`
-  record per call (reason, engine input and output, rule fired, floor applied, stay-vs-switch estimate, chosen
-  model), `paced` waits, `usage` after each response, `compaction`, `call_cap_reached`, and a `receipt`.
-- `receipt.json` at the end of the task: calls and tokens per model, reference cost, actual spend $0, switches with reasons.
+- `trace.jsonl`: `plugin_loaded`, one `decision` per call (engine input and output, rule, floor, stay-vs-switch
+  estimate, chosen model), `paced`, `usage`, `compaction`, `call_cap_reached`, `receipt`.
+- `receipt.json` at the end: calls and tokens per model, reference cost, actual spend $0, switches with reasons, and (from 0.1.1) cache hit rate and a pinned-A cost estimate labelled as an estimate.
 - `/route` inside Pi shows the same summary; `/route off` or `COPPERLINE_ROUTER_OFF=1` turns routing off.
 
 ## 8. Limits of this design
 - Signals are counted from the messages Pi still holds; after compaction older edits are no longer visible.
-- **Step-up into Gemini fails** (see "What a switch loses"). The guard (fall back to cheap) only runs on a retry,
+- **Step-up into Gemini failed in the held-out runs** (see "What a switch loses"); from 0.4.0 it waits for a cold point. The guard (fall back to cheap) only runs on a retry,
   and Pi did not retry the 400, so it never fired. Step-downs (Gemini → Nemotron) worked on all 5 Best tasks.
 - Sub-task routing (a second routing level with a written spec) is not built: see KNOWN_GAPS.md.
 - The cap stops a run with an error; Harbor then grades whatever the model changed so far.

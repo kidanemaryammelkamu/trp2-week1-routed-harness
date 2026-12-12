@@ -20,10 +20,11 @@ export interface Policy {
 	// policy 0.4.0 (added 12 Dec after the held-out runs; checked against them with scripts/replay_policy.mjs)
 	switch_economics?: { max_break_even_calls: number };
 	enforce_cost_ceiling?: boolean;
+	step_up_only_at_cold_points?: boolean;
 }
 
 /** Cost facts known before the call (policy 0.4.0). breakEvenCalls comes from estimateSwitch(). */
-export interface Economics { breakEvenCalls: number | null; costSoFarUsd: number }
+export interface Economics { breakEvenCalls: number | null; costSoFarUsd: number; cacheWarm?: boolean }
 
 /** What the router can see before a call. Built from the conversation by signalsFrom(). */
 export interface Signals {
@@ -115,6 +116,13 @@ export function decide(reason: Reason, advice: Advice, s: Signals, state: Router
 	if (rule === "step_down" && state.stepDownDone && p.step_down.only_once) { tier = state.tier; rule = "no_switch: step_down already used"; }
 	if (rule === "step_up" && (!p.step_up.enabled || (state.stepUpDone && p.step_up.only_once))) { tier = state.tier; rule = "no_switch: step_up not allowed"; }
 
+	// policy 0.4.0: step up only at a cold point (a new user turn, or the cache is cold, e.g. after compaction).
+	// Why: the only held-out step-up (Best copier-2646 call 28, cheap -> Gemini, warm, mid tool loop) got HTTP 400
+	// "missing thought_signature" and ended the run.
+	if (rule === "step_up" && p.step_up_only_at_cold_points && econ && reason !== "user" && econ.cacheWarm !== false) {
+		tier = state.tier; rule = "no_switch: step_up waits for a cold point (thought_signature risk mid tool loop)";
+	}
+
 	// policy 0.4.0: the switch-cost estimate takes part in the decision.
 	// Step down only if the estimate says the cache miss pays back within max_break_even_calls.
 	const maxBE = p.switch_economics?.max_break_even_calls;
@@ -176,6 +184,26 @@ export function estimateSwitch(prefixTokens: number, cacheWarm: boolean, outToke
 	const savingPerCallUsd = (prefixTokens * (cur.cacheRead - next.cacheRead) + outTokens * (cur.output - next.output)) / m;
 	const breakEvenCalls = extraUsd <= 0 ? 0 : savingPerCallUsd > 0 ? Math.ceil(extraUsd / savingPerCallUsd) : null;
 	return { prefixTokens, cacheWarm, stayUsd: r6(stayUsd), switchUsd: r6(switchUsd), extraUsd: r6(extraUsd), savingPerCallUsd: r6(savingPerCallUsd), breakEvenCalls };
+}
+
+// Estimate v2 (plugin 0.2.0): "the next call looks like the last one". Uses the last call's reported usage:
+// cached = what the last call sent (input + cacheRead + cacheWrite), fresh = its uncached input, out = its output.
+// Checked against reported usage by scripts/estimate_check.mjs (totals within about 7%; v1 was 24-73% low).
+export function estimateSwitchV2(last: { cached: number; fresh: number; out: number }, cacheWarm: boolean, cur: Price, next: Price): SwitchEstimate {
+	const m = 1e6, { cached, fresh, out } = last;
+	const stayUsd = (cached * (cacheWarm ? cur.cacheRead : cur.input) + fresh * cur.input + out * cur.output) / m;
+	const switchUsd = ((cached + fresh) * (next.input + next.cacheWrite) + out * next.output) / m;
+	const extraUsd = switchUsd - stayUsd;
+	const savingPerCallUsd = (cached * (cur.cacheRead - next.cacheRead) + fresh * (cur.input - next.input) + out * (cur.output - next.output)) / m;
+	const breakEvenCalls = extraUsd <= 0 ? 0 : savingPerCallUsd > 0 ? Math.ceil(extraUsd / savingPerCallUsd) : null;
+	return { prefixTokens: cached + fresh, cacheWarm, stayUsd: r6(stayUsd), switchUsd: r6(switchUsd), extraUsd: r6(extraUsd), savingPerCallUsd: r6(savingPerCallUsd), breakEvenCalls };
+}
+
+export function lastUsageFrom(messages: readonly any[]): { cached: number; fresh: number; out: number } | null {
+	const last = [...messages].reverse().find((m) => m.role === "assistant" && m.usage);
+	if (!last) return null;
+	const u = last.usage;
+	return { cached: (u.input ?? 0) + (u.cacheRead ?? 0) + (u.cacheWrite ?? 0), fresh: u.input ?? 0, out: u.output ?? 0 };
 }
 
 export function referenceCostUsd(u: { input: number; output: number; cacheRead: number; cacheWrite: number }, price: Price): number {

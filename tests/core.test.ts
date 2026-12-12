@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
-	decide, estimateSwitch, paceDelayMs, receiptExtras, rulesEngine, scoreEngine, signalsFrom, prefixTokensFrom, referenceCostUsd, tokenWaitMs,
+	decide, estimateSwitch, estimateSwitchV2, lastUsageFrom, paceDelayMs, receiptExtras, rulesEngine, scoreEngine, signalsFrom, prefixTokensFrom, referenceCostUsd, tokenWaitMs,
 	type Policy, type RouterState, type Signals,
 } from "../pi-agent/extensions/copperline-router/core.ts";
 
@@ -177,4 +177,29 @@ test("policy 0.4.0: cost ceiling moves strong to cheap, but a floor still wins",
 	const f = decide("continuation", stay, sig({ touchedPaths: ["src/payment/charge.py"] }), fresh(), policy, false, undefined, over);
 	assert.equal(f.tier, "strong");
 	assert.equal(f.floorApplied, true);
+});
+
+test("policy 0.4.0: step up only at a cold point (thought_signature risk mid tool loop)", () => {
+	const s = sig({ successfulEdits: 1, failedCommandsInARow: 2 });
+	const st = fresh({ tier: "cheap", stepDownDone: true });
+	const adv = rulesEngine.advise(s, st, policy); // engine says strong
+	assert.equal(adv.tier, "strong");
+	// warm cache, continuation (inside the tool loop): wait
+	const warm = decide("continuation", adv, s, st, policy, false, undefined, { breakEvenCalls: 1, costSoFarUsd: 0, cacheWarm: true });
+	assert.equal(warm.tier, "cheap");
+	assert.match(warm.rule, /cold point/);
+	// cold cache (e.g. after compaction): step up
+	assert.equal(decide("continuation", adv, s, st, policy, false, undefined, { breakEvenCalls: 0, costSoFarUsd: 0, cacheWarm: false }).rule, "step_up");
+	// new user turn: step up
+	assert.equal(decide("user", adv, s, st, policy, false, undefined, { breakEvenCalls: 1, costSoFarUsd: 0, cacheWarm: true }).rule, "step_up");
+});
+
+test("estimate v2 on the real switch (Best hermes-webui, call 56 usage -> call 57 switch)", () => {
+	const S = policy.reference_prices_per_million_usd.strong, C = policy.reference_prices_per_million_usd.cheap;
+	const last = lastUsageFrom([{ role: "assistant", usage: { input: 2983, output: 645, cacheRead: 32217, cacheWrite: 0 } }]);
+	assert.deepEqual(last, { cached: 35200, fresh: 2983, out: 645 });
+	const e = estimateSwitchV2(last!, true, S, C);
+	assert.equal(e.stayUsd, 0.003563);   // 35,200 x 0.03 + 2,983 x 0.30 + 645 x 2.50 per 1M
+	assert.equal(e.switchUsd, 0.002012); // 38,183 x 0.05 + 645 x 0.16 per 1M (reported cost of call 57: about $0.0017)
+	assert.equal(e.breakEvenCalls, 0);   // switching is already cheaper on this call
 });

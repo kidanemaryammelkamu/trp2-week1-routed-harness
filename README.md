@@ -17,7 +17,7 @@ configurations: **A** (strong model only), **B** (cheap model only) and **Best**
 | Harbor agent adapter | Harbor's built-in `pi` agent (`harbor/agents/installed/pi.py` in Harbor 0.28.0), run with `--ak version=1.8.0` |
 | Dataset | `swe-rebench/swe-rebench-leaderboard` on Harbor |
 | Node (in Harbor's task container) | 22, installed by the Harbor adapter |
-| Plugin | copperline-router 0.2.0, policy 0.4.0. **Held-out runs used plugin 0.1.0 with policy 0.3.0.** 0.1.1 added receipt fields; 0.2.0 + policy 0.4.0 make the switch estimate gate the step-down and enforce the cost ceiling (replayed over the held-out traces: no decision changes) |
+| Plugin | copperline-router 0.2.0, policy 0.4.0. **Held-out runs used plugin 0.1.0 with policy 0.3.0.** 0.1.1 added receipt fields; 0.2.0 + policy 0.4.0 make the switch estimate (v2) gate the step-down, enforce the cost ceiling and allow step-up only at a cold point (replayed over the held-out traces: 1 decision changes) |
 
 ## Model pool
 
@@ -62,6 +62,7 @@ bash scripts/collect_runs.sh A          # copy outputs to runs/A/ and traces/A/ 
 node scripts/compute_results.mjs        # every RESULTS.md figure -> results/summary.md and summary.json
 node scripts/check_predictions.mjs      # PREDICTIONS.md rules vs all traces -> results/predictions_check.json
 node scripts/replay_policy.mjs          # current policy.json vs every recorded Best decision -> results/policy_replay.json
+node scripts/estimate_check.mjs         # stay-cost estimate v1 vs v2 vs reported usage -> results/estimate_check.json
 ```
 
 ## Controls

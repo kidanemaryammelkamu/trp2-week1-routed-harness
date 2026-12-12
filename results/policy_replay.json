@@ -23,5 +23,14 @@
     }
   ],
   "decisions": 208,
-  "changed": []
+  "changed": [
+    {
+      "file": "copier-org__copier-2646.trace.jsonl",
+      "call": 28,
+      "recorded": "strong (step_up)",
+      "replayed": "cheap (no_switch: step_up waits for a cold point (thought_signature risk mid tool loop))",
+      "breakEvenCalls": null,
+      "costSoFarUsd": 0.087953
+    }
+  ]
 }

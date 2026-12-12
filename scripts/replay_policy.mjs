@@ -22,7 +22,7 @@ for (const f of readdirSync(dir).filter((x) => x.endsWith(".jsonl"))) {
 		if (l.type === "usage") { const t = tierOfModel(l.model); if (t && l.usage) cost += referenceCostUsd(l.usage, prices[t]); continue; }
 		if (l.type !== "decision" || l.reason === "direct" || !l.engineOutput) continue;
 		const state = { tier: l.from, calls, switches: 0, stepDownDone, stepUpDone, lastCallAt: 0 };
-		const econ = { breakEvenCalls: l.stayVsSwitch?.breakEvenCalls ?? null, costSoFarUsd: cost };
+		const econ = { breakEvenCalls: l.stayVsSwitch?.breakEvenCalls ?? null, costSoFarUsd: cost, cacheWarm: l.stayVsSwitch?.cacheWarm };
 		const now = decide(l.reason, l.engineOutput, l.engineInput, state, policy, false, undefined, econ);
 		out.decisions++;
 		if (now.tier !== l.chosen) out.changed.push({ file: f, call: l.call, recorded: `${l.chosen} (${l.rule})`, replayed: `${now.tier} (${now.rule})`, breakEvenCalls: econ.breakEvenCalls, costSoFarUsd: Math.round(cost * 1e6) / 1e6 });

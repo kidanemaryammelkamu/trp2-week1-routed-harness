@@ -76,8 +76,9 @@
     "repeated_edit_threshold": 3,
     "only_once": true,
     "on_provider_error": "go back to cheap and log it",
-    "note": "cheap -> strong at most once. Guard: our 9 Dec test got HTTP 400 'missing thought_signature' when switching into Gemini mid-run, so if the strong model rejects the request we fall back and record it. Whether this works cheap->Gemini is not verified yet."
+    "note": "cheap -> strong at most once. From 0.4.0 only at a cold point (new user turn or cold cache): the only held-out step-up (Best copier-2646 call 28, warm, mid tool loop) got HTTP 400 missing thought_signature. The on_provider_error guard runs only if Pi retries."
   },
+  "step_up_only_at_cold_points": true,
   "switch_economics": {
     "max_break_even_calls": 3,
     "note": "0.4.0: step down only if the stay-vs-switch estimate says the cache miss pays back within 3 calls. Checked against the held-out traces with scripts/replay_policy.mjs."

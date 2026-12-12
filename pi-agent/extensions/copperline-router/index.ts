@@ -11,7 +11,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import {
-	ENGINES, decide, estimateSwitch, paceDelayMs, prefixTokensFrom, receiptExtras, referenceCostUsd, signalsFrom, tokenWaitMs,
+	ENGINES, decide, estimateSwitch, estimateSwitchV2, lastUsageFrom, paceDelayMs, prefixTokensFrom, receiptExtras, referenceCostUsd, signalsFrom, tokenWaitMs,
 	type Policy, type RouterState, type Tier,
 } from "./core.ts";
 
@@ -119,13 +119,14 @@ export default function (pi: ExtensionAPI) {
 			const prefix = prefixTokensFrom(request.messages);
 			const other: Tier = state.tier === "strong" ? "cheap" : "strong";
 			const prices = policy.reference_prices_per_million_usd;
-			const estimate = estimateSwitch(prefix, cacheWarm, 1000, prices[state.tier], prices[other]);
+			const lastU = lastUsageFrom(request.messages); // estimate v2 when a previous call exists; v1 on the first call
+			const estimate = lastU ? estimateSwitchV2(lastU, cacheWarm, prices[state.tier], prices[other]) : estimateSwitch(prefix, cacheWarm, 1000, prices[state.tier], prices[other]);
 			const costSoFarUsd = Object.entries(totals).reduce((n, [model, u]) => {
 				const t = tierOf(model.split("/")[0], model.split("/").slice(1).join("/"));
 				return n + (t ? referenceCostUsd(u, prices[t]) : 0);
 			}, 0);
 
-			let d = decide(request.reason, advice, signals, state, policy, routingOff(), PIN, { breakEvenCalls: estimate.breakEvenCalls, costSoFarUsd });
+			let d = decide(request.reason, advice, signals, state, policy, routingOff(), PIN, { breakEvenCalls: estimate.breakEvenCalls, costSoFarUsd, cacheWarm });
 
 			// Step-up guard: if the strong model rejected a request right after we stepped up, go back to cheap.
 			// Only runs when Pi retries the call; Pi did not retry an HTTP 400 in the held-out runs.
@@ -139,7 +140,7 @@ export default function (pi: ExtensionAPI) {
 				type: "decision", id, call: state.calls + 1, reason: request.reason,
 				engineInput: signals, engineOutput: advice, rule: d.rule, floorApplied: d.floorApplied,
 				from: state.tier, chosen: d.tier, model: `${policy.models[d.tier].provider}/${policy.models[d.tier].id}`,
-				stayVsSwitch: { ...estimate, costSoFarUsd: Math.round(costSoFarUsd * 1e6) / 1e6, note: "estimate before the call, used by the decision (policy 0.4.0); outTokens assumed 1000" },
+				stayVsSwitch: { ...estimate, costSoFarUsd: Math.round(costSoFarUsd * 1e6) / 1e6, estimateVersion: lastU ? "v2" : "v1", note: "estimate before the call, used by the decision (policy 0.4.0); v2 = next call looks like the last one, v1 = prefix only with 1000 output tokens" },
 			};
 			trace(lastDecision);
 			cacheResetByCompaction = false;
